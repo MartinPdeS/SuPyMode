@@ -61,7 +61,7 @@ Documentation = "https://martinpdes.github.io/SuPyMode/"
 release = ["martinpdes-maintenance==0.2.4"]
 testing = ["martinpdes-maintenance[testing]==0.2.4"]
 documentation = [
-    "MartinPdeS-docs>=0.5.0,<0.6",
+    "MartinPdeS-docs==0.6.1",
     "PyFiberModes",
     "PyOptik",
 ]
@@ -110,4 +110,4 @@ conda-recipe = "conda.recipe/meta.yaml"
 zenodo = ".zenodo.json"
 
 [dependency-groups]
-readme = ["martinpdes-maintenance @ git+https://github.com/MartinPdeS/MartinPdeS-maintenance.git@1f47c0ca92f8d6fd7440190aa16c7bea662cd26d"]
+readme = ["martinpdes-maintenance==0.2.4"]
