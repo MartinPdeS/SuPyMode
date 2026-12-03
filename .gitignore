@@ -26,6 +26,7 @@
 !meta.yaml
 !.zenodo.json
 !pyproject.toml
+!/ruff.toml
 !README.rst
 !notebook.ipynb
 !CMakeLists.txt
