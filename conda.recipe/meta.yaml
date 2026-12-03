@@ -75,10 +75,7 @@ test:
     - python {{ PY_VER }}*
     - python_abi 3.13.* *_cp313   # [py==313]
     - python_abi 3.14.* *_cp314   # [py==314]
-    - pytest >=0.6
-    - pytest-cov >=2.0
-    - pytest-json-report ==1.5
-    - coverage ==7.6
+    - martinpdes::martinpdes-maintenance-testing 0.2.4
   commands:
     # Only the installed package and runtime tests are staged here.
     - python -m pytest --ignore=tests/packaging
