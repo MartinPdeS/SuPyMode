@@ -14,6 +14,7 @@ from pydantic_core import ArgsKwargs
 from PyFinitDiff import BoundaryValue  # noqa: F401
 from PyFinitDiff.finite_difference_2D import Boundaries
 from SuPyMode.solver import SuPySolver
+from SuPyMode.superset import SuperSet
 from SuPyMode.taper import AlphaProfile  # noqa: F401
 from SuPyMode.units import (
     Finite,
@@ -220,6 +221,19 @@ class Workflow:
     def superset(self):
         return self.solver.superset
 
+    def solve(self) -> SuperSet:
+        """Compute modes on the prepared geometry, initializing it on first use.
+
+        Returns
+        -------
+        SuperSet
+            Newly computed modes, also available through `workflow.superset`.
+        """
+        if getattr(self, "geometry", None) is None:
+            self.initialize_geometry()
+        self.run_solver()
+        return self.superset
+
     def run_solver(self):
         """Initializes the solver with the set geometry and starts the mode computation process."""
         self.solver = SuPySolver(
@@ -303,7 +317,7 @@ class Workflow:
 
         Parameters
         ----------
-        plot_geometry : bool
+        plot : bool
             Flag indicating whether to plot the geometry after initialization.
 
         Returns
@@ -349,6 +363,7 @@ class Workflow:
 
         if plot:
             self.geometry.plot()
+        return self.geometry
 
     def prepare_fused_structure(self) -> None:
         """

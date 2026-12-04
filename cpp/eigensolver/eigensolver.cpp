@@ -65,26 +65,9 @@ void EigenSolver::compute_finit_diff_matrix() {
 
 void EigenSolver::generate_mode_set()
 {
-    for (size_t mode_number=0; mode_number < n_computed_mode; ++mode_number)
-    {
-        SuperMode supermode = SuperMode(
-            mode_number,
-            this->model_parameters,
-            this->boundaries
-        );
-        computed_supermodes.push_back(supermode);
-    }
-
-    for (size_t mode_number=0; mode_number<n_sorted_mode; ++mode_number)
-    {
-        SuperMode supermode = SuperMode(
-            mode_number,
-            this->model_parameters,
-            this->boundaries
-        );
-        sorted_supermodes.push_back(supermode);
-    }
-
+    sorted_supermodes.reserve(n_sorted_mode);
+    for (size_t mode_number = 0; mode_number < n_sorted_mode; ++mode_number)
+        sorted_supermodes.emplace_back(mode_number, model_parameters, boundaries);
 }
 
 std::tuple<Eigen::MatrixXd, Eigen::VectorXd> EigenSolver::compute_eigen_solution(const double alpha)
@@ -138,9 +121,11 @@ void EigenSolver::sort_eigen_with_fields(Eigen::MatrixXd& eigen_vectors, Eigen::
     for (size_t mode = 0; mode < n_sorted_mode; ++mode) {
         const auto candidate = selected[mode];
         const double overlap = overlaps(mode, candidate);
-        if (std::abs(overlap) < 0.5)
+        if (std::abs(overlap) < 0.5) {
+            weak_mode_matches.emplace_back(iteration, mode, std::abs(overlap));
             printf("Warning: weak mode match at slice %zu, mode %zu, overlap %.3f\n",
                    iteration, mode, std::abs(overlap));
+        }
         eigen_vectors.col(mode) = (overlap < 0 ? -1.0 : 1.0) * candidates.col(candidate);
         eigen_values[mode] = values[candidate];
     }
@@ -167,6 +152,7 @@ void EigenSolver::loop_over_itr(const double guess_index, bool auto_label)
         std::cout << "Starting iterative eigenvalue computation with extrapolation order: " << this->extrapolation_order << ", alpha: " << alpha << std::endl;
 
     this->iteration = 0;
+    weak_mode_matches.clear();
 
     Eigen::MatrixXd eigen_vectors;
     Eigen::VectorXd eigen_values;
@@ -248,8 +234,17 @@ void EigenSolver::sort_mode_per_last_propagation_constant()
 
     std::vector<size_t> sorted_index = sort_indexes(list_index);
 
-    inplace_reorder_vector(sorted_supermodes, sorted_index);
+    // Convert tracking indices to positions in the returned mode list.
+    if (!weak_mode_matches.empty()) {
+        std::vector<size_t> returned_indices(sorted_index.size());
+        for (size_t index = 0; index < sorted_index.size(); ++index)
+            returned_indices[sorted_index[index]] = index;
 
+        for (auto& match : weak_mode_matches)
+            std::get<1>(match) = returned_indices[std::get<1>(match)];
+    }
+
+    inplace_reorder_vector(sorted_supermodes, sorted_index);
 }
 
 void EigenSolver::arrange_mode_field()

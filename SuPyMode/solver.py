@@ -4,7 +4,7 @@ import numpy
 from PyFinitDiff.finite_difference_2D import Boundaries, FiniteDifference
 from SuPyMode.eigensolver import EIGENSOLVER  # type: ignore
 from SuPyMode.model_parameters import ModelParameters  # type: ignore
-from SuPyMode.superset import SuperSet
+from SuPyMode.superset import SuperSet, WeakModeMatch
 from SuPyMode.units import (
     Finite,
     Length,
@@ -220,9 +220,17 @@ class SuPySolver(EIGENSOLVER):
 
         self.loop_over_itr(guess_index=index_guess, auto_label=auto_label)
 
-        for binding_number in range(n_sorted_mode):
-            supermode = self.get_sorted_mode(binding_number)
-
-            self.superset.supermodes.append(supermode)
-
+        solved_modes = [self.get_sorted_mode(binding_number) for binding_number in range(n_sorted_mode)]
+        inverse_taper_ratios = self.model_parameters.itr_list
+        self.superset._weak_mode_matches.extend(
+            WeakModeMatch(
+                slice_index=slice_index,
+                inverse_taper_ratio=float(inverse_taper_ratios[slice_index]),
+                mode=solved_modes[mode_index],
+                overlap=overlap,
+            )
+            for slice_index, mode_index, overlap in self._weak_mode_matches
+        )
+        self.superset.supermodes.extend(solved_modes)
+        for supermode in solved_modes:
             setattr(self.superset, supermode.label, supermode)

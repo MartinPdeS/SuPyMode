@@ -16,6 +16,7 @@
 
 #include <iostream>
 #include <string>
+#include <tuple>
 
 class EigenSolver
 {
@@ -36,8 +37,9 @@ class EigenSolver
         size_t mode_number = 0;
         size_t solver_number = 0;
 
-        std::vector<SuperMode> computed_supermodes;
         std::vector<SuperMode> sorted_supermodes;
+        // Slice index, returned mode index (after sorting), absolute overlap.
+        std::vector<std::tuple<size_t, size_t, double>> weak_mode_matches;
 
         Eigen::MatrixXd previous_eigen_vectors;
         Eigen::VectorXd previous_eigen_values;
@@ -77,7 +79,7 @@ class EigenSolver
             std::cout << "Resetting the solver to empty state." << std::endl;
 
         iteration = 0;
-        computed_supermodes.clear();
+        weak_mode_matches.clear();
         sorted_supermodes.clear();
         previous_eigen_vectors.setZero();
         previous_eigen_values.setZero();

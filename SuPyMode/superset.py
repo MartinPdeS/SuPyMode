@@ -28,6 +28,28 @@ from SuPyMode.units import (
 from SuPyMode.utils import parse_filename
 
 
+@dataclass(frozen=True, kw_only=True)
+class WeakModeMatch:
+    """A low-overlap assignment between adjacent taper slices.
+
+    Parameters
+    ----------
+    slice_index : int
+        Zero-based index of the later slice in the match.
+    inverse_taper_ratio : float
+        Dimensionless inverse taper ratio at that slice.
+    mode : SUPERMODE
+        Returned mode associated with the assignment.
+    overlap : float
+        Absolute eigenvector overlap used by the solver, below 0.5.
+    """
+
+    slice_index: int
+    inverse_taper_ratio: float
+    mode: SUPERMODE
+    overlap: float
+
+
 @dataclass
 class SuperSet(SuperSetPlots):
     """
@@ -47,6 +69,7 @@ class SuperSet(SuperSetPlots):
     def __post_init__(self):
         self._transmission_matrix = None
         self.supermodes = []
+        self._weak_mode_matches: list[WeakModeMatch] = []
         itr_list = self.model_parameters.itr_list
         self._itr_to_slice = interp1d(
             itr_list,
@@ -54,12 +77,40 @@ class SuperSet(SuperSetPlots):
         )
 
     def __setstate__(self, state):
-        """Rebuild derived propagation constants when loading older supersets."""
+        """Restore saved results and initialize fields absent from older supersets."""
         self.__dict__.update(state)
         self._transmission_matrix = None
+        self.__dict__.setdefault("_weak_mode_matches", [])
 
     def __getitem__(self, idx: int) -> SUPERMODE:
         return self.supermodes[idx]
+
+    def by_label(self, label: str) -> SUPERMODE:
+        """Return the unique solved mode with the given label.
+
+        Parameters
+        ----------
+        label : str
+            Exact, case-sensitive label of a mode in this result.
+
+        Returns
+        -------
+        SUPERMODE
+            The mode object from this solve.
+
+        Raises
+        ------
+        KeyError
+            No mode has the given label.
+        ValueError
+            Several modes share the label. Select the intended mode by index.
+        """
+        matches = [mode for mode in self.supermodes if mode.label == label]
+        if not matches:
+            raise KeyError(f"No solved mode has label {label!r}.")
+        if len(matches) > 1:
+            raise ValueError(f"Multiple solved modes have label {label!r}. Select a mode by index.")
+        return matches[0]
 
     @property
     def fundamental_supermodes(self) -> list[SUPERMODE]:
@@ -117,6 +168,17 @@ class SuperSet(SuperSetPlots):
         itr_list = numpy.asarray(itr_list)
 
         return numpy.floor(self._itr_to_slice(itr_list)).astype(int)
+
+    @property
+    def weak_mode_matches(self) -> tuple[WeakModeMatch, ...]:
+        """Return weak assignments from the boundary solves included in this result.
+
+        Returns
+        -------
+        tuple of WeakModeMatch
+            Matches with absolute overlap below 0.5, in solve and slice order.
+        """
+        return tuple(self._weak_mode_matches)
 
     def tracking_overlaps(self, *, modes: list) -> tuple[numpy.ndarray, numpy.ndarray]:
         """Measure continuity of modes from one boundary solve on the solver grid.
@@ -180,9 +242,10 @@ class SuperSet(SuperSetPlots):
         list of SUPERMODE
             List of fundamental supermodes.
         """
-        self.sort_modes_by_beta()
-
-        fundamental_supermodes = [self.supermodes[0]]
+        candidates = sorted(self.supermodes, key=lambda mode: mode.get_betas()[-1], reverse=True)
+        if not candidates:
+            return []
+        fundamental_supermodes = [candidates[0]]
 
         def absolute_overlap(mode_0: SUPERMODE, mode_1: SUPERMODE) -> float:
             field_0 = numpy.abs(mode_0.field.data[0])
@@ -197,7 +260,7 @@ class SuperSet(SuperSetPlots):
 
             return overlap
 
-        for mode_0 in self.supermodes:
+        for mode_0 in candidates[1:]:
             abs_overlap = [
                 absolute_overlap(mode_0, mode_1) for mode_1 in fundamental_supermodes
             ]
@@ -227,12 +290,8 @@ class SuperSet(SuperSetPlots):
         list of SUPERMODE
             List of non-fundamental supermodes.
         """
-        non_fundamental_supermodes = self.supermodes
-
-        for supermodes in self.get_fundamental_supermodes(tolerance=tolerance):
-            non_fundamental_supermodes.remove(supermodes)
-
-        return non_fundamental_supermodes
+        fundamental = self.get_fundamental_supermodes(tolerance=tolerance)
+        return [mode for mode in self.supermodes if mode not in fundamental]
 
     def get_mode_solver_classification(self) -> list[list[SUPERMODE]]:
         """
@@ -404,7 +463,8 @@ class SuperSet(SuperSetPlots):
         self,
         *,
         profile: AlphaProfile,
-        initial_amplitude: NoUnit[Vector, Finite],
+        initial_amplitude: NoUnit[Vector, Finite] | None = None,
+        launch: SUPERMODE | None = None,
         max_step: (
             Length[Scalar, Finite, Positive] | NoUnit[Scalar, Finite, Positive] | None
         ) = None,
@@ -420,8 +480,12 @@ class SuperSet(SuperSetPlots):
         ----------
         profile : AlphaProfile
             The z-profile of the coupler.
-        initial_amplitude : list
-            The initial amplitude as a list of complex numbers.
+        initial_amplitude : array_like of complex, optional
+            One dimensionless amplitude per mode in the current mode order.
+            Supply exactly one of `initial_amplitude` and `launch`.
+        launch : SUPERMODE, optional
+            A mode from this solve to launch with unit amplitude. All other
+            modes start at zero amplitude.
         max_step : float, optional
             The maximum step size used by the solver (default is None).
         add_coupling : bool, optional
@@ -439,7 +503,24 @@ class SuperSet(SuperSetPlots):
         -------
         Propagation
             A Propagation object containing the results of the propagation.
+
+        Raises
+        ------
+        ValueError
+            Both launch inputs or neither input were supplied, or the launch
+            mode is absent from this solved mode set.
         """
+        if (initial_amplitude is None) == (launch is None):
+            raise ValueError("Supply exactly one of launch and initial_amplitude.")
+        if launch is not None:
+            for index, mode in enumerate(self.supermodes):
+                if mode is launch:
+                    initial_amplitude = numpy.zeros(len(self.supermodes), dtype=complex)
+                    initial_amplitude[index] = 1.0
+                    break
+            else:
+                raise ValueError("Select a launch mode from this solved mode set.")
+
         if isinstance(max_step, Quantity):
             max_step = float(max_step.to("meter").magnitude)
 
@@ -578,6 +659,7 @@ class SuperSet(SuperSetPlots):
         sorted_supermodes = [self.supermodes[idx] for idx in order]
         for i, supermode in enumerate(sorted_supermodes):
             supermode.mode_number = i
+        self._transmission_matrix = None
         return sorted_supermodes
 
     def sort_modes_by_beta(self) -> None:

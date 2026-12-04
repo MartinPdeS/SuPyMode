@@ -310,6 +310,10 @@ PYBIND11_MODULE(eigensolver, module)
             with different parameters without creating a new solver instance.
         )pbdoc"
     )
+    .def_property_readonly(
+        "_weak_mode_matches",
+        [](const EigenSolver& solver) { return solver.weak_mode_matches; }
+    )
     .def(
         "get_sorted_mode",
         &EigenSolver::get_sorted_mode,

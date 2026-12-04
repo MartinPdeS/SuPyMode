@@ -4,7 +4,8 @@
 import numpy
 import pyvista
 import matplotlib.pyplot as plt
-
+from matplotlib.axes import Axes
+from SuPyMode.supermode import SUPERMODE
 from SuPyMode.taper import AlphaProfile
 
 
@@ -26,11 +27,56 @@ class Propagation:
             The modes amplitudes.
         """
         self.superset = superset
-        self.supermodes = superset.supermodes
+        self.supermodes = list(superset.supermodes)
         self.z_to_itr = z_to_itr
         self.distance = distance
         self.profile = profile
         self.amplitudes = amplitudes
+
+    @property
+    def modal_power(self) -> numpy.ndarray:
+        """Squared amplitude magnitudes, shape (n_modes, n_distances), in launch-power units."""
+        return numpy.abs(self.amplitudes) ** 2
+
+    @property
+    def total_power(self) -> numpy.ndarray:
+        """Summed modal power at each distance, shape (n_distances,), in launch-power units."""
+        return self.modal_power.sum(axis=0)
+
+    def power_for(self, mode: SUPERMODE) -> numpy.ndarray:
+        """Return one mode's power at every sampled distance.
+
+        Parameters
+        ----------
+        mode : SUPERMODE
+            Mode object used in this propagation.
+
+        Returns
+        -------
+        numpy.ndarray
+            Squared amplitude magnitudes of shape (n_distances,).
+        """
+        for index, member in enumerate(self.supermodes):
+            if member is mode:
+                return numpy.abs(self.amplitudes[index]) ** 2
+        raise ValueError("Select a mode from this propagation's solved mode set.")
+
+    def plot_power(self, *, ax: Axes | None = None) -> Axes:
+        """Plot modal and total power at every sampled distance in meters.
+
+        Parameters
+        ----------
+        ax : matplotlib.axes.Axes, optional
+            Axes to draw on. When omitted, create a figure.
+
+        Returns
+        -------
+        matplotlib.axes.Axes
+            Axes containing the power curves.
+        """
+        return self._plot(
+            ax=ax, sub_sampling=1, show_energy=True, show_amplitudes=False
+        )
 
     def plot(
         self,
@@ -54,20 +100,39 @@ class Propagation:
             Additional keyword arguments for solver.
 
         """
-        fig, ax = plt.subplots()
-        ax.set(xlabel="Propagation distance (m)", ylabel="Modal power / real amplitude")
+        self._plot(
+            ax=None,
+            sub_sampling=sub_sampling,
+            show_energy=show_energy,
+            show_amplitudes=show_amplitudes,
+        )
+        plt.show()
+
+    def _plot(
+        self,
+        *,
+        ax: Axes | None,
+        sub_sampling: int,
+        show_energy: bool,
+        show_amplitudes: bool,
+    ) -> Axes:
+        """Draw the selected quantities on a common distance axis."""
+        if ax is None:
+            _, ax = plt.subplots()
+        ylabel = "Modal power / real amplitude" if show_amplitudes else "Power"
+        ax.set(xlabel="Propagation distance (m)", ylabel=ylabel)
+        powers = self.modal_power[:, ::sub_sampling] if show_energy else None
 
         x_values = self.distance[::sub_sampling]
 
         for idx, mode in enumerate(self.supermodes):
             color = f"C{idx}"
-            y_energy = numpy.abs(self.amplitudes[idx, ::sub_sampling]) ** 2
             y_amplitude = self.amplitudes[idx, ::sub_sampling].real
 
             if show_energy:
                 ax.plot(
                     x_values,
-                    y_energy,
+                    powers[idx],
                     label=f"{mode.stylized_label} Power",
                     linewidth=2.0,
                     linestyle="-",
@@ -84,12 +149,9 @@ class Propagation:
                 )
 
         if show_energy:
-            total_energy = numpy.sum(numpy.abs(self.amplitudes) ** 2, axis=0)[
-                ::sub_sampling
-            ]
             ax.plot(
                 x_values,
-                total_energy,
+                powers.sum(axis=0),
                 label="Total power",
                 linewidth=3.0,
                 linestyle="--",
@@ -97,7 +159,7 @@ class Propagation:
             )
 
         ax.legend()
-        plt.show()
+        return ax
 
     def get_field_combination(
         self, amplitudes: numpy.ndarray, itr: int
