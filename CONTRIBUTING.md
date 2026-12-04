@@ -29,11 +29,11 @@ and `make release major` create and push the release commit and exact tag.
 
 ## Shared release tooling
 
-Install the pinned release tool in the interpreter used by Make, without
+Install the release tool in the interpreter used by Make, without
 rebuilding this package:
 
 ```sh
-python -m pip install "martinpdes-maintenance==0.2.4"
+python -m pip install "martinpdes-maintenance"
 make release-check PYTHON=python
 ```
 

@@ -58,14 +58,14 @@ Issues = "https://github.com/MartinPdeS/SuPyMode/issues"
 Documentation = "https://martinpdes.github.io/SuPyMode/"
 
 [project.optional-dependencies]
-release = ["martinpdes-maintenance==0.2.4"]
-testing = ["martinpdes-maintenance[testing]==0.2.4"]
+release = ["martinpdes-maintenance"]
+testing = ["martinpdes-maintenance[testing]"]
 documentation = [
-    "MartinPdeS-docs==0.6.1",
+    "MartinPdeS-docs",
     "PyFiberModes",
     "PyOptik",
 ]
-dev = ["martinpdes-maintenance[quality]==0.2.4"]
+dev = ["martinpdes-maintenance[quality]"]
 
 [tool.coverage.run]
 source = ["SuPyMode"]
@@ -110,4 +110,4 @@ conda-recipe = "conda.recipe/meta.yaml"
 zenodo = ".zenodo.json"
 
 [dependency-groups]
-readme = ["martinpdes-maintenance==0.2.4"]
+readme = ["martinpdes-maintenance"]
