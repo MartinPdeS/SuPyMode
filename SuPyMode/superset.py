@@ -53,6 +53,11 @@ class SuperSet(SuperSetPlots):
             numpy.arange(itr_list.size),
         )
 
+    def __setstate__(self, state):
+        """Rebuild derived propagation constants when loading older supersets."""
+        self.__dict__.update(state)
+        self._transmission_matrix = None
+
     def __getitem__(self, idx: int) -> SUPERMODE:
         return self.supermodes[idx]
 
@@ -112,6 +117,54 @@ class SuperSet(SuperSetPlots):
         itr_list = numpy.asarray(itr_list)
 
         return numpy.floor(self._itr_to_slice(itr_list)).astype(int)
+
+    def tracking_overlaps(self, *, modes: list) -> tuple[numpy.ndarray, numpy.ndarray]:
+        """Measure continuity of modes from one boundary solve on the solver grid.
+
+        Parameters
+        ----------
+        modes : list
+            Tracked modes, including all members of the subspace of interest.
+
+        Returns
+        -------
+        matched : numpy.ndarray
+            Absolute normalized overlaps of shape (number of modes, number of slices).
+        subspace : numpy.ndarray
+            Cosine of the largest principal angle between adjacent subspaces.
+            One indicates identical spans even when individual fields rotate.
+            Both outputs contain NaN at the first slice, which has no predecessor.
+        """
+        if not modes or len({mode.solver_number for mode in modes}) != 1:
+            raise ValueError("Select modes from a single boundary solve.")
+        fields = [
+            mode.field.data.reshape(len(self.model_parameters.itr_list), -1)
+            for mode in modes
+        ]
+        matched = numpy.full(
+            (len(modes), len(self.model_parameters.itr_list)), numpy.nan
+        )
+        subspace = numpy.full(matched.shape[1], numpy.nan)
+        previous_vectors = previous_basis = None
+        for index, columns in enumerate(zip(*fields)):
+            vectors = numpy.column_stack(columns)
+            norms = numpy.linalg.norm(vectors, axis=0)
+            if numpy.any(norms == 0):
+                raise ValueError("Mode tracking requires nonzero fields.")
+            vectors /= norms
+            basis, triangular = numpy.linalg.qr(vectors)
+            if numpy.linalg.matrix_rank(triangular) < len(modes):
+                raise ValueError("Selected modes must be linearly independent.")
+            if previous_basis is not None:
+                matched[:, index] = numpy.abs(
+                    (previous_vectors.conj() * vectors).sum(axis=0)
+                )
+                singular = numpy.linalg.svd(
+                    previous_basis.conj().T @ basis, compute_uv=False
+                )
+                subspace[index] = numpy.clip(singular[-1], 0, 1)
+            previous_vectors, previous_basis = vectors, basis
+        return matched, subspace
 
     def get_fundamental_supermodes(self, *, tolerance: float = 0.1) -> list[SUPERMODE]:
         """
@@ -236,11 +289,11 @@ class SuperSet(SuperSetPlots):
 
         for mode in self.supermodes:
             self._transmission_matrix[mode.mode_number, mode.mode_number, :] = (
-                mode.beta.data * 2.0 * numpy.pi
+                mode.beta.data
             )
 
     def add_coupling_to_t_matrix(
-        self, *, t_matrix: numpy.ndarray, adiabatic_factor: numpy.ndarray
+        self, *, t_matrix: numpy.ndarray, adiabatic_factor: numpy.ndarray, itr_list=None
     ) -> numpy.ndarray:
         """
         Add coupling coefficients to the transmission matrix.
@@ -250,7 +303,10 @@ class SuperSet(SuperSetPlots):
         t_matrix : numpy.ndarray
             Transmission matrix to which coupling values are added.
         adiabatic_factor : numpy.ndarray
-            Adiabatic factor, set to one if None (normalized coupling).
+            Longitudinal coupling factor at each requested slice.
+        itr_list : array-like, optional
+            Interpolate coupling to these inverse taper ratios. When omitted,
+            use the first slices of the solver grid.
 
         Returns
         -------
@@ -262,9 +318,12 @@ class SuperSet(SuperSetPlots):
         t_matrix = t_matrix.astype(complex)
 
         for mode_0, mode_1 in combinations(self.supermodes, 2):
-            coupling = mode_0.normalized_coupling.get_values(mode_1)[:size]
-
-            coupling *= adiabatic_factor
+            values = mode_0.normalized_coupling.get_values(mode_1)
+            if itr_list is None:
+                values = values[:size]
+            else:
+                values = interp1d(self.model_parameters.itr_list, values)(itr_list)
+            coupling = values * adiabatic_factor
 
             t_matrix[mode_0.mode_number, mode_1.mode_number, :] = -coupling
             t_matrix[mode_1.mode_number, mode_0.mode_number, :] = +coupling
@@ -318,15 +377,21 @@ class SuperSet(SuperSetPlots):
         """
         profile.initialize()
 
-        final_slice = self.itr_to_slice(itr_list=profile.smallest_itr)
-
-        sub_t_matrix = self.transmission_matrix[..., :final_slice]
-
-        sub_itr_vector = self.model_parameters.itr_list[:final_slice]
+        grid = numpy.asarray(self.model_parameters.itr_list)
+        profile_itr = numpy.asarray(profile.itr_list)
+        lower, upper = profile_itr.min(), profile_itr.max()
+        if lower < grid.min() or upper > grid.max():
+            raise ValueError(
+                "The entire taper profile must lie within the solved ITR range."
+            )
+        interior = grid[(grid > lower) & (grid < upper)]
+        sub_itr_vector = numpy.unique(numpy.r_[lower, interior, upper])[::-1]
+        sub_t_matrix = interp1d(grid, self.transmission_matrix)(sub_itr_vector)
 
         if add_coupling:
             sub_t_matrix = self.add_coupling_to_t_matrix(
                 t_matrix=sub_t_matrix,
+                itr_list=sub_itr_vector,
                 adiabatic_factor=profile.evaluate_adiabatic_factor(itr=sub_itr_vector),
             )
 
@@ -345,6 +410,7 @@ class SuperSet(SuperSetPlots):
         ) = None,
         add_coupling: bool = True,
         method: str = "RK45",
+        rotating_frame: bool = True,
         **kwargs: dict,
     ) -> Propagation:
         """
@@ -362,8 +428,12 @@ class SuperSet(SuperSetPlots):
             Whether to add coupling to the transmission matrix (default is True).
         method : str, optional
             Integration method to be used by the solver (default is 'RK45').
+        rotating_frame : bool, optional
+            Remove a constant common propagation constant during integration and
+            restore its phase in the output. Events and custom Jacobians use
+            laboratory-frame integration so callbacks receive physical amplitudes.
         **kwargs : dict
-            Additional keyword arguments to be passed to the solver.
+            Additional solve_ivp options. Use t_eval to select output distances in meters.
 
         Returns
         -------
@@ -373,52 +443,82 @@ class SuperSet(SuperSetPlots):
         if isinstance(max_step, Quantity):
             max_step = float(max_step.to("meter").magnitude)
 
-        initial_amplitude = numpy.asarray(initial_amplitude, dtype=complex)
-
-        if max_step is None:
-            max_step = self.model_parameters.wavelength / 200
-
+        initial_amplitude = self.interpret_initial_input(initial_amplitude)
         sub_distance, sub_itr_vector, sub_t_matrix = (
             self.get_transmision_matrix_from_profile(
-                profile=profile, add_coupling=add_coupling
+                profile=profile, add_coupling=False
             )
         )
-
-        z_to_itr = interp1d(
-            profile.distance,
-            profile.itr_list,
-            bounds_error=False,
-            fill_value="extrapolate",
+        distance = numpy.asarray(profile.distance)
+        taper_ratio = numpy.asarray(profile.itr_list)
+        rotating_frame = (
+            rotating_frame
+            and kwargs.get("events") is None
+            and kwargs.get("jac") is None
         )
+        reference_beta = 0.0
+        if rotating_frame:
+            indices = numpy.arange(len(initial_amplitude))
+            beta = sub_t_matrix[indices, indices].real
+            reference_beta = (beta.min() + beta.max()) / 2
+            sub_t_matrix[indices, indices] -= reference_beta
+            if max_step is None:
+                # Resolve local variation in the tabulated coupling coefficients.
+                spacing = numpy.abs(numpy.diff(sub_distance))
+                max_step = min(spacing[spacing > 0], default=distance[-1])
+        elif max_step is None:
+            max_step = self.model_parameters.wavelength / 200
 
-        itr_to_t_matrix = interp1d(
-            sub_itr_vector, sub_t_matrix, bounds_error=False, fill_value="extrapolate"
-        )
+        z_to_itr = interp1d(distance, taper_ratio)
+        itr_to_t_matrix = interp1d(sub_itr_vector, sub_t_matrix)
+        if add_coupling:
+            normalized = self.add_coupling_to_t_matrix(
+                t_matrix=numpy.zeros_like(sub_t_matrix),
+                adiabatic_factor=1.0,
+                itr_list=sub_itr_vector,
+            )
+            itr_to_coupling = interp1d(sub_itr_vector, normalized)
+            # The existing coupling convention uses positive slope on the contracting half.
+            slope = -numpy.diff(taper_ratio) / numpy.diff(distance)
+        kwargs.setdefault("rtol", 1e-8)
+        kwargs.setdefault("atol", 1e-10)
 
         def model(z, y):
             itr = z_to_itr(z)
-            return 1j * itr_to_t_matrix(itr) @ y
+            matrix = itr_to_t_matrix(itr)
+            if add_coupling:
+                segment = min(
+                    numpy.searchsorted(distance, z, side="right") - 1, len(slope) - 1
+                )
+                matrix = matrix + itr_to_coupling(itr) * (slope[segment] / itr)
+            return 1j * matrix @ y
 
         sol = solve_ivp(
             fun=model,
             y0=initial_amplitude,
-            t_span=[0, profile.total_length],
+            t_span=[distance[0], distance[-1]],
             method=method,
             vectorized=True,
             max_step=max_step,
             **kwargs,
         )
 
-        # Check power conservation across the propagation
-        norm = numpy.sum(numpy.abs(sol.y) ** 2, axis=0)
-        if not numpy.allclose(norm, 1.0, atol=1e-1):
+        if not sol.success:
+            raise RuntimeError(f"Propagation failed: {sol.message}")
+
+        if not len(sol.t):
+            raise RuntimeError("Propagation returned no requested output distances.")
+        amplitudes = sol.y * numpy.exp(1j * reference_beta * (sol.t - distance[0]))
+        launch_power = numpy.vdot(initial_amplitude, initial_amplitude).real
+        power = numpy.sum(numpy.abs(amplitudes) ** 2, axis=0)
+        if not numpy.allclose(power, launch_power, rtol=1e-5, atol=0):
             logging.warning(
-                f"Power conservation not achieved [{max_step = }, atol = 1e-1]."
+                "Power drift during propagation (launch power %g).", launch_power
             )
 
         return Propagation(
             superset=self,
-            amplitudes=sol.y,
+            amplitudes=amplitudes,
             distance=sol.t,
             profile=profile,
             z_to_itr=z_to_itr,

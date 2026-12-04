@@ -1,5 +1,7 @@
 #include <pybind11/pybind11.h>
 #include <memory>
+#include <pybind11/eigen.h>
+#include "mode_assignment.h"
 #include "eigensolver.h"
 
 /**
@@ -11,6 +13,7 @@
  */
 PYBIND11_MODULE(eigensolver, module)
 {
+    module.def("_match_modes", &match_modes);
     module.doc() = R"pbdoc(
         SuPyMode EigenSolver Module
 

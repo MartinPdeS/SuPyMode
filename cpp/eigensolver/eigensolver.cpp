@@ -1,5 +1,6 @@
 #include <string>
 #include "eigensolver.h"
+#include "mode_assignment.h"
 
 
 void EigenSolver::initialize(
@@ -101,12 +102,15 @@ std::tuple<Eigen::MatrixXd, Eigen::VectorXd> EigenSolver::compute_eigen_solution
 
     eigs.init();
 
-    eigs.compute(
+    const auto converged = eigs.compute(
         Spectra::SortRule::LargestMagn,
         this->max_iteration,
         this->tolerance,
         Spectra::SortRule::LargestMagn
     );
+
+    if (converged < static_cast<Eigen::Index>(n_sorted_mode))
+        throw std::runtime_error("Too few converged eigenmodes at taper slice " + std::to_string(iteration));
 
     Eigen::MatrixXd eigen_vectors = eigs.eigenvectors().real();
     Eigen::VectorXd eigen_values = eigs.eigenvalues().real();
@@ -127,26 +131,18 @@ void EigenSolver::sort_eigen_decomposition(Eigen::MatrixXd& eigen_vectors, Eigen
 
 void EigenSolver::sort_eigen_with_fields(Eigen::MatrixXd& eigen_vectors, Eigen::VectorXd& eigen_values)
 {
-    Eigen::Index max_index;
-
-    Eigen::MatrixXd
-        overlap_matrix = (previous_eigen_vectors.transpose() * eigen_vectors).cwiseAbs(),
-        temporary_vector = eigen_vectors;
-
-    Eigen::VectorXd temporary_value = eigen_values;
-
-    for (size_t mode_0=0; mode_0<n_sorted_mode; ++mode_0)
-    {
-        double best_overlap = overlap_matrix.row(mode_0).maxCoeff(&max_index);
-
-        if (best_overlap < 0.5)
-            printf("Warning: bad mode field matching\n\titeration: %zu\n\tbest overlap: %f\n\tmodes index: %zu\n\tmax_index: %zu\n", this->iteration, best_overlap, mode_0, max_index);
-
-
-        eigen_vectors.col(mode_0) = temporary_vector.col(max_index);
-        eigen_values.row(mode_0) = temporary_value.row(max_index);
-
-        overlap_matrix.col(max_index) *= 0;
+    const Eigen::MatrixXd overlaps = previous_eigen_vectors.transpose() * eigen_vectors;
+    const auto selected = match_modes(overlaps);
+    const Eigen::MatrixXd candidates = eigen_vectors;
+    const Eigen::VectorXd values = eigen_values;
+    for (size_t mode = 0; mode < n_sorted_mode; ++mode) {
+        const auto candidate = selected[mode];
+        const double overlap = overlaps(mode, candidate);
+        if (std::abs(overlap) < 0.5)
+            printf("Warning: weak mode match at slice %zu, mode %zu, overlap %.3f\n",
+                   iteration, mode, std::abs(overlap));
+        eigen_vectors.col(mode) = (overlap < 0 ? -1.0 : 1.0) * candidates.col(candidate);
+        eigen_values[mode] = values[candidate];
     }
 }
 

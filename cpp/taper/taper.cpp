@@ -207,6 +207,7 @@ LinearInterpolator AlphaProfile::get_itr_vs_distance_interpolation() const {
 
 
 void AlphaProfile::initialize() {
+    if (initialized_) return;
     if (add_end_of_taper_section_) {
         add_end_of_taper_segment();
     }

@@ -31,7 +31,6 @@ class Propagation:
         self.distance = distance
         self.profile = profile
         self.amplitudes = amplitudes
-        self.z_to_itr = self.profile.get_itr_vs_distance_interpolation()
 
     def plot(
         self,
@@ -56,7 +55,7 @@ class Propagation:
 
         """
         fig, ax = plt.subplots()
-        ax.set(xlabel="Propagation distance (z)", ylabel="Inverse taper ratio (ITR)")
+        ax.set(xlabel="Propagation distance (m)", ylabel="Modal power / real amplitude")
 
         x_values = self.distance[::sub_sampling]
 
@@ -69,7 +68,7 @@ class Propagation:
                 ax.plot(
                     x_values,
                     y_energy,
-                    label=f"{mode.stylized_label} Energy",
+                    label=f"{mode.stylized_label} Power",
                     linewidth=2.0,
                     linestyle="-",
                     color=color,
@@ -85,13 +84,13 @@ class Propagation:
                 )
 
         if show_energy:
-            total_energy = numpy.sqrt(
-                numpy.sum(numpy.abs(self.amplitudes) ** 2, axis=0)
-            )[::sub_sampling]
+            total_energy = numpy.sum(numpy.abs(self.amplitudes) ** 2, axis=0)[
+                ::sub_sampling
+            ]
             ax.plot(
                 x_values,
                 total_energy,
-                label="Total Energy",
+                label="Total power",
                 linewidth=3.0,
                 linestyle="--",
                 color="black",
