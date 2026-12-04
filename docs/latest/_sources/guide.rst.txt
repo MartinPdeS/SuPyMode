@@ -62,3 +62,32 @@ To inspect two nearly degenerate modes from the same boundary solve::
 Each column of ``matched`` compares fields at consecutive ITR slices.
 A subspace overlap near one means the selected span persists, even when the
 individual fields rotate. The first slice has no predecessor and reports NaN.
+
+Inspect assignments below the solver's absolute overlap threshold of 0.5::
+
+    for match in superset.weak_mode_matches:
+        print(match.mode.label, match.slice_index, match.inverse_taper_ratio, match.overlap)
+
+Each match identifies the returned mode and the later of the two slices. Compare
+individual and subspace overlaps around that slice. If both are low, try
+increasing ``n_step`` to bring slices closer together, or ``n_added_mode`` to include
+more candidate fields. If only the individual overlap is low, inspect the modes
+together, especially when their propagation constants are nearly equal.
+
+
+A propagation result stores distance in meters. Access modal power as an
+array of shape (number of modes, number of distances), or select the curve
+for one of the modes used in the solve::
+
+    input_mode = modes.by_label("LP01")
+    result = modes.propagate(profile=profile, launch=input_mode)
+    output_power = result.power_for(input_mode)[-1]
+    total_power = result.total_power
+    ax = result.plot_power()
+
+Use ``auto_label=True`` in the workflow to assign physical labels such as
+``LP01``. If a label occurs more than once, select the intended mode by index.
+For a coherent superposition, pass ``initial_amplitude`` with a complex
+amplitude for every mode in the current mode order. Power uses the launch
+amplitude normalization, so a single launch amplitude of 2 gives an initial
+total power of 4.
