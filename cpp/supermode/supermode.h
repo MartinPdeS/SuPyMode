@@ -58,7 +58,7 @@ public:
      */
     SuperMode(
         const size_t mode_number,
-        const Eigen::VectorXd &fields,
+        const Eigen::MatrixXd &fields,
         const Eigen::VectorXd &index,
         const Eigen::VectorXd &betas,
         const Eigen::VectorXd &eigen_value,
@@ -67,6 +67,7 @@ public:
     )
         :
             mode_number(mode_number),
+            solver_number(0),
             boundaries(boundaries),
             model_parameters(model_parameters),
             fields(fields),

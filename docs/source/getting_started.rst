@@ -13,10 +13,10 @@ Units and validation
 --------------------
 
 SuPyMode shares TypedUnit's registry, available as ``SuPyMode.ureg``.
-Wavelengths, coordinate vectors, grid spacings, taper radii, and segment lengths
-accept explicit compatible quantities. Existing bare values continue to mean
-SI metres. Workflow rotation angles accept explicit angular quantities or
-legacy bare degrees.
+Wavelengths, coordinate vectors, grid spacings, taper radii, segment lengths,
+and propagation distances and step sizes require length quantities. Cladding
+rotations require angle quantities. Specify the initial radius when creating a
+taper profile.
 
 TypedUnit validates inputs before conversion. Native model data, taper arrays,
 and numerical outputs retain their existing SI conventions. Supplied quantity
@@ -32,64 +32,73 @@ The generic interpolators continue to operate on numerical SI arrays.
 .. code-block:: python
 
    from SuPyMode import ureg
-   from SuPyMode.taper import AlphaProfile
+   from SuPyMode import Taper
 
-   profile = AlphaProfile(initial_radius=62.5 * ureg.micrometer)
+   taper = Taper(initial_radius=62.5 * ureg.micrometer)
 
-   profile.add_taper_segment(
+   taper.add_taper_segment(
        alpha=0.0,
        initial_heating_length=10 * ureg.millimeter,
        stretching_length=20 * ureg.millimeter,
    )
 
-   profile.initialize()
+   taper.initialize()
 
 Run a first fiber model
 -----------------------
 
-Lengths in this workflow are expressed in metres. The small grid and taper
-interval below are for learning the API; check convergence for scientific use.
+Use explicit quantities from ``SuPyMode.ureg`` to set up the cross-section, mode
+solve, and taper. The small grid and short taper interval below are intended
+for learning the API.
 
 .. code-block:: python
 
-   from SuPyMode.taper import AlphaProfile
-   from SuPyMode.workflow import (
-       Workflow, fiber_loader, Boundaries, BoundaryValue, DomainAlignment,
+   from SuPyMode import (
+       Boundaries, BoundaryValue, CrossSection, DomainAlignment, ModeSolver, Taper, ureg,
    )
 
-   fiber = fiber_loader.load_fiber(
-       fiber_name="SMF28", clad_refractive_index=1.4444, remove_cladding=False,
+   cross_section = CrossSection(
+       x_bounds=DomainAlignment.LEFT,
+       y_bounds=DomainAlignment.BOTTOM,
    )
-   workflow = Workflow(
-       fiber_list=[fiber], wavelength=1550e-9,
-       resolution=40, n_step=50, n_sorted_mode=2, n_added_mode=2,
-       itr_initial=1.0, itr_final=0.8, auto_label=True, debug_mode=0,
-       x_bounds=DomainAlignment.LEFT, y_bounds=DomainAlignment.BOTTOM,
-       boundaries=[Boundaries(
-           right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC,
-       )],
+   cross_section.add_fiber(
+       name="SMF28", clad_refractive_index=1.4444, remove_cladding=False,
    )
-   modes = workflow.solve()
+   solver = ModeSolver(
+       cross_section=cross_section,
+       wavelength=1550 * ureg.nanometer,
+       resolution=40,
+       n_slices=50,
+       n_modes=2,
+       n_extra_candidates=2,
+       inverse_taper_ratio_end=0.8,
+       boundaries=[
+           Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC),
+       ],
+   )
+   modes = solver.solve()
    modes.plot_index()
 
-   profile = AlphaProfile(symmetric=False, add_end_of_taper_section=False)
-   profile.add_taper_segment(
-       alpha=0.1, initial_heating_length=100e-6, stretching_length=10e-6,
+   taper = Taper(
+       initial_radius=62.5 * ureg.micrometer, add_end_of_taper_section=False,
+   )
+   taper.add_taper_segment(
+       alpha=0.1,
+       initial_heating_length=100 * ureg.micrometer,
+       stretching_length=10 * ureg.micrometer,
    )
    input_mode = modes.by_label("LP01")
-   result = modes.propagate(profile=profile, launch=input_mode)
+   result = modes.propagate(taper=taper, launch=input_mode)
    output_power = result.power_for(input_mode)[-1]
    result.plot_power()
 
-The launch puts unit amplitude in ``LP01`` and zero amplitude in the other
-modes. ``output_power`` is the fraction of launch power in ``LP01`` at the
-end of the taper. Use ``modes.plot_field()`` to inspect the mode shapes.
+The launch puts unit amplitude in ``LP01`` and zero amplitude in the other modes.
+``output_power`` is the fraction of launch power in ``LP01`` at the taper output.
+``result.distance`` is a length quantity that can also be passed as ``t_eval``.
 
-To inspect or edit the mesh before solving, call
-``geometry = workflow.initialize_geometry()``. A subsequent ``solve()``
-reuses that geometry. Each solve computes a fresh set of modes.
+To inspect the mesh before solving, use
+``cross_section.build_mesh(resolution=solver.resolution).plot()``. To inspect
+mode shapes after solving, use ``modes.plot_field()``.
 
-Inspect fields as well as effective indices when checking mode order. Continue
-with :doc:`guide` or the :doc:`gallery/workflow/plot_workflow_01` example.
-
-If installation or rendering fails, see :doc:`troubleshooting`.
+Continue with :doc:`guide` for transfer matrices, archived modes, and convergence
+studies. If installation or rendering fails, see :doc:`troubleshooting`.

@@ -1,4 +1,5 @@
 #include <pybind11/pybind11.h>
+#include <pybind11/eigen.h>
 #include "supermode.h"
 
 namespace py = pybind11;
@@ -55,69 +56,23 @@ PYBIND11_MODULE(supermode, module)
 
         )pbdoc"
     )
-    .def(
-        // pybind11::init<
-        //     const size_t,
-        //     const pybind11::array_t<double> &,
-        //     const pybind11::array_t<double> &,
-        //     const pybind11::array_t<double> &,
-        //     const pybind11::array_t<double> &,
-        //     const ModelParameters &,
-        //     const Boundaries&
-        // >(),
-        pybind11::init(
-            [](
-                const size_t mode_number,
-                const pybind11::array_t<double> &fields,
-                const pybind11::array_t<double> &index,
-                const pybind11::array_t<double> &betas,
-                const pybind11::array_t<double> &eigen_value,
-                const ModelParameters &model_parameters,
-                const Boundaries& boundaries
-            ) {
-                Eigen::VectorXd fields_eigen = NumpyInterface::convert_py_to_eigen(fields, model_parameters.nx * model_parameters.ny, model_parameters.n_slice);
-                Eigen::VectorXd index_eigen = NumpyInterface::convert_py_to_eigen(index, model_parameters.n_slice);
-                Eigen::VectorXd betas_eigen = NumpyInterface::convert_py_to_eigen(betas, model_parameters.n_slice);
-                Eigen::VectorXd eigen_value_eigen = NumpyInterface::convert_py_to_eigen(eigen_value, model_parameters.n_slice);
-
-                return std::make_shared<SuperMode>(
-                    mode_number,
-                    fields_eigen,
-                    index_eigen,
-                    betas_eigen,
-                    eigen_value_eigen,
-                    model_parameters,
-                    boundaries
-                );
+    .def_static(
+        "_from_solution",
+        [](size_t mode_number, const Eigen::MatrixXd& fields, const Eigen::VectorXd& index,
+           const Eigen::VectorXd& betas, const Eigen::VectorXd& eigenvalues,
+           const ModelParameters& parameters, const Boundaries& boundaries) {
+            const auto slices = static_cast<Eigen::Index>(parameters.n_slice);
+            const auto grid_points = static_cast<Eigen::Index>(parameters.nx * parameters.ny);
+            if (slices < 2 || fields.rows() != grid_points || fields.cols() != slices ||
+                index.size() != slices || betas.size() != slices || eigenvalues.size() != slices ||
+                !fields.allFinite() || !index.allFinite() || !betas.allFinite() || !eigenvalues.allFinite()) {
+                throw py::value_error("Archived mode arrays must be finite and match the model grid.");
             }
-        ),
-        pybind11::arg("mode_number"),
-        pybind11::arg("fields"),
-        pybind11::arg("index"),
-        pybind11::arg("betas"),
-        pybind11::arg("eigen_value"),
-        pybind11::arg("model_parameters"),
-        pybind11::arg("boundaries"),
-        R"pbdoc(
-            Constructor for SuperMode with full field data and parameters.
-
-            Parameters
-            ----------
-            mode_number : int
-                Identifier for the supermode (e.g., 0 for fundamental, 1 for first higher-order mode).
-            fields : numpy.ndarray
-                Complex field distribution of the supermode, typically flattened from a 2D grid.
-            index : numpy.ndarray
-                Effective index distribution associated with the supermode.
-            betas : numpy.ndarray
-                Propagation constants for the supermode.
-            eigen_value : numpy.ndarray
-                Eigenvalues from the mode solver corresponding to the supermode.
-            model_parameters : ModelParameters
-                Physical and computational parameters defining the coupled system.
-            boundaries : Boundaries
-                Boundary conditions applied in the mode solver.
-        )pbdoc"
+            return std::make_shared<SuperMode>(
+                mode_number, fields, index, betas, eigenvalues, parameters, boundaries);
+        },
+        py::arg("mode_number"), py::arg("fields"), py::arg("index"), py::arg("betas"),
+        py::arg("eigenvalues"), py::arg("model_parameters"), py::arg("boundaries")
     )
     .def_readonly(
         "fields",
@@ -612,51 +567,6 @@ PYBIND11_MODULE(supermode, module)
             - Mismatched coordinate systems
             - Different wavelengths or frequencies
             - Inconsistent boundary conditions
-
-        )pbdoc"
-    )
-    .def(
-        pybind11::pickle(
-            [](const SuperMode &supermode) {
-                return pybind11::make_tuple(
-                    supermode.mode_number,
-                    NumpyInterface::eigen_to_ndarray<double>(supermode.fields, {supermode.model_parameters.nx * supermode.model_parameters.ny, supermode.model_parameters.n_slice}),
-                    NumpyInterface::eigen_to_ndarray<double>(supermode.index, {supermode.model_parameters.n_slice}),
-                    NumpyInterface::eigen_to_ndarray<double>(supermode.betas, {supermode.model_parameters.n_slice}),
-                    NumpyInterface::eigen_to_ndarray<double>(supermode.eigen_value, {supermode.model_parameters.n_slice}),
-                    supermode.model_parameters,
-                    supermode.boundaries
-                );
-            },
-            [](const pybind11::tuple &tuple) {
-                return SuperMode{
-                    tuple[0].cast<size_t>(),                             // mode_number
-                    tuple[1].cast<Eigen::VectorXd>(),                    // fields
-                    tuple[2].cast<Eigen::VectorXd>(),                    // index
-                    tuple[3].cast<Eigen::VectorXd>(),                    // betas
-                    tuple[4].cast<Eigen::VectorXd>(),                    // eigen_values
-                    tuple[5].cast<ModelParameters>(),                    // Model parameters
-                    tuple[6].cast<Boundaries>()                          // boundaries
-                }; // load
-            }
-        ),
-        R"pbdoc(
-            Enable Python pickle serialization support.
-
-            Provides serialization and deserialization capabilities for SuperMode
-            objects, allowing them to be saved to files, transmitted over networks,
-            or used in parallel computing environments.
-
-            Notes
-            -----
-            Pickle support enables:
-            - Saving SuperMode objects to disk for later analysis
-            - Parallel processing with multiprocessing module
-            - Caching expensive computations
-            - Inter-process communication in distributed computing
-
-            The pickle protocol preserves all computed fields, parameters,
-            and internal state, allowing full reconstruction of the object.
 
         )pbdoc"
     )

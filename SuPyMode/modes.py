@@ -2,8 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import logging
-import pickle
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import combinations, product
 from pathlib import Path
 from typing import List, Optional
@@ -11,19 +10,19 @@ import numpy
 from scipy.integrate import solve_ivp
 from scipy.interpolate import interp1d
 from SuPyMode.model_parameters import ModelParameters
-from SuPyMode.propagation import Propagation
+from SuPyMode.propagation import ModalTransfer, ModeChannel, Propagation
 from SuPyMode.supermode import SUPERMODE
-from SuPyMode.superset_plots import SuperSetPlots
-from SuPyMode.taper import AlphaProfile
+from SuPyMode.mode_plots import ModeSetPlots
+from SuPyMode.taper import Taper
 from SuPyMode.units import (
     Finite,
     Length,
     NoUnit,
     Positive,
-    Quantity,
     Scalar,
     Vector,
     unit_validator,
+    ureg,
 )
 from SuPyMode.utils import parse_filename
 
@@ -51,7 +50,7 @@ class WeakModeMatch:
 
 
 @dataclass
-class SuperSet(SuperSetPlots):
+class ModeSet(ModeSetPlots):
     """
     A set of supermodes calculated for a specific optical fiber configuration.
 
@@ -65,6 +64,7 @@ class SuperSet(SuperSetPlots):
     """
 
     model_parameters: ModelParameters
+    solve_settings: dict = field(default_factory=dict)
 
     def __post_init__(self):
         self._transmission_matrix = None
@@ -76,14 +76,13 @@ class SuperSet(SuperSetPlots):
             numpy.arange(itr_list.size),
         )
 
-    def __setstate__(self, state):
-        """Restore saved results and initialize fields absent from older supersets."""
-        self.__dict__.update(state)
-        self._transmission_matrix = None
-        self.__dict__.setdefault("_weak_mode_matches", [])
+    def __getitem__(self, index: int) -> SUPERMODE:
+        """Return the mode at an index in the current basis."""
+        return self.supermodes[index]
 
-    def __getitem__(self, idx: int) -> SUPERMODE:
-        return self.supermodes[idx]
+    def __len__(self) -> int:
+        """Return the number of retained modes."""
+        return len(self.supermodes)
 
     def by_label(self, label: str) -> SUPERMODE:
         """Return the unique solved mode with the given label.
@@ -325,7 +324,6 @@ class SuperSet(SuperSetPlots):
         for n, label in enumerate(label_list):
             self[n].label = label
 
-            setattr(self, label, self[n])
 
     def reset_labels(self) -> None:
         """
@@ -396,36 +394,37 @@ class SuperSet(SuperSetPlots):
 
         return t_matrix
 
-    def compute_coupling_factor(self, *, coupler_length: float) -> numpy.ndarray:
+    @unit_validator
+    def compute_coupling_factor(self, *, coupler_length: Length[Scalar, Finite, Positive]) -> numpy.ndarray:
         """
         Compute the coupling factor defined by the derivative of the inverse taper ratio.
 
         Parameters
         ----------
-        coupler_length : float
-            Length of the coupler.
+        coupler_length : Quantity
+            Positive coupler length.
 
         Returns
         -------
         numpy.ndarray
-            Coupling factor as a function of distance in the coupler.
+            Coupling factor in inverse metres along the coupler.
         """
-        dx = coupler_length / (self.model_parameters.n_slice)
+        dx = coupler_length.m_as("meter") / (self.model_parameters.n_slice)
 
         ditr = numpy.gradient(numpy.log(self.model_parameters.itr_list), axis=0)
 
         return ditr / dx
 
-    def get_transmision_matrix_from_profile(
-        self, *, profile: AlphaProfile, add_coupling: bool = True
+    def sample_coupled_mode_operator(
+        self, *, taper: Taper, add_coupling: bool = True
     ) -> tuple:
         """
-        Get the transmission matrix from the given profile.
+        Get the transmission matrix from the given taper.
 
         Parameters
         ----------
-        profile : AlphaProfile
-            Z-profile of the coupler.
+        taper : Taper
+            Z-taper of the coupler.
         add_coupling : bool, optional
             Whether to add coupling to the transmission matrix (default is True).
 
@@ -434,14 +433,14 @@ class SuperSet(SuperSetPlots):
         tuple
             Tuple containing distance, ITR vector, and transmission matrix.
         """
-        profile.initialize()
+        taper.initialize()
 
         grid = numpy.asarray(self.model_parameters.itr_list)
-        profile_itr = numpy.asarray(profile.itr_list)
+        profile_itr = numpy.asarray(taper.itr_list)
         lower, upper = profile_itr.min(), profile_itr.max()
         if lower < grid.min() or upper > grid.max():
             raise ValueError(
-                "The entire taper profile must lie within the solved ITR range."
+                "The entire taper taper must lie within the solved ITR range."
             )
         interior = grid[(grid > lower) & (grid < upper)]
         sub_itr_vector = numpy.unique(numpy.r_[lower, interior, upper])[::-1]
@@ -451,10 +450,10 @@ class SuperSet(SuperSetPlots):
             sub_t_matrix = self.add_coupling_to_t_matrix(
                 t_matrix=sub_t_matrix,
                 itr_list=sub_itr_vector,
-                adiabatic_factor=profile.evaluate_adiabatic_factor(itr=sub_itr_vector),
+                adiabatic_factor=taper.evaluate_adiabatic_factor(itr=sub_itr_vector),
             )
 
-        sub_distance = profile.evaluate_distance_vs_itr(sub_itr_vector)
+        sub_distance = taper.evaluate_distance_vs_itr(sub_itr_vector)
 
         return sub_distance, sub_itr_vector, sub_t_matrix
 
@@ -462,32 +461,36 @@ class SuperSet(SuperSetPlots):
     def propagate(
         self,
         *,
-        profile: AlphaProfile,
+        taper: Taper,
         initial_amplitude: NoUnit[Vector, Finite] | None = None,
         launch: SUPERMODE | None = None,
-        max_step: (
-            Length[Scalar, Finite, Positive] | NoUnit[Scalar, Finite, Positive] | None
-        ) = None,
+        max_step: Length[Scalar, Finite, Positive] | None = None,
+        first_step: Length[Scalar, Finite, Positive] | None = None,
+        t_eval: Length[Vector, Finite] | None = None,
         add_coupling: bool = True,
         method: str = "RK45",
         rotating_frame: bool = True,
         **kwargs: dict,
     ) -> Propagation:
         """
-        Propagate the amplitudes of the supermodes in a coupler based on the given profile.
+        Propagate the amplitudes of the supermodes in a coupler based on the given taper.
 
         Parameters
         ----------
-        profile : AlphaProfile
-            The z-profile of the coupler.
+        taper : Taper
+            The z-taper of the coupler.
         initial_amplitude : array_like of complex, optional
             One dimensionless amplitude per mode in the current mode order.
             Supply exactly one of `initial_amplitude` and `launch`.
         launch : SUPERMODE, optional
             A mode from this solve to launch with unit amplitude. All other
             modes start at zero amplitude.
-        max_step : float, optional
-            The maximum step size used by the solver (default is None).
+        max_step : Quantity, optional
+            Maximum integration step as a positive length.
+        first_step : Quantity, optional
+            Initial integration step as a positive length.
+        t_eval : Quantity, optional
+            One-dimensional array of output distances as a length quantity.
         add_coupling : bool, optional
             Whether to add coupling to the transmission matrix (default is True).
         method : str, optional
@@ -497,7 +500,7 @@ class SuperSet(SuperSetPlots):
             restore its phase in the output. Events and custom Jacobians use
             laboratory-frame integration so callbacks receive physical amplitudes.
         **kwargs : dict
-            Additional solve_ivp options. Use t_eval to select output distances in meters.
+            Additional solve_ivp options. Callbacks receive numerical distances in metres.
 
         Returns
         -------
@@ -521,17 +524,25 @@ class SuperSet(SuperSetPlots):
             else:
                 raise ValueError("Select a launch mode from this solved mode set.")
 
-        if isinstance(max_step, Quantity):
-            max_step = float(max_step.to("meter").magnitude)
+        max_step_meters = max_step.m_as("meter") if max_step is not None else None
+        if first_step is not None:
+            kwargs["first_step"] = first_step.m_as("meter")
+        if t_eval is not None:
+            output_distances = t_eval.m_as("meter")
+            if numpy.iscomplexobj(output_distances):
+                raise ValueError("t_eval must contain real distances.")
+            kwargs["t_eval"] = output_distances
 
-        initial_amplitude = self.interpret_initial_input(initial_amplitude)
+        initial_amplitude = numpy.asarray(initial_amplitude, dtype=complex)
+        if initial_amplitude.shape != (len(self.supermodes),):
+            raise ValueError(f"Provide one initial amplitude per mode ({len(self.supermodes)} total).")
         sub_distance, sub_itr_vector, sub_t_matrix = (
-            self.get_transmision_matrix_from_profile(
-                profile=profile, add_coupling=False
+            self.sample_coupled_mode_operator(
+                taper=taper, add_coupling=False
             )
         )
-        distance = numpy.asarray(profile.distance)
-        taper_ratio = numpy.asarray(profile.itr_list)
+        distance = numpy.asarray(taper.distance)
+        taper_ratio = numpy.asarray(taper.itr_list)
         rotating_frame = (
             rotating_frame
             and kwargs.get("events") is None
@@ -543,12 +554,12 @@ class SuperSet(SuperSetPlots):
             beta = sub_t_matrix[indices, indices].real
             reference_beta = (beta.min() + beta.max()) / 2
             sub_t_matrix[indices, indices] -= reference_beta
-            if max_step is None:
+            if max_step_meters is None:
                 # Resolve local variation in the tabulated coupling coefficients.
                 spacing = numpy.abs(numpy.diff(sub_distance))
-                max_step = min(spacing[spacing > 0], default=distance[-1])
-        elif max_step is None:
-            max_step = self.model_parameters.wavelength / 200
+                max_step_meters = min(spacing[spacing > 0], default=distance[-1])
+        elif max_step_meters is None:
+            max_step_meters = self.model_parameters.wavelength / 200
 
         z_to_itr = interp1d(distance, taper_ratio)
         itr_to_t_matrix = interp1d(sub_itr_vector, sub_t_matrix)
@@ -580,7 +591,7 @@ class SuperSet(SuperSetPlots):
             t_span=[distance[0], distance[-1]],
             method=method,
             vectorized=True,
-            max_step=max_step,
+            max_step=max_step_meters,
             **kwargs,
         )
 
@@ -598,48 +609,12 @@ class SuperSet(SuperSetPlots):
             )
 
         return Propagation(
-            superset=self,
+            mode_set=self,
             amplitudes=amplitudes,
-            distance=sol.t,
-            profile=profile,
+            distance=sol.t * ureg.meter,
+            taper=taper,
             z_to_itr=z_to_itr,
         )
-
-    def interpret_initial_input(
-        self, initial_amplitude: list | SUPERMODE
-    ) -> numpy.ndarray:
-        """
-        Interpret the initial amplitude input to ensure compatibility with the expected number of supermodes.
-
-        Parameters
-        ----------
-        initial_amplitude : list or SUPERMODE
-            The initial amplitude as either a list of complex numbers or a SUPERMODE object.
-
-        Returns
-        -------
-        numpy.ndarray
-            The initial amplitudes as a NumPy array of complex numbers.
-
-        Raises
-        ------
-        ValueError
-            If the length of the initial amplitude list does not match the number of supermodes.
-        """
-        if isinstance(initial_amplitude, SUPERMODE):
-            amplitudes = initial_amplitude.amplitudes
-        else:
-            amplitudes = initial_amplitude
-
-        amplitude_size = len(amplitudes)
-        number_of_supermodes = len(self.supermodes)
-
-        if amplitude_size != number_of_supermodes:
-            raise ValueError(
-                f"Amplitudes size: {amplitude_size} does not match with the number of supermodes: {number_of_supermodes}"
-            )
-
-        return numpy.asarray(amplitudes, dtype=complex)
 
     def _sort_modes(self, ordering_keys) -> List[SUPERMODE]:
         """
@@ -667,8 +642,6 @@ class SuperSet(SuperSetPlots):
         Sort supermodes in descending order of their propagation constants (beta).
         """
         lexort_index = ([-mode.get_betas()[-1] for mode in self.supermodes],)
-
-        print(lexort_index)
 
         self.all_supermodes = self._sort_modes(lexort_index)
 
@@ -790,25 +763,64 @@ class SuperSet(SuperSetPlots):
 
         return set(mode_combinations)
 
-    @parse_filename
-    def save_instance(self, filename: str) -> Path:
-        """
-        Save the SuperSet instance as a serialized pickle file.
+    def save(self, *, filename: Path | str) -> Path:
+        """Save the solved fields and settings in a versioned NumPy archive."""
+        from SuPyMode._mode_archive import save_modes
+
+        return save_modes(mode_set=self, filename=filename)
+
+    @classmethod
+    def load(cls, *, filename: Path | str) -> "ModeSet":
+        """Load a versioned archive and reconstruct a propagatable mode set."""
+        from SuPyMode._mode_archive import load_modes
+
+        try:
+            return load_modes(mode_set_type=cls, filename=filename)
+        except (AttributeError, KeyError, TypeError, OverflowError) as error:
+            raise ValueError("Malformed SuPyMode mode archive.") from error
+
+    def transfer_matrix(
+        self, *, taper: Taper, add_coupling: bool = True,
+        max_step: Length[Scalar, Finite, Positive] | None = None,
+        method: str = "RK45", rtol: float = 1e-8, atol: float = 1e-10,
+    ) -> ModalTransfer:
+        """Propagate each unit modal launch and collect its output amplitudes.
 
         Parameters
         ----------
-        filename : str
-            Filename for the serialized instance.
+        taper : Taper
+            Longitudinal taper used for every launch.
+        add_coupling : bool, optional
+            Include coupling between compatible modes.
+        max_step : Quantity, optional
+            Maximum longitudinal integration step as a length quantity.
+        method : str, optional
+            Integration method.
+        rtol, atol : float, optional
+            Relative and absolute integration tolerances.
 
         Returns
         -------
-        Path
-            The path to the saved instance file.
+        ModalTransfer
+            Complex amplitudes indexed by output mode first and input mode
+            second. Includes only the retained modal basis.
         """
-        with open(filename.with_suffix(".pickle"), "wb") as output_file:
-            pickle.dump(self, output_file, pickle.HIGHEST_PROTOCOL)
-
-        return filename
+        if not self.supermodes:
+            raise ValueError("A modal transfer matrix requires at least one solved mode.")
+        taper.initialize()
+        endpoint = ureg.Quantity([taper.distance[-1]], "meter")
+        basis = tuple(
+            ModeChannel(label=mode.label, mode_number=mode.mode_number, solver_number=mode.solver_number)
+            for mode in self.supermodes
+        )
+        columns = [
+            self.propagate(
+                taper=taper, launch=mode, t_eval=endpoint,
+                add_coupling=add_coupling, max_step=max_step, method=method, rtol=rtol, atol=atol,
+            ).amplitudes[:, -1]
+            for mode in self.supermodes
+        ]
+        return ModalTransfer(amplitudes=numpy.column_stack(columns), output_modes=basis, input_modes=basis)
 
     @parse_filename
     def export_data(
@@ -818,7 +830,7 @@ class SuperSet(SuperSetPlots):
         combination: list | str = "pairs",
     ) -> Path:
         """
-        Export the SuperSet data as CSV files, saving specific attributes of the modes or combinations of modes.
+        Export the ModeSet data as CSV files, saving specific attributes of the modes or combinations of modes.
 
         Parameters
         ----------
@@ -835,7 +847,7 @@ class SuperSet(SuperSetPlots):
             The path to the directory where the files were saved.
         """
         mode_of_interest = self.interpret_mode_of_interest(
-            superset=self, mode_of_interest=mode_of_interest
+            mode_set=self, mode_of_interest=mode_of_interest
         )
 
         combination = self.interpret_combination(

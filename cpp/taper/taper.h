@@ -14,9 +14,9 @@
 #include "interpolator.h"
 #include "taper_section.h"
 
-class AlphaProfile {
+class Taper {
 public:
-    AlphaProfile(
+    Taper(
         double initial_radius = 1.0,
         std::size_t n_point = 200,
         bool symmetric = false,
@@ -99,7 +99,7 @@ public:
 
     Interpolator1D get_itr_vs_distance_interpolation_object() const {
         ensure_initialized_("get_itr_vs_distance_interpolation");
-        return Interpolator1D(distance_, itr_list_, false, 0.0);
+        return Interpolator1D(distance_, itr_list_, false, 0.0, true);
     }
 
     Interpolator1D get_distance_vs_itr_interpolation_object() const {

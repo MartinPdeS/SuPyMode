@@ -1,14 +1,12 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 from typing import TYPE_CHECKING
-
 import matplotlib.pyplot as plt
 import numpy
 from matplotlib.backends.backend_pdf import PdfPages
 from mpl_toolkits.axes_grid1 import make_axes_locatable
-from MPSPlots import helper
-
-from SuPyMode.taper import AlphaProfile
+from SuPyMode.plotting import matplotlib_plot
+from SuPyMode.taper import Taper
 from SuPyMode.supermode import SUPERMODE
 from SuPyMode.utils import (
     parse_filename,
@@ -16,10 +14,10 @@ from SuPyMode.utils import (
 )
 
 if TYPE_CHECKING:
-    from SuPyMode.superset import SuperSet
+    from SuPyMode.modes import ModeSet
 
 
-class SuperSetPlots(object):
+class ModeSetPlots(object):
 
     @staticmethod
     def test_valid_input(
@@ -32,7 +30,7 @@ class SuperSetPlots(object):
 
     @staticmethod
     def interpret_mode_of_interest(
-        superset: "SuperSet", mode_of_interest: str | SUPERMODE | list[SUPERMODE]
+        mode_set: "ModeSet", mode_of_interest: str | SUPERMODE | list[SUPERMODE]
     ) -> list[SUPERMODE]:
         """
         Resolves the mode of interest from user input to the appropriate list of SUPERMODE instances
@@ -40,7 +38,7 @@ class SuperSetPlots(object):
 
         Parameters
         ----------
-        superset : SuperSet
+        mode_set : ModeSet
             Superset containing the available modes.
         mode_of_interest : str or SUPERMODE or list of SUPERMODE
             A category ("fundamental", "non-fundamental", or "all"), one mode,
@@ -61,11 +59,11 @@ class SuperSetPlots(object):
         if isinstance(mode_of_interest, str):
             match mode_of_interest:
                 case "fundamental":
-                    return superset.fundamental_supermodes
+                    return mode_set.fundamental_supermodes
                 case "non-fundamental":
-                    return superset.non_fundamental_supermodes
+                    return mode_set.non_fundamental_supermodes
                 case "all":
-                    return superset.supermodes
+                    return mode_set.supermodes
                 case _:
                     raise ValueError(
                         f"Unrecognized mode category '{mode_of_interest}'. Expected 'fundamental', 'non-fundamental', or 'all'."
@@ -83,7 +81,7 @@ class SuperSetPlots(object):
             "mode_of_interest must be either 'fundamental', 'non-fundamental', 'all', a SUPERMODE instance, or a list of SUPERMODE instances."
         )
 
-    @helper.pre_plot(nrows=1, ncols=1)
+    @matplotlib_plot(create_axes=True)
     def plot_index(
         self,
         axes: plt.Axes,
@@ -105,7 +103,7 @@ class SuperSetPlots(object):
             The figure object containing the generated plots. This can be customized further or saved to a file.
         """
         mode_of_interest = self.interpret_mode_of_interest(
-            superset=self, mode_of_interest=mode_of_interest
+            mode_set=self, mode_of_interest=mode_of_interest
         )
 
         for mode in mode_of_interest:
@@ -113,7 +111,7 @@ class SuperSetPlots(object):
 
         axes.legend()
 
-    @helper.pre_plot(nrows=1, ncols=1)
+    @matplotlib_plot(create_axes=True)
     def plot_beta(
         self, axes: plt.Axes, mode_of_interest: list[SUPERMODE] | str = "all"
     ) -> plt.Figure:
@@ -130,7 +128,7 @@ class SuperSetPlots(object):
         Examples
         --------
         >>> fig, ax = plt.subplots()
-        >>> superset_plots.plot_index(ax=ax, mode_of_interest=[mode1, mode2])
+        >>> mode_set.plot_index(axes=ax, mode_of_interest=[mode1, mode2])
         >>> plt.show()
 
         Returns
@@ -139,7 +137,7 @@ class SuperSetPlots(object):
             The figure object containing the generated plots. This can be customized further or saved to a file.
         """
         mode_of_interest = self.interpret_mode_of_interest(
-            superset=self, mode_of_interest=mode_of_interest
+            mode_set=self, mode_of_interest=mode_of_interest
         )
 
         for mode in mode_of_interest:
@@ -147,7 +145,7 @@ class SuperSetPlots(object):
 
         axes.legend()
 
-    @helper.pre_plot(nrows=1, ncols=1)
+    @matplotlib_plot(create_axes=True)
     def plot_eigen_value(
         self, axes: plt.Axes, mode_of_interest: list[SUPERMODE] | str = "all"
     ) -> plt.Figure:
@@ -164,7 +162,7 @@ class SuperSetPlots(object):
         Examples
         --------
         >>> fig, ax = plt.subplots()
-        >>> superset_plots.plot_index(ax=ax, mode_of_interest=[mode1, mode2])
+        >>> mode_set.plot_index(axes=ax, mode_of_interest=[mode1, mode2])
         >>> plt.show()
 
         Returns
@@ -173,7 +171,7 @@ class SuperSetPlots(object):
             The figure object containing the generated plots. This can be customized further or saved to a file.
         """
         mode_of_interest = self.interpret_mode_of_interest(
-            superset=self, mode_of_interest=mode_of_interest
+            mode_set=self, mode_of_interest=mode_of_interest
         )
 
         for mode in mode_of_interest:
@@ -181,7 +179,7 @@ class SuperSetPlots(object):
 
         axes.legend()
 
-    @helper.pre_plot(nrows=1, ncols=1)
+    @matplotlib_plot(create_axes=True)
     def plot_beating_length(
         self,
         axes: plt.Axes,
@@ -206,7 +204,7 @@ class SuperSetPlots(object):
             The figure object containing the generated plots. This can be customized further or saved to a file.
         """
         mode_of_interest = self.interpret_mode_of_interest(
-            superset=self, mode_of_interest=mode_of_interest
+            mode_set=self, mode_of_interest=mode_of_interest
         )
 
         combination = self.interpret_combination(
@@ -214,11 +212,11 @@ class SuperSetPlots(object):
         )
 
         for mode_0, mode_1 in combination:
-            mode_0.beating_length.plot(ax=axes, other_supermode=mode_1)
+            mode_0.beating_length.plot(ax=axes, other_supermode=mode_1, show=False)
 
         axes.legend()
 
-    @helper.pre_plot(nrows=1, ncols=1)
+    @matplotlib_plot(create_axes=True)
     def plot_normalized_coupling(
         self,
         axes: plt.Axes,
@@ -243,7 +241,7 @@ class SuperSetPlots(object):
             The figure object containing the generated plots. This can be customized further or saved to a file.
         """
         mode_of_interest = self.interpret_mode_of_interest(
-            superset=self, mode_of_interest=mode_of_interest
+            mode_set=self, mode_of_interest=mode_of_interest
         )
 
         combination = self.interpret_combination(
@@ -253,13 +251,13 @@ class SuperSetPlots(object):
         for mode_0, mode_1 in combination:
             mode_0.normalized_coupling.plot(ax=axes, other_supermode=mode_1, show=False)
 
-    @helper.pre_plot(nrows=1, ncols=1)
+    @matplotlib_plot(create_axes=True)
     def plot_adiabatic(
         self,
         axes: plt.Axes,
         mode_of_interest: list[SUPERMODE] | str = "all",
         combination: list | str = "pairs",
-        add_profile: list[AlphaProfile] = None,
+        add_profile: list[Taper] = None,
     ) -> plt.Figure:
         """
         Render a figure representing the adiabatic criterion for each mode combination as a function of inverse taper ratio (ITR).
@@ -272,7 +270,7 @@ class SuperSetPlots(object):
             List of modes to be plotted.
         combination : list
             List of mode combinations.
-        add_profile : list of AlphaProfile, optional
+        add_profile : list of Taper, optional
             List of profiles to add to the plot (default is an empty list).
 
         Returns
@@ -281,7 +279,7 @@ class SuperSetPlots(object):
             The figure object containing the generated plots. This can be customized further or saved to a file.
         """
         mode_of_interest = self.interpret_mode_of_interest(
-            superset=self, mode_of_interest=mode_of_interest
+            mode_set=self, mode_of_interest=mode_of_interest
         )
 
         combination = self.interpret_combination(
@@ -295,7 +293,7 @@ class SuperSetPlots(object):
             for profile in numpy.atleast_1d(add_profile):
                 profile.render_adiabatic_factor_vs_itr_on_ax(ax=axes, line_style="--")
 
-    @helper.post_mpl_plot
+    @matplotlib_plot()
     def plot_field(
         self,
         mode_of_interest: list = "all",
@@ -329,7 +327,7 @@ class SuperSetPlots(object):
             The figure object containing the generated plots. This can be customized further or saved to a file.
         """
         mode_of_interest = self.interpret_mode_of_interest(
-            superset=self, mode_of_interest=mode_of_interest
+            mode_set=self, mode_of_interest=mode_of_interest
         )
 
         # Interpret input lists
@@ -340,7 +338,7 @@ class SuperSetPlots(object):
         )
 
         mode_of_interest = self.interpret_mode_of_interest(
-            superset=self, mode_of_interest=mode_of_interest
+            mode_set=self, mode_of_interest=mode_of_interest
         )
 
         n_mode = len(mode_of_interest)
@@ -368,7 +366,7 @@ class SuperSetPlots(object):
 
         return figure
 
-    @helper.post_mpl_plot
+    @matplotlib_plot()
     def plot_geometry(self) -> plt.Figure:
         """
         Render the geometry of the taper on the provided axes.
@@ -473,7 +471,7 @@ class SuperSetPlots(object):
 
         Examples
         --------
-        >>> superset_plots.generate_pdf_report(filename="coupler_report", itr_list=[0.1, 0.2, 0.5], mode_of_interest=['LP01', 'LP11'])
+        >>> mode_set.generate_pdf_report(filename="coupler_report", itr_list=[0.1, 0.2, 0.5], mode_of_interest=['LP01', 'LP11'])
         This will generate a PDF report named 'coupler_report.pdf' containing plots for the specified modes at given ITR values.
         """
         kwargs = dict(show=False, mode_of_interest=mode_of_interest)

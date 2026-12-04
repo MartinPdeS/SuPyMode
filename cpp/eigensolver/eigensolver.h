@@ -27,7 +27,6 @@ class EigenSolver
         double tolerance;
         size_t accuracy;
         size_t extrapolation_order;
-        double wavelength;
 
         size_t n_computed_mode;
         size_t n_sorted_mode;

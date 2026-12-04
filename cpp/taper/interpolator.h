@@ -15,12 +15,14 @@ public:
         std::vector<double> x_values,
         std::vector<double> y_values,
         bool bounds_error,
-        double fill_value
+        double fill_value,
+        bool requires_distance_units = false
     )
         : x_(std::move(x_values)),
           y_(std::move(y_values)),
           bounds_error_(bounds_error),
-          fill_value_(fill_value)
+          fill_value_(fill_value),
+          requires_distance_units_(requires_distance_units)
     {
         if (x_.size() != y_.size()) throw std::invalid_argument("Interpolator1D: x and y size mismatch.");
         if (x_.size() < 2) throw std::invalid_argument("Interpolator1D: need at least 2 points.");
@@ -63,6 +65,7 @@ public:
 
     bool bounds_error() const { return bounds_error_; }
     double fill_value() const { return fill_value_; }
+    bool requires_distance_units() const { return requires_distance_units_; }
     double x_min() const { return x_.front(); }
     double x_max() const { return x_.back(); }
 
@@ -71,6 +74,7 @@ private:
     std::vector<double> y_;
     bool bounds_error_ = false;
     double fill_value_ = 0.0;
+    bool requires_distance_units_ = false;
 };
 
 

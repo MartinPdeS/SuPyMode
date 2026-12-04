@@ -1,27 +1,23 @@
-from SuPyMode.workflow import AlphaProfile
-from SuPyMode.plotter import Plotter
+from SuPyMode import ureg
+from SuPyMode import Taper
+from SuPyMode.plotter import generate_propagation_gif
 
-profile = AlphaProfile(symmetric=True, add_end_of_taper_section=True)
+profile = Taper(initial_radius=62.5 * ureg.micrometer, symmetric=True, add_end_of_taper_section=True)
 
 
 # %%
 # Adding a first taper segment with large initial heating length (i.e. slow reduction)
 profile.add_taper_segment(
-    alpha=0, initial_heating_length=8e-3, stretching_length=0.2e-3 * 20
+    alpha=0, initial_heating_length=8 * ureg.millimeter, stretching_length=4 * ureg.millimeter
 )
 
 
 # %%
 # Adding a first taper segment with small initial heating length (i.e. steep reduction)
 profile.add_taper_segment(
-    alpha=0, initial_heating_length=2e-3, stretching_length=0.2e-3 * 20
+    alpha=0, initial_heating_length=2 * ureg.millimeter, stretching_length=4 * ureg.millimeter
 )
 
 profile.initialize()
 
-from SuPyMode.plotter import Plotter
-
-plotter = Plotter(kind="adiabatic")
-plotter.add_superset(workflow.superset, mode_of_interest="all", combination="pairs")
-plotter.add_profile(profile)
-plotter.show(add_profiles=True)
+generate_propagation_gif(taper=profile)

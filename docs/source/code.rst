@@ -3,28 +3,29 @@
 API reference
 =============
 
+Transverse geometry
+-------------------
 
-SuPySolver
-----------
+.. autoclass:: SuPyMode.CrossSection
+   :members:
 
- .. autoclass:: SuPyMode.solver.SuPySolver
-     :members:
-     :member-order: bysource
+Mode calculation
+----------------
 
+.. autoclass:: SuPyMode.ModeSolver
+   :members:
 
-SuperSet
---------
+.. autoclass:: SuPyMode.ModeSet
+   :members:
 
- .. autoclass:: SuPyMode.superset.SuperSet
-     :members:
-     :inherited-members:
-     :member-order: bysource
+Taper and propagation
+---------------------
 
+.. autoclass:: SuPyMode.Taper
+   :members:
 
-SuperMode
----------
+.. autoclass:: SuPyMode.Propagation
+   :members:
 
- .. autoclass:: SuPyMode.supermode.SUPERMODE
-     :members:
-     :inherited-members:
-     :member-order: bysource
+.. autoclass:: SuPyMode.ModalTransfer
+   :members:

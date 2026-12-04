@@ -2,18 +2,16 @@
 # -*- coding: utf-8 -*-
 import pytest
 import numpy
-from SuPyMode.workflow import (
-    Workflow,
-    fiber_loader,
-    Boundaries,
-    DomainAlignment,
-    BoundaryValue,
-)
+from SuPyMode import ureg
+from SuPyMode import ModeSolver, Boundaries, DomainAlignment, BoundaryValue, CrossSection
+from FiberFusing.fiber import FiberLoader
+
+fiber_loader = FiberLoader()
 import PyFiberModes
 
 
 def test_propagation_constant(
-    wavelength: float = 1550e-9,
+    wavelength=1550 * ureg.nanometer,
     fiber_name: str = "test_multimode_fiber",
     resolution: int = 140,
     n_step: int = 80,
@@ -27,7 +25,7 @@ def test_propagation_constant(
     then compares these values to ensure they fall within a specified tolerance.
 
     Args:
-        wavelength (float): Operating wavelength of the fiber (in meters).
+        wavelength (Quantity): Vacuum wavelength as a length quantity.
         resolution (int): Spatial resolution of the simulation.
         n_step (int): Number of steps in the simulation.
         itr_final (float): Final iteration value for scaling the fiber.
@@ -38,32 +36,33 @@ def test_propagation_constant(
     fiber = fiber_loader.load_fiber(fiber_name, clad_refractive_index=1.4444)
 
     # Initialize the simulation workflow
-    workflow = Workflow(
-        fiber_list=[fiber],
+    workflow = ModeSolver(
+        cross_section=CrossSection(
+            fibers=[fiber],
+            x_bounds=DomainAlignment.LEFT,
+            y_bounds=DomainAlignment.BOTTOM,
+        ),
         wavelength=wavelength,
         resolution=resolution,
-        x_bounds=DomainAlignment.LEFT,
-        y_bounds=DomainAlignment.BOTTOM,
         boundaries=[
             Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC)
         ],
-        n_sorted_mode=4,
-        n_added_mode=8,
+        n_modes=4,
+        n_extra_candidates=8,
         debug_mode=0,
         auto_label=True,
-        itr_final=itr_final,
-        n_step=n_step,
+        inverse_taper_ratio_end=itr_final,
+        n_slices=n_step,
         **kwargs,
     )
 
-    workflow.initialize_geometry()
-    workflow.run_solver()
+    modes = workflow.solve()
 
-    itr_list = workflow.superset.model_parameters.itr_list
+    itr_list = modes.model_parameters.itr_list
 
     # Load and scale the analytical fiber model
     pfm_fiber = PyFiberModes.fiber.load_fiber(
-        fiber_name=fiber_name, wavelength=wavelength, add_air_layer=False
+        fiber_name=fiber_name, wavelength=wavelength.m_as("meter"), add_air_layer=False
     )
 
     # Compute the analytical propagation constant for each scaling iteration
@@ -75,7 +74,7 @@ def test_propagation_constant(
     )
 
     # Retrieve simulation results
-    simulation = workflow.superset.LP01.beta.data
+    simulation = modes.by_label("LP01").beta.data
 
     # Check discrepancies
     discrepancies = numpy.isclose(analytical, simulation, rtol=1e-2)

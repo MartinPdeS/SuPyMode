@@ -24,30 +24,6 @@ void ModelParameters::compute_scaled_parameters() {
     wavenumber_scaled = itr_list * wavenumber;
 }
 
-pybind11::tuple
-ModelParameters::get_pickle(const ModelParameters &model_parameters) {
-    return pybind11::make_tuple(
-        model_parameters.mesh_py,
-        model_parameters.x_vector_py,
-        model_parameters.y_vector_py,
-        model_parameters.dx,
-        model_parameters.dy,
-        model_parameters.debug_mode
-    );
-}
-
-ModelParameters
-ModelParameters::build_from_tuple(const pybind11::tuple &tuple) {
-    return ModelParameters{
-        tuple[0].cast<pybind11::array_t<double>>(),
-        tuple[1].cast<pybind11::array_t<double>>(),
-        tuple[2].cast<pybind11::array_t<double>>(),
-        tuple[3].cast<double>(),
-        tuple[4].cast<double>(),
-        tuple[5].cast<int>()
-    };
-}
-
 // Definition of the friend function
 std::ostream& operator<<(std::ostream& os, const ModelParameters& params) {
     os << "dx: " << params.dx

@@ -1,236 +1,255 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-import numpy
-from PyFinitDiff.finite_difference_2D import Boundaries, FiniteDifference
-from SuPyMode.eigensolver import EIGENSOLVER  # type: ignore
-from SuPyMode.model_parameters import ModelParameters  # type: ignore
-from SuPyMode.superset import SuperSet, WeakModeMatch
-from SuPyMode.units import (
-    Finite,
-    Length,
-    Matrix,
-    NoUnit,
-    Positive,
-    Quantity,
-    Scalar,
-    Vector,
-    unit_validator,
-    ureg,
-    validate_quantity,
-)
+"""Public mode solver and one-parameter refinement studies."""
+
+from dataclasses import dataclass, replace
+from typing import Sequence
+from PyFinitDiff import BoundaryValue
+from PyFinitDiff.finite_difference_2D import Boundaries
+from SuPyMode._solver import _EigenmodeSolver
+from SuPyMode.cross_section import CrossSection
+from SuPyMode.modes import ModeSet
+from SuPyMode.taper import Taper
+from SuPyMode.units import Finite, NoUnit, Positive, Quantity, Scalar, ureg, validate_annotation, validate_quantity
+
+__all__ = ["Boundaries", "BoundaryValue", "ConvergencePoint", "ConvergenceReport", "ModeSolver"]
 
 
-class SuPySolver(EIGENSOLVER):
+@dataclass(frozen=True, kw_only=True)
+class ConvergencePoint:
+    """One refinement measurement for a named launch and output mode.
+
+    Powers and changes are fractions of the unit launch power. The weakest
+    match is the minimum overlap among weak assignments on that solve, when
+    such assignments were recorded.
     """
-    A solver for computing eigenvalues and supermodes of optical fiber geometries using a C++ eigensolver.
 
-    This class manages the eigenvalue problem for optical structures and returns computed supermodes. The solver utilizes
-    a C++ backend for efficient eigenvalue computation and integrates with finite difference methods to solve for various
-    boundary conditions.
+    parameter: str
+    value: int
+    output_power: float
+    total_power: float
+    change: float
+    weakest_match: float | None
+
+
+@dataclass(frozen=True, kw_only=True)
+class ConvergenceReport:
+    """Baseline output power and independent mesh, slice, and mode sweeps.
+
+    The tolerance applies to the absolute changes at the last two settings
+    tested for each parameter.
+    """
+
+    launch_label: str
+    output_label: str
+    baseline_power: float
+    points: tuple[ConvergencePoint, ...]
+    power_tolerance: float
+
+    @property
+    def within_tolerance(self) -> bool:
+        """Whether the last observed change of each sweep meets the tolerance."""
+        final_changes = {point.parameter: point.change for point in self.points}
+        return all(change <= self.power_tolerance for change in final_changes.values())
+
+
+@dataclass(frozen=True, kw_only=True)
+class ModeSolver:
+    """Configure a transverse mode solve at a single vacuum wavelength.
 
     Parameters
     ----------
-    mesh : numpy.ndarray
-        The refractive index geometry of the optical structure.
-    x : numpy.ndarray
-        The x-coordinate vector, as a length quantity or legacy SI meters.
-    y : numpy.ndarray
-        The y-coordinate vector, as a length quantity or legacy SI meters.
-    tolerance : float, optional
-        Absolute tolerance for the propagation constant computation (default is 1e-8).
-    max_iteration : int, optional
-        Maximum iterations for the C++ eigensolver (default is 10,000).
-    accuracy : int, optional
-        Accuracy level of the finite difference method (default is 2).
-    extrapolation_order : int, optional
-        Order of Taylor series used to extrapolate eigenvalues (default is 2).
+    cross_section : CrossSection
+        Geometry to sample for each solve.
+    wavelength : Quantity
+        Positive vacuum wavelength as a length quantity.
+    boundaries : sequence of Boundaries
+        Boundary conditions for each independent symmetry solve.
+    resolution : int
+        Transverse mesh resolution.
+    n_modes : int, optional
+        Number of retained modes per boundary solve.
+    n_extra_candidates : int, optional
+        Additional eigenvectors available for tracking at each slice.
+    n_slices : int, optional
+        Number of inverse taper ratio samples.
+    inverse_taper_ratio_start, inverse_taper_ratio_end : float, optional
+        Distinct positive inverse taper ratios defining the sweep.
+    accuracy, extrapolation_order : int, optional
+        Finite difference stencil accuracy and eigenvalue extrapolation order.
+    auto_label : bool, optional
+        Assign physical mode labels based on boundary symmetry and ordering.
     debug_mode : int, optional
-        Debug output level from the C++ binding, where 0 is no output and higher values provide more detail (default is 1).
+        Native solver verbosity.
     """
 
-    @unit_validator
-    def __init__(
-        self,
-        mesh: NoUnit[Matrix, Finite, Positive],
-        x: Length[Vector, Finite] | NoUnit[Vector, Finite],
-        y: Length[Vector, Finite] | NoUnit[Vector, Finite],
-        tolerance: float = 1e-8,
-        max_iteration: int = 10_000,
-        accuracy: int = 2,
-        extrapolation_order: int = 2,
-        debug_mode: int = 1,
-    ) -> None:
-        """
-        Initialize the solver with the given parameters.
-        """
-        for name, value in (("x", x), ("y", y)):
-            if isinstance(value, Quantity):
-                validate_quantity(value, unit="meter", name=name, registry=ureg)
+    cross_section: CrossSection
+    wavelength: Quantity
+    boundaries: Sequence[Boundaries]
+    resolution: int
+    n_modes: int = 4
+    n_extra_candidates: int = 4
+    n_slices: int = 500
+    inverse_taper_ratio_start: float = 1.0
+    inverse_taper_ratio_end: float = 0.05
+    accuracy: int = 2
+    extrapolation_order: int = 2
+    auto_label: bool = True
+    debug_mode: int = 0
 
-        x = numpy.asarray(
-            x.to("meter").magnitude if isinstance(x, Quantity) else x, dtype=float
+    def __post_init__(self):
+        """Check quantities and discrete solver settings."""
+        if not isinstance(self.cross_section, CrossSection):
+            raise TypeError("cross_section must be a CrossSection.")
+        validate_quantity(
+            self.wavelength,
+            unit="meter",
+            name="wavelength",
+            registry=ureg,
+            shape=(),
+            positive=True,
         )
-        y = numpy.asarray(
-            y.to("meter").magnitude if isinstance(y, Quantity) else y, dtype=float
-        )
-
-        if x.size < 2 or y.size < 2:
-            raise ValueError("x and y require at least two coordinates per axis.")
-
-        self.mesh = mesh
-
-        dx = abs(x[0] - x[1])
-        dy = abs(y[0] - y[1])
-
-        model_parameters = ModelParameters(
-            dx=dx,
-            dy=dy,
-            mesh=mesh,
-            x_vector=x,
-            y_vector=y,
-            debug_mode=debug_mode,
-        )
-
-        super().__init__(
-            model_parameters=model_parameters,
-            max_iteration=max_iteration,
-            tolerance=tolerance,
-            accuracy=accuracy,
-            extrapolation_order=extrapolation_order,
-        )
-
-    def get_finit_difference_array(self, boundaries: Boundaries) -> None:
-        """
-        Initialize and configure the C++ solver binding for eigenvalue computations.
-
-        Parameters
-        ----------
-        n_sorted_mode : int
-            Number of modes to sort and retrieve from the solver.
-        boundaries : Boundaries
-            Boundary conditions for the finite difference system.
-        n_added_mode : int
-            Number of extra modes calculated for accuracy and reliability.
-
-        Returns
-        -------
-        EigenSolver
-            Configured C++ solver instance.
-        """
-        finit_diff_matrix = FiniteDifference(
-            n_x=self.model_parameters.nx,
-            n_y=self.model_parameters.ny,
-            dx=self.model_parameters.dx,
-            dy=self.model_parameters.dy,
-            derivative=2,
-            accuracy=self.accuracy,
-            boundaries=boundaries,
-        )
-
-        finit_diff_matrix.construct_triplet()
-
-        return numpy.c_[
-            finit_diff_matrix._triplet.array[:, 1],
-            finit_diff_matrix._triplet.array[:, 0],
-            finit_diff_matrix._triplet.array[:, 2],
-        ]
-
-    @unit_validator
-    def init_superset(
-        self,
-        wavelength: Length[Scalar, Finite, Positive] | NoUnit[Scalar, Finite, Positive],
-        n_step: int = 300,
-        itr_initial: NoUnit[Scalar, Finite, Positive] = 1.0,
-        itr_final: NoUnit[Scalar, Finite, Positive] = 0.1,
-    ) -> None:
-        """
-        Initialize a SuperSet instance containing computed supermodes over a range of inverse taper ratios (ITR).
-
-        Parameters
-        ----------
-        wavelength : float
-            Wavelength as a length quantity or legacy SI value in meters.
-        n_step : int, optional
-            Number of steps for the ITR interpolation (default is 300).
-        itr_initial : float, optional
-            Initial ITR value (default is 1.0).
-        itr_final : float, optional
-            Final ITR value (default is 0.1).
-        """
-        self.model_parameters.initialize(
-            wavelength=wavelength,
-            itr_initial=itr_initial,
-            itr_final=itr_final,
-            n_step=n_step,
-        )
-
-        self.superset = SuperSet(
-            model_parameters=self.model_parameters,
-        )
-
-    @unit_validator
-    def add_modes(
-        self,
-        n_sorted_mode: int,
-        boundaries: Boundaries,
-        n_added_mode: int = 4,
-        index_guess: NoUnit[Scalar, Finite] = 0.0,
-        auto_label: bool = True,
-    ) -> None:
-        """
-        Compute and add a specified number of supermodes to the solver's collection.
-
-        Parameters
-        ----------
-        n_sorted_mode : int
-            Number of modes to output and sort from the solver.
-        boundaries : Boundaries
-            Boundary conditions for the finite difference calculations.
-        n_added_mode : int, optional
-            Additional modes computed to ensure mode matching accuracy (default is 4).
-        index_guess : float, optional
-            Starting guess for the refractive index used in calculations (default is 0., auto-evaluated if set to 0).
-        auto_label : bool, optional
-            If True, enables automatic labeling of modes based on symmetry (default is True).
-
-        Returns
-        -------
-        None
-            This method updates the solver's internal state but does not return any value.
-        """
-        finit_difference_array = self.get_finit_difference_array(
-            boundaries=boundaries,
-        )
-
-        self.reset_solver()
-
-        self.set_boundaries(
-            left=boundaries.left.value.lower(),
-            right=boundaries.right.value.lower(),
-            top=boundaries.top.value.lower(),
-            bottom=boundaries.bottom.value.lower(),
-        )
-
-        self.initialize(
-            model_parameters=self.model_parameters,
-            finit_matrix=finit_difference_array.T,
-            n_computed_mode=n_sorted_mode + n_added_mode,
-            n_sorted_mode=n_sorted_mode,
-        )
-
-        self.loop_over_itr(guess_index=index_guess, auto_label=auto_label)
-
-        solved_modes = [self.get_sorted_mode(binding_number) for binding_number in range(n_sorted_mode)]
-        inverse_taper_ratios = self.model_parameters.itr_list
-        self.superset._weak_mode_matches.extend(
-            WeakModeMatch(
-                slice_index=slice_index,
-                inverse_taper_ratio=float(inverse_taper_ratios[slice_index]),
-                mode=solved_modes[mode_index],
-                overlap=overlap,
+        for name in ("inverse_taper_ratio_start", "inverse_taper_ratio_end"):
+            validate_annotation(
+                getattr(self, name),
+                annotation=NoUnit[Scalar, Finite, Positive],
+                name=name,
             )
-            for slice_index, mode_index, overlap in self._weak_mode_matches
+        if self.inverse_taper_ratio_start == self.inverse_taper_ratio_end:
+            raise ValueError("The start and end inverse taper ratios must differ.")
+        boundaries = tuple(self.boundaries)
+        if not boundaries or any(not isinstance(boundary, Boundaries) for boundary in boundaries):
+            raise ValueError("Supply at least one valid boundary condition.")
+        object.__setattr__(self, "boundaries", boundaries)
+        for name, minimum in (
+            ("resolution", 2),
+            ("n_slices", 2),
+            ("n_modes", 1),
+            ("n_extra_candidates", 0),
+        ):
+            value = getattr(self, name)
+            if type(value) is not int or value < minimum:
+                raise ValueError(f"{name} must be an integer of at least {minimum}.")
+
+    def solve(self) -> ModeSet:
+        """Solve on a fresh mesh and return the tracked modes."""
+        geometry = self.cross_section.build_mesh(resolution=self.resolution)
+        native = _EigenmodeSolver(
+            mesh=geometry.mesh,
+            x=geometry.coordinate_system.x_vector * ureg.meter,
+            y=geometry.coordinate_system.y_vector * ureg.meter,
+            tolerance=1e-20,
+            max_iteration=5000,
+            accuracy=self.accuracy,
+            debug_mode=self.debug_mode,
+            extrapolation_order=self.extrapolation_order,
         )
-        self.superset.supermodes.extend(solved_modes)
-        for supermode in solved_modes:
-            setattr(self.superset, supermode.label, supermode)
+        native.initialize_modes(
+            wavelength=self.wavelength,
+            n_step=self.n_slices,
+            itr_initial=self.inverse_taper_ratio_start,
+            itr_final=self.inverse_taper_ratio_end,
+        )
+        for boundary in self.boundaries:
+            native.add_modes(
+                n_sorted_mode=self.n_modes,
+                n_added_mode=self.n_extra_candidates,
+                boundaries=boundary,
+                auto_label=self.auto_label,
+            )
+        result = native.mode_set
+        result.solve_settings = {
+            "resolution": self.resolution,
+            "n_slices": self.n_slices,
+            "n_modes": self.n_modes,
+            "n_extra_candidates": self.n_extra_candidates,
+            "accuracy": self.accuracy,
+            "extrapolation_order": self.extrapolation_order,
+            "auto_label": self.auto_label,
+            "eigenvalue_tolerance": 1e-20,
+            "maximum_eigenvalue_iterations": 5000,
+            "inverse_taper_ratio_start": self.inverse_taper_ratio_start,
+            "inverse_taper_ratio_end": self.inverse_taper_ratio_end,
+            "core_position_scrambling": self.cross_section.core_position_scrambling,
+            "index_scrambling": self.cross_section.index_scrambling,
+        }
+        return result
+
+    def convergence(
+        self,
+        *,
+        taper: Taper,
+        launch_label: str,
+        output_label: str,
+        resolutions: Sequence[int] = (),
+        slice_counts: Sequence[int] = (),
+        mode_counts: Sequence[int] = (),
+        power_tolerance: float = 1e-3,
+    ) -> ConvergenceReport:
+        """Measure output power while refining one numerical setting at a time.
+
+        Parameters
+        ----------
+        taper : Taper
+            Longitudinal taper held fixed in every solve.
+        launch_label, output_label : str
+            Unique labels present in every solve. Assign meaningful physical
+            labels before comparing results across discretizations.
+        resolutions, slice_counts, mode_counts : sequence of int, optional
+            Increasing settings above the configured baseline.
+        power_tolerance : float, optional
+            Absolute tolerance in fractions of the unit launch power.
+
+        Returns
+        -------
+        ConvergenceReport
+            Baseline power, per-refinement changes, and tracking diagnostics.
+        """
+        sweeps = {
+            "resolution": tuple(resolutions),
+            "n_slices": tuple(slice_counts),
+            "n_modes": tuple(mode_counts),
+        }
+        if not any(sweeps.values()):
+            raise ValueError("Supply at least one refinement setting.")
+        if self.cross_section.core_position_scrambling or self.cross_section.index_scrambling:
+            raise ValueError("Disable random perturbations for a fixed-geometry convergence study.")
+        validate_annotation(power_tolerance, annotation=NoUnit[Scalar, Finite, Positive], name="power_tolerance")
+        for parameter, values in sweeps.items():
+            ordered = (getattr(self, parameter), *values)
+            if any(type(value) is not int for value in values) or any(lower >= upper for lower, upper in zip(ordered, ordered[1:])):
+                raise ValueError(f"Refinements for {parameter} must increase from the baseline.")
+
+        taper.initialize()
+        endpoint = ureg.Quantity([taper.distance[-1]], "meter")
+
+        def measure(modes):
+            """Sample output power at the same physical endpoint in each solve."""
+            launch = modes.by_label(launch_label)
+            output = modes.by_label(output_label)
+            result = modes.propagate(taper=taper, launch=launch, t_eval=endpoint)
+            return float(result.power_for(output)[-1]), float(result.total_power[-1])
+
+        baseline, _ = measure(self.solve())
+        points = []
+        for parameter, values in sweeps.items():
+            previous = baseline
+            for value in values:
+                modes = replace(self, **{parameter: value}).solve()
+                power, total = measure(modes)
+                points.append(
+                    ConvergencePoint(
+                        parameter=parameter,
+                        value=value,
+                        output_power=power,
+                        total_power=total,
+                        change=abs(power - previous),
+                        weakest_match=min((match.overlap for match in modes.weak_mode_matches), default=None),
+                    )
+                )
+                previous = power
+        return ConvergenceReport(
+            launch_label=launch_label,
+            output_label=output_label,
+            baseline_power=baseline,
+            points=tuple(points),
+            power_tolerance=power_tolerance,
+        )

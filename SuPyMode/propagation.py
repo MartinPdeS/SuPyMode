@@ -1,37 +1,90 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+from dataclasses import dataclass
 import numpy
 import pyvista
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from SuPyMode.supermode import SUPERMODE
-from SuPyMode.taper import AlphaProfile
+from SuPyMode.taper import Taper
+from SuPyMode.units import Finite, Length, Vector, unit_validator, ureg
+
+
+@dataclass(frozen=True, kw_only=True)
+class ModeChannel:
+    """Snapshot of the identity and label of a retained mode."""
+
+    label: str
+    mode_number: int
+    solver_number: int
+
+
+@dataclass(frozen=True, kw_only=True)
+class ModalTransfer:
+    """Passthrough and coupling coefficients in the retained modal basis.
+
+    The complex amplitude matrix is indexed as [output mode, input mode].
+    For an input amplitude vector in the column order, multiply the matrix
+    by that vector to obtain the output amplitudes in the row order.
+    """
+
+    amplitudes: numpy.ndarray
+    output_modes: tuple[ModeChannel, ...]
+    input_modes: tuple[ModeChannel, ...]
+
+    @property
+    def power(self) -> numpy.ndarray:
+        """Output modal power for a unit launch into each input mode."""
+        return numpy.abs(self.amplitudes) ** 2
 
 
 class Propagation:
+    @unit_validator
     def __init__(
         self,
-        superset: object,
-        distance: numpy.ndarray,
-        profile: AlphaProfile,
+        mode_set: object,
+        distance: Length[Vector, Finite],
+        taper: Taper,
         amplitudes: numpy.ndarray,
         z_to_itr: object,
     ):
         """
         Parameters
         ----------
-        profile : AlphaProfile
-            The profile to propagate.
-        amplitude : numpy.ndarray
-            The modes amplitudes.
+        mode_set : ModeSet
+            Solved modes used in the propagation.
+        distance : Quantity
+            One-dimensional array of sampled positions as a length quantity.
+        taper : Taper
+            Longitudinal taper used for the calculation.
+        amplitudes : numpy.ndarray
+            Complex modal amplitudes with shape (n_modes, n_distances).
+        z_to_itr : callable
+            Numerical interpolator operating on axial distances in metres.
         """
-        self.superset = superset
-        self.supermodes = list(superset.supermodes)
-        self.z_to_itr = z_to_itr
-        self.distance = distance
-        self.profile = profile
+        self.mode_set = mode_set
+        self.supermodes = list(mode_set.supermodes)
+        self._z_to_itr = z_to_itr
+        self.distance = distance.to("meter")
+        self.taper = taper
         self.amplitudes = amplitudes
+
+    @unit_validator
+    def z_to_itr(self, distance: Length[Finite]) -> numpy.ndarray:
+        """Evaluate the inverse taper ratio at axial positions.
+
+        Parameters
+        ----------
+        distance : Quantity
+            Scalar or array of axial positions as a length quantity.
+
+        Returns
+        -------
+        numpy.ndarray
+            Dimensionless inverse taper ratio with the shape of the input.
+        """
+        return self._z_to_itr(distance.m_as("meter"))
 
     @property
     def modal_power(self) -> numpy.ndarray:
@@ -86,7 +139,7 @@ class Propagation:
         **kwargs: dict,
     ) -> None:
         """
-        Plots the propagation of amplitudes over a given profile, optionally showing energy and amplitude plots.
+        Plots the propagation of amplitudes over a given taper, optionally showing energy and amplitude plots.
 
         Parameters
         ----------
@@ -123,7 +176,7 @@ class Propagation:
         ax.set(xlabel="Propagation distance (m)", ylabel=ylabel)
         powers = self.modal_power[:, ::sub_sampling] if show_energy else None
 
-        x_values = self.distance[::sub_sampling]
+        x_values = self.distance[::sub_sampling].m_as("meter")
 
         for idx, mode in enumerate(self.supermodes):
             color = f"C{idx}"
@@ -165,11 +218,11 @@ class Propagation:
         self, amplitudes: numpy.ndarray, itr: int
     ) -> numpy.ndarray:
 
-        shape = self.superset.supermodes[0].field.data[0].shape
+        shape = self.mode_set.supermodes[0].field.data[0].shape
         total_field = numpy.zeros(shape).astype(complex)
         slice_number = 0
 
-        for mode, amplitude in zip(self.superset.supermodes, amplitudes):
+        for mode, amplitude in zip(self.mode_set.supermodes, amplitudes):
             total_field += amplitude * mode.field.data[slice_number]
 
         return total_field
@@ -207,8 +260,8 @@ class Propagation:
         sub_amplitudes = self.amplitudes[:, ::sub_sampling]
         initial_amplitudes = self.amplitudes[:, 0]
 
-        sub_distance = self.distance[::sub_sampling]
-        sub_itr = self.z_to_itr(sub_distance)
+        sub_distance = self.distance[::sub_sampling].m_as("meter")
+        sub_itr = self._z_to_itr(sub_distance)
 
         total_field = self.get_field_combination(amplitudes=initial_amplitudes, itr=1.0)
 
@@ -239,7 +292,7 @@ class Propagation:
             plotter.camera.azimuth = azimuth
             azimuth += delta_azimuth
 
-            structure = self.superset.get_slice_structure(itr=itr, add_symmetries=True)
+            structure = self.mode_set.get_slice_structure(itr=itr, add_symmetries=True)
             total_field = (
                 structure.get_field_combination(amplitudes, Linf_normalization=True)
                 * mutliplicative_factor

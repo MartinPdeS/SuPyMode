@@ -91,28 +91,14 @@ PYBIND11_MODULE(model_parameters, module) {
                     Values should be real refractive indices (e.g., 1.0-1.5
                     for typical optical materials). The mesh defines the
                     waveguide structure and material properties.
-                x_vector : numpy.ndarray
-                    1D array of x-coordinates in meters, length nx.
-                    Defines the horizontal spatial grid. Should be uniformly
-                    spaced and centered around the waveguide structure.
-                y_vector : numpy.ndarray
-                    1D array of y-coordinates in meters, length ny.
-                    Defines the vertical spatial grid. Should be uniformly
-                    spaced and centered around the waveguide structure.
-                itr_list : numpy.ndarray
-                    1D array of iteration parameters for adaptive computations.
-                    Used by iterative solvers for convergence control and
-                    adaptive mesh refinement. Typical values: [1.0, 1.5, 2.0].
-                wavelength : float
-                    Operating wavelength in meters (e.g., 1550e-9 for 1550 nm).
-                    This determines the wave number and normalized frequency
-                    of the waveguide system.
-                dx : float
-                    Grid spacing in x-direction in meters. Should match the
-                    spacing of x_vector: dx = x_vector[1] - x_vector[0].
-                dy : float
-                    Grid spacing in y-direction in meters. Should match the
-                    spacing of y_vector: dy = y_vector[1] - y_vector[0].
+                x_vector : Quantity
+                    Uniformly spaced horizontal coordinate vector as a length quantity.
+                y_vector : Quantity
+                    Uniformly spaced vertical coordinate vector as a length quantity.
+                dx : Quantity
+                    Positive horizontal spacing as a length quantity.
+                dy : Quantity
+                    Positive vertical spacing as a length quantity.
                 debug_mode : int, optional
                     Debug level for computational diagnostics (default: 0).
                     - 0: No debug output
@@ -165,8 +151,8 @@ PYBIND11_MODULE(model_parameters, module) {
 
                 Parameters
                 ----------
-                wavelength : float
-                    Operating wavelength in meters (e.g., 1550e-9 for 1550 nm).
+                wavelength : Quantity
+                    Positive vacuum wavelength as a length quantity.
                 itr_initial : float
                     Initial iteration parameter for adaptive computations.
                 itr_final : float
@@ -287,7 +273,7 @@ PYBIND11_MODULE(model_parameters, module) {
                 approximately equal. The spacing must satisfy stability and
                 accuracy requirements for the numerical scheme used.
             )pbdoc")
-        .def_readwrite("wavelength", &ModelParameters::wavelength,
+        .def_readonly("wavelength", &ModelParameters::wavelength,
             R"pbdoc(
                 Operating wavelength in vacuum.
 
@@ -474,49 +460,5 @@ PYBIND11_MODULE(model_parameters, module) {
                 For step-index structures, the gradient has non-zero values
                 only at the core-cladding interface.
             )pbdoc")
-        .def(
-            pybind11::pickle(
-                &ModelParameters::get_pickle,
-                &ModelParameters::build_from_tuple
-            ),
-            R"pbdoc(
-                Enable Python pickle serialization support.
-
-                Provides serialization and deserialization capabilities for
-                ModelParameters objects, allowing them to be saved to files,
-                transmitted over networks, or used in parallel computing
-                environments while preserving all parameter data.
-
-                Notes
-                -----
-                Pickle support enables:
-                - Saving parameter configurations to disk for reproducibility
-                - Parallel processing with multiprocessing module
-                - Caching expensive mesh computations
-                - Parameter sharing between different analysis sessions
-                - Version control of computational configurations
-
-                The pickle protocol preserves all mesh data, coordinate arrays,
-                physical parameters, and computational settings, allowing
-                complete reconstruction of the ModelParameters object.
-
-                Large meshes may result in significant file sizes when pickled.
-                Consider using compressed formats for storage efficiency.
-
-                Examples
-                --------
-                >>> import pickle
-                >>> # Save ModelParameters object
-                >>> with open('fiber_params.pkl', 'wb') as f:
-                ...     pickle.dump(model_params, f)
-                >>>
-                >>> # Load ModelParameters object
-                >>> with open('fiber_params.pkl', 'rb') as f:
-                ...     loaded_params = pickle.load(f)
-                >>>
-                >>> # Verify parameters are identical
-                >>> assert numpy.allclose(loaded_params.mesh, model_params.mesh)
-            )pbdoc"
-        )
         ;
 }

@@ -38,10 +38,10 @@ classifiers = [
 dependencies = [
     "numpy>=2.0.0",
     "TypedUnit>=0.6.0,<0.7",
-    "MPSPlots",
+    "matplotlib>=3.8",
     "pydantic",
-    "PyFinitDiff",
-    "FiberFusing",
+    "PyFinitDiff>=2.4.5",
+    "FiberFusing>=1.10.3",
     "pyvista",
     "PyFiberModes<0.17",
     "pathvalidate",

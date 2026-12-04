@@ -5,15 +5,10 @@
 
 # %%
 # Importing the script dependencies
-from SuPyMode.workflow import (
-    Workflow,
-    fiber_loader,
-    Boundaries,
-    DomainAlignment,
-    Profile,
-    StructureType,
-    BoundaryValue,
-)
+from SuPyMode import ureg
+from SuPyMode import ModeSolver, Boundaries, DomainAlignment, TransverseStructure, StructureType, BoundaryValue, CrossSection
+from FiberFusing.fiber import FiberLoader
+
 
 from PyOptik import material
 
@@ -21,7 +16,8 @@ from PyOptik import material
 # Creating the fiber list for mesh
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # In this example we want to simulate a single fiber at wavelength 1550 nm.
-wavelength = 1550e-9
+fiber_loader = FiberLoader()
+wavelength = 1550 * ureg.nanometer
 
 
 # %%
@@ -29,16 +25,16 @@ wavelength = 1550e-9
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Here we define the cladding and fiber structure to model the problem
 clad_refractive_index = material("SiO2").compute_refractive_index(
-    wavelength
+    wavelength.m_as("meter")
 )  # Refractive index of silica at the specified wavelength
 
-clad_structure = Profile()
+clad_structure = TransverseStructure()
 
 clad_structure.add_structure(
     structure_type=StructureType.CIRCULAR,
     number_of_fibers=7,
     fusion_degree=0.3,
-    fiber_radius=62.5e-6,
+    fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
 )
 
 clad_structure.refractive_index = clad_refractive_index
@@ -89,44 +85,45 @@ boundaries = [Boundaries(right=BoundaryValue.SYMMETRIC)]
 # %%
 # Generating the computing workflow
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Workflow class to define all the computation parameters before initializing the solver
-workflow = Workflow(
-    fiber_list=fiber_list,  # List of fiber to be added in the mesh, the order matters.
-    clad_structure=clad_structure,  # Cladding structure, if None provided then no cladding is set.
-    wavelength=wavelength,  # Wavelength used for the mode computation.
-    resolution=80,  # Number of point in the x and y axis [is divided by half if symmetric or anti-symmetric boundaries].
-    x_bounds=DomainAlignment.LEFT,  # Mesh x-boundary structure.
-    y_bounds=DomainAlignment.CENTERING,  # Mesh y-boundary structure.
-    boundaries=boundaries,  # Set of symmetries to be evaluated, each symmetry add a round of simulation
-    n_sorted_mode=4,  # Total computed and sorted mode.
-    n_added_mode=3,  # Additional computed mode that are not considered later except for field comparison [the higher the better but the slower].
-    debug_mode=0,  # Print the iteration step for the solver plus some other important steps.
-    itr_final=0.1,  # Final value of inverse taper ratio to simulate
+# Configure the transverse mode solve.
+workflow = ModeSolver(
+    cross_section=CrossSection(
+        fibers=fiber_list,
+        cladding=clad_structure,
+        x_bounds=DomainAlignment.LEFT,
+        y_bounds=DomainAlignment.CENTERING,
+    ),
+    wavelength=wavelength,
+    resolution=80,
+    boundaries=boundaries,
+    n_modes=4,
+    n_extra_candidates=3,
+    debug_mode=0,
+    inverse_taper_ratio_end=0.1,
 )
 
-workflow.initialize_geometry(plot=True)  # Initialize the geometry and plot it
 
-workflow.run_solver()  # Run the solver to compute the modes
+modes = workflow.solve()
 
 
 # %%
 # Field computation: :math:`E_{i,j}`
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-_ = workflow.plot(plot_type="field", itr_list=[1.0, 0.1])
+_ = modes.plot(plot_type="field", itr_list=[1.0, 0.1])
 
 # %%
 # Effective index: :math:`n^{eff}_{i,j}`
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-_ = workflow.plot(plot_type="index")
+_ = modes.plot(plot_type="index")
 
 # %%
 # Modal normalized coupling: :math:`C_{i,j}`
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-_ = workflow.plot(plot_type="normalized-coupling")
+_ = modes.plot(plot_type="normalized-coupling")
 
 # %%
 # Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-_ = workflow.plot(plot_type="adiabatic")
+_ = modes.plot(plot_type="adiabatic")
 
 # -

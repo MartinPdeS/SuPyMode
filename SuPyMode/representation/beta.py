@@ -2,8 +2,7 @@
 # # -*- coding: utf-8 -*-
 
 import matplotlib.pyplot as plt
-from MPSPlots.helper import post_mpl_plot
-
+from SuPyMode.plotting import matplotlib_plot
 from SuPyMode.supermode import SUPERMODE
 
 
@@ -34,7 +33,7 @@ class Beta:
         self.supermode = supermode
         self.data = self.supermode.get_betas()
 
-    @post_mpl_plot
+    @matplotlib_plot()
     def plot(self, ax: plt.Axes = None, show: bool = True) -> plt.Figure:
         """
         Plot the propagation constant for a single mode.

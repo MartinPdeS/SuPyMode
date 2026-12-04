@@ -1,8 +1,8 @@
 """Shared TypedUnit registry and validators.
 
-Legacy bare dimensional values are interpreted in SI units (workflow rotation
-angles use degrees). Explicit quantities are validated before numerical
-conversion. Refractive indices and taper ratios require plain numbers.
+Dimensional inputs require quantities from the shared registry. Numerical
+outputs and native calculations use SI magnitudes. Refractive indices and
+taper ratios require plain numbers.
 """
 
 from TypedUnit import (

@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 from typing import Iterable, Callable, List, Union
 import numpy
-import pickle
 from pathlib import Path
 from functools import wraps
 from pathvalidate import sanitize_filepath
@@ -79,24 +78,6 @@ def parse_filename(save_function: Callable) -> Callable:
         return filename
 
     return wrapper
-
-
-def load_superset(filename: str, directory: str = "default"):
-    """
-    Saves the superset instance as a serialized pickle file.
-
-    :param      filename:  The filename
-    :type       filename:  str
-    """
-    if directory == "default":
-        directory = user_data_directory
-
-    filename = Path(directory).joinpath(filename).with_suffix(".pickle")
-
-    with open(filename, "rb") as input_file:
-        superset = pickle.load(input_file)
-
-    return superset
 
 
 def itr_to_slice(itr_list: numpy.ndarray, itr: float | list) -> int | list:

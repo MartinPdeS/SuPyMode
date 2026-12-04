@@ -2,15 +2,11 @@
 # -*- coding: utf-8 -*-
 
 import pytest
-from SuPyMode.workflow import (
-    Workflow,
-    fiber_loader,
-    Boundaries,
-    BoundaryValue,
-    Profile,
-    StructureType,
-    DomainAlignment,
-)
+from SuPyMode import ureg
+from SuPyMode import ModeSolver, Boundaries, BoundaryValue, TransverseStructure, StructureType, DomainAlignment, CrossSection
+from FiberFusing.fiber import FiberLoader
+
+fiber_loader = FiberLoader()
 
 
 @pytest.fixture(scope="module")
@@ -22,7 +18,7 @@ def precomputed_workflow():
         fiber_loader.load_fiber("SMF28", clad_refractive_index=1.4444),
         fiber_loader.load_fiber("SMF28", clad_refractive_index=1.4444),
     ]
-    fused_structure = Profile()
+    fused_structure = TransverseStructure()
 
     fused_structure.add_structure(
         structure_type=StructureType.CIRCULAR,
@@ -33,31 +29,30 @@ def precomputed_workflow():
 
     fused_structure.refractive_index = 1.4444
 
-    workflow = Workflow(
-        fiber_list=fibers,
-        clad_structure=fused_structure,
-        wavelength=1550e-9,
+    workflow = ModeSolver(
+        cross_section=CrossSection(
+            fibers=fibers,
+            cladding=fused_structure,
+            x_bounds=DomainAlignment.LEFT,
+            y_bounds=DomainAlignment.CENTERING,
+        ),
+        wavelength=1550 * ureg.nanometer,
         resolution=20,
-        x_bounds=DomainAlignment.LEFT,
-        y_bounds=DomainAlignment.CENTERING,
         debug_mode=0,
         auto_label=True,
         boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC)],
-        n_sorted_mode=2,
-        n_added_mode=2,
+        n_modes=2,
+        n_extra_candidates=2,
     )
 
-    workflow.initialize_geometry()
-    workflow.run_solver()
-
-    return workflow
+    return workflow.cross_section, workflow.solve()
 
 
 def test_load_fibers(precomputed_workflow):
     """
     Test loading fibers from the fiber catalogue.
     """
-    fibers = precomputed_workflow.fiber_list
+    fibers = precomputed_workflow[0].fibers
     assert fibers is not None, "Failed to load fibers from the catalogue."
     assert len(fibers) == 2, "Incorrect number of fibers loaded."
 
@@ -73,15 +68,16 @@ def test_solver_properties(precomputed_workflow):
     """
     Test accessing solver properties and performing eigenvalue conversion.
     """
-    solver = precomputed_workflow.solver
-    assert solver.eigenvalue_to_index(3e6) is not None, "Eigenvalue conversion failed."
+    modes = precomputed_workflow[1]
+    assert modes.model_parameters.wavelength > 0
+    assert len(modes) == 2
 
 
 def test_mode_properties(precomputed_workflow):
     """
     Test accessing and validating properties of the first mode in the superset.
     """
-    mode = precomputed_workflow.superset[0]
+    mode = precomputed_workflow[1][0]
     assert mode.itr_list is not None, "Mode ITR list not accessible."
     assert mode.model_parameters is not None, "Mode model parameters not accessible."
     assert mode.binding_number is not None, "Mode binding number not accessible."
@@ -91,7 +87,7 @@ def test_field_interpolation(precomputed_workflow):
     """
     Test field interpolation for a mode using ITR and slice number.
     """
-    mode = precomputed_workflow.superset[0]
+    mode = precomputed_workflow[1][0]
     assert (
         mode.get_field_interpolation(itr=1.0) is not None
     ), "Field interpolation by ITR failed."
@@ -101,11 +97,11 @@ def test_superset_operations(precomputed_workflow):
     """
     Test labeling, resetting labels, sorting, and exporting supermodes.
     """
-    precomputed_workflow.superset.label_supermodes("a", "b")
-    precomputed_workflow.superset.reset_labels()
-    precomputed_workflow.superset.sort_modes("beta")
-    precomputed_workflow.superset.sort_modes("symmetry+beta")
-    precomputed_workflow.superset.export_data(filename="test_data")
+    precomputed_workflow[1].label_supermodes("a", "b")
+    precomputed_workflow[1].reset_labels()
+    precomputed_workflow[1].sort_modes("beta")
+    precomputed_workflow[1].sort_modes("symmetry+beta")
+    precomputed_workflow[1].export_data(filename="test_data")
 
 
 if __name__ == "__main__":

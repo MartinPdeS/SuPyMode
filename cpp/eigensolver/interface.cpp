@@ -112,21 +112,10 @@ PYBIND11_MODULE(eigensolver, module)
 
         )pbdoc"
     )
-    .def_readwrite(
+    .def_property_readonly(
         "wavelength",
-        &EigenSolver::wavelength,
-        R"pbdoc(
-            Operating wavelength for the eigenmode solver.
-
-            This parameter specifies the wavelength of light for which the modes are
-            being computed. It is used in the calculation of the propagation constants
-            and mode field distributions.
-
-            Units: meters (m)
-
-            The wavelength should be chosen based on the application and the physical
-            properties of the waveguide being modeled.
-        )pbdoc"
+        [](const EigenSolver& solver) { return solver.model_parameters.wavelength; },
+        "Operating vacuum wavelength in metres."
     )
     .def_readwrite(
         "mode_number",

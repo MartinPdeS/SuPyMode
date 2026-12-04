@@ -2,31 +2,25 @@
 
 import numpy
 import pytest
-from SuPyMode.workflow import (
-    AlphaProfile,
-    Boundaries,
-    BoundaryValue,
-    DomainAlignment,
-    Workflow,
-    fiber_loader,
-)
+from SuPyMode import ureg
+from SuPyMode import ModeSet, Taper, Boundaries, BoundaryValue, DomainAlignment, ModeSolver, CrossSection
 
 
 def fiber_workflow():
     """Create an independent workflow on the same deterministic fiber geometry."""
-    fiber = fiber_loader.load_fiber("test_multimode_fiber", clad_refractive_index=1.4444, remove_cladding=False)
-    return Workflow(
-        fiber_list=[fiber],
-        wavelength=1.55e-6,
+    cross_section = CrossSection(
+        background_index=1.4444, x_bounds=DomainAlignment.LEFT, y_bounds=DomainAlignment.BOTTOM,
+    )
+    cross_section.add_fiber(name="test_multimode_fiber", clad_refractive_index=1.4444)
+    return ModeSolver(
+        cross_section=cross_section,
+        wavelength=1550 * ureg.nanometer,
         resolution=40,
-        background_index=1.4444,
-        x_bounds=DomainAlignment.LEFT,
-        y_bounds=DomainAlignment.BOTTOM,
         boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC)],
-        n_sorted_mode=2,
-        n_added_mode=2,
-        n_step=7,
-        itr_final=0.9,
+        n_modes=2,
+        n_extra_candidates=2,
+        n_slices=7,
+        inverse_taper_ratio_end=0.9,
         debug_mode=0,
         auto_label=True,
     )
@@ -35,20 +29,15 @@ def fiber_workflow():
 @pytest.fixture(scope="module")
 def solved_workflows():
     """Solve identical fibers using the explicit and single-call entry points."""
-    manual = fiber_workflow()
-    geometry = manual.initialize_geometry()
-    assert geometry is manual.geometry
-    manual.run_solver()
-    workflow = fiber_workflow()
-    assert workflow.solve() is workflow.superset
-    return manual, workflow
+    solver = fiber_workflow()
+    return solver.solve(), solver.solve()
 
 
 def test_solve_matches_explicit_geometry_and_modes(solved_workflows):
     """Match the mesh, labels, mode ordering, and beta at every taper slice."""
     manual, workflow = solved_workflows
-    numpy.testing.assert_array_equal(workflow.geometry.mesh, manual.geometry.mesh)
-    for mode, expected in zip(workflow.superset, manual.superset, strict=True):
+    numpy.testing.assert_array_equal(workflow.model_parameters.mesh, manual.model_parameters.mesh)
+    for mode, expected in zip(workflow, manual, strict=True):
         assert (mode.mode_number, mode.label) == (expected.mode_number, expected.label)
         numpy.testing.assert_allclose(
             mode.beta.data,
@@ -73,19 +62,19 @@ def test_repeated_mode_queries_preserve_the_propagation_basis():
         assert [mode.mode_number for mode in basis] == numbers, "Mode inspection renumbered the basis"
 
 
-def test_solve_reuses_prepared_geometry():
-    """Explicit geometry preparation must survive a subsequent solve."""
-    workflow = fiber_workflow()
-    geometry = workflow.initialize_geometry()
-    assert workflow.solve() is workflow.superset
-    assert workflow.geometry is geometry
+def test_cross_section_mesh_matches_solve():
+    """The solver samples the configured cross-section at the requested resolution."""
+    solver = fiber_workflow()
+    geometry = solver.cross_section.build_mesh(resolution=solver.resolution)
+    result = solver.solve()
+    numpy.testing.assert_array_equal(geometry.mesh, result.model_parameters.mesh)
 
 
 @pytest.fixture(scope="module")
 def taper_profile():
     """Create a taper spanning a subset of the solved inverse taper ratios."""
-    profile = AlphaProfile(symmetric=False, add_end_of_taper_section=False)
-    profile.add_taper_segment(alpha=0.1, initial_heating_length=100e-6, stretching_length=10e-6)
+    profile = Taper(initial_radius=62.5 * ureg.micrometer, symmetric=False, add_end_of_taper_section=False)
+    profile.add_taper_segment(alpha=0.1, initial_heating_length=100 * ureg.micrometer, stretching_length=10 * ureg.micrometer)
     profile.initialize()
     return profile
 
@@ -95,8 +84,8 @@ def propagation_pair(solved_workflows, taper_profile):
     """Propagate a nonunit launch through the same taper on both workflows."""
     manual, workflow = solved_workflows
     profile = taper_profile
-    options = dict(profile=profile, initial_amplitude=[2.0, 0.0], t_eval=profile.distance)
-    return manual.superset.propagate(**options), workflow.superset.propagate(**options)
+    options = dict(taper=profile, initial_amplitude=[2.0, 0.0], t_eval=profile.distance * ureg.meter)
+    return manual.propagate(**options), workflow.propagate(**options)
 
 
 def test_modal_power_matches_explicit_propagation(propagation_pair):
@@ -136,7 +125,7 @@ def test_named_launch_follows_mode_after_sorting(taper_profile):
     modes.supermodes.reverse()
     for mode_number, mode in enumerate(modes):
         mode.mode_number = mode_number
-    options = dict(profile=taper_profile, t_eval=taper_profile.distance)
+    options = dict(taper=taper_profile, t_eval=taper_profile.distance * ureg.meter)
     reversed_launch = modes.propagate(**options, launch=input_mode)
     numpy.testing.assert_array_equal(reversed_launch.amplitudes[:, 0], [0, 1])
 
@@ -146,6 +135,11 @@ def test_named_launch_follows_mode_after_sorting(taper_profile):
     vector_launch = modes.propagate(**options, initial_amplitude=[1, 0])
     numpy.testing.assert_array_equal(named_launch.amplitudes[:, 0], [1, 0])
     numpy.testing.assert_allclose(named_launch.amplitudes, vector_launch.amplitudes)
+    numpy.testing.assert_allclose(
+        named_launch.z_to_itr(taper_profile.distance * ureg.meter), taper_profile.itr_list
+    )
+    with pytest.raises(ValueError, match="distance"):
+        named_launch.z_to_itr(0.0)
     numpy.testing.assert_allclose(named_launch.amplitudes, reversed_launch.amplitudes[::-1], atol=1e-10)
 
 
@@ -162,13 +156,95 @@ def test_mode_lookup_rejects_missing_or_ambiguous_labels():
 def test_launch_requires_one_input_from_the_current_solve(solved_workflows, taper_profile):
     """Reject missing or conflicting launch inputs and equivalent foreign modes."""
     manual, workflow = solved_workflows
-    modes = workflow.superset
+    modes = workflow
     with pytest.raises(ValueError, match="exactly one"):
-        modes.propagate(profile=taper_profile)
+        modes.propagate(taper=taper_profile)
     with pytest.raises(ValueError, match="exactly one"):
-        modes.propagate(profile=taper_profile, launch=modes[0], initial_amplitude=[1, 0])
+        modes.propagate(taper=taper_profile, launch=modes[0], initial_amplitude=[1, 0])
     with pytest.raises(ValueError, match="from this solved mode set"):
-        modes.propagate(profile=taper_profile, launch=manual.superset[0])
+        modes.propagate(taper=taper_profile, launch=manual[0])
+
+
+
+
+@pytest.mark.parametrize(("name", "value"), [("t_eval", [0.0]), ("first_step", 1e-6), ("max_step", 1e-6)])
+def test_propagation_requires_length_quantities(solved_workflows, taper_profile, name, value):
+    """Reject bare output distances and integration step sizes."""
+    _, workflow = solved_workflows
+    modes = workflow
+    with pytest.raises(ValueError, match=name):
+        modes.propagate(taper=taper_profile, launch=modes[0], **{name: value})
+
+
+def test_archive_reconstructs_a_propagatable_basis(solved_workflows, taper_profile, tmp_path):
+    """Replay a solved field basis and its physical coupling after loading from disk."""
+    expected, _ = solved_workflows
+    filename = expected.save(filename=tmp_path / "modes.npz")
+    with numpy.load(filename, allow_pickle=False) as archive:
+        assert archive["fields_0"].dtype == numpy.float64
+    restored = ModeSet.load(filename=filename)
+    assert restored.solve_settings == expected.solve_settings
+    assert len(restored) == len(expected)
+    numpy.testing.assert_array_equal(restored.model_parameters.mesh, expected.model_parameters.mesh)
+    for saved_mode, loaded_mode in zip(expected, restored, strict=True):
+        assert saved_mode.label == loaded_mode.label
+        assert saved_mode.boundaries == loaded_mode.boundaries
+        numpy.testing.assert_array_equal(saved_mode.fields, loaded_mode.fields)
+        numpy.testing.assert_array_equal(saved_mode.beta.data, loaded_mode.beta.data)
+    vector = dict(taper=taper_profile, initial_amplitude=[0.6j, 0.8])
+    numpy.testing.assert_allclose(
+        restored.propagate(**vector).amplitudes, expected.propagate(**vector).amplitudes, atol=1e-10,
+    )
+
+
+def test_convergence_reports_independent_refinements(taper_profile):
+    """Keep the other two settings fixed while comparing output power."""
+    solver = fiber_workflow()
+    baseline_modes = solver.solve()
+    output_label = baseline_modes[1].label
+    report = solver.convergence(
+        taper=taper_profile, launch_label="LP01", output_label=output_label,
+        resolutions=[44], slice_counts=[9, 13], mode_counts=[3],
+    )
+    from dataclasses import replace
+
+    assert [(point.parameter, point.value) for point in report.points] == [
+        ("resolution", 44), ("n_slices", 9), ("n_slices", 13), ("n_modes", 3),
+    ]
+    baseline = baseline_modes.propagate(taper=taper_profile, launch=baseline_modes.by_label("LP01"))
+    assert report.baseline_power == pytest.approx(baseline.power_for(baseline_modes[1])[-1], abs=1e-12)
+    previous = {}
+    for point in report.points:
+        reference = replace(solver, **{point.parameter: point.value}).solve()
+        result = reference.propagate(taper=taper_profile, launch=reference.by_label("LP01"))
+        assert point.output_power == pytest.approx(result.power_for(reference.by_label(output_label))[-1], abs=1e-12)
+        assert point.change == abs(point.output_power - previous.get(point.parameter, report.baseline_power))
+        assert point.total_power == pytest.approx(1, abs=1e-6)
+        previous[point.parameter] = point.output_power
+
+
+def test_archive_rejects_an_unknown_schema(tmp_path):
+    """Report unsupported versions before interpreting the stored arrays."""
+    filename = tmp_path / "future.npz"
+    numpy.savez(filename, metadata='{"format_version": 999}')
+    with pytest.raises(ValueError, match="Unsupported"):
+        ModeSet.load(filename=filename)
+
+
+def test_build_fused_cross_section_with_quantities():
+    """Build fused cladding and a capillary through the public builder."""
+    section = CrossSection()
+    section.add_fused_cladding(
+        number_of_fibers=2, fiber_radius=62.5 * ureg.micrometer,
+        fusion_degree=0.3, refractive_index=1.4444,
+    )
+    section.add_capillary(radius=150 * ureg.micrometer, refractive_index=1.4294)
+    for core in range(2):
+        section.add_fiber(name="SMF28", clad_refractive_index=1.4444, core=core)
+    mesh = section.build_mesh(resolution=120)
+    assert numpy.isclose(mesh.mesh, 1.4294).any()
+    assert numpy.isclose(mesh.mesh, 1.4444).any()
+    assert mesh.mesh.max() > 1.4444
 
 
 if __name__ == "__main__":

@@ -3,20 +3,16 @@
 
 import pytest
 
-from SuPyMode.workflow import (
-    Profile,
-    Workflow,
-    fiber_loader,
-    Boundaries,
-    DomainAlignment,
-    BoundaryValue,
-    StructureType,
-)
+from SuPyMode import ureg
+from SuPyMode import TransverseStructure, ModeSolver, Boundaries, DomainAlignment, BoundaryValue, StructureType, CrossSection
+from FiberFusing.fiber import FiberLoader
+
+fiber_loader = FiberLoader()
 import matplotlib.pyplot as plt
 
 # Define a list of fused fiber structures from the configuration module
 
-clad_structure_0 = Profile()
+clad_structure_0 = TransverseStructure()
 
 clad_structure_0.add_structure(
     structure_type=StructureType.CIRCULAR,
@@ -27,7 +23,7 @@ clad_structure_0.add_structure(
 
 clad_structure_0.refractive_index = 1.4444
 
-clad_structure_1 = Profile()
+clad_structure_1 = TransverseStructure()
 
 clad_structure_1.add_structure(
     structure_type=StructureType.CIRCULAR,
@@ -61,24 +57,25 @@ def test_workflow(fused_structure):
     ]
 
     # Instantiate the Workflow with the given configuration
-    workflow = Workflow(
-        fiber_list=fibers,
-        clad_structure=fused_structure,
-        wavelength=1550e-9,
+    workflow = ModeSolver(
+        cross_section=CrossSection(
+            fibers=fibers,
+            cladding=fused_structure,
+            x_bounds=DomainAlignment.LEFT,
+            y_bounds=DomainAlignment.CENTERING,
+        ),
+        wavelength=1550 * ureg.nanometer,
         resolution=10,
-        x_bounds=DomainAlignment.LEFT,
-        y_bounds=DomainAlignment.CENTERING,
         boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC)],
-        n_sorted_mode=2,
-        n_added_mode=2,
+        n_modes=2,
+        n_extra_candidates=2,
         debug_mode=0,
     )
 
-    workflow.initialize_geometry()
 
-    workflow.run_solver()
+    modes = workflow.solve()
 
-    workflow.generate_pdf_report(filename="test_0")
+    modes.generate_pdf_report(filename="test_0")
 
     plt.close()
 

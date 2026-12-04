@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+from SuPyMode import ureg
 from SuPyMode.mesh import get_rho_gradient_5p
 
 import numpy
@@ -28,7 +29,7 @@ def rho_mesh(x_vector, y_vector):
 
 def test_constant_gradient(x_vector, y_vector, rho_mesh):
     rho_gradient = get_rho_gradient_5p(
-        mesh=rho_mesh, x_vector=x_vector, y_vector=y_vector
+        mesh=rho_mesh, x_vector=x_vector * ureg.meter, y_vector=y_vector * ureg.meter
     )
 
     condition = numpy.isclose(rho_gradient, 1, atol=0.5)
@@ -41,7 +42,7 @@ def test_null_gradient(x_vector, y_vector, rho_mesh):
     rho_mesh *= 0.0
 
     rho_gradient = get_rho_gradient_5p(
-        mesh=rho_mesh, x_vector=x_vector, y_vector=y_vector
+        mesh=rho_mesh, x_vector=x_vector * ureg.meter, y_vector=y_vector * ureg.meter
     )
 
     condition = numpy.isclose(rho_gradient, 0, atol=0.5)

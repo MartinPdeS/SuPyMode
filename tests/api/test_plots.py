@@ -4,15 +4,11 @@
 from unittest.mock import patch
 import pytest
 import matplotlib.pyplot as plt
-from SuPyMode.workflow import (
-    Profile,
-    Workflow,
-    fiber_loader,
-    Boundaries,
-    StructureType,
-    DomainAlignment,
-    BoundaryValue,
-)
+from SuPyMode import ureg
+from SuPyMode import TransverseStructure, ModeSolver, Boundaries, StructureType, DomainAlignment, BoundaryValue, CrossSection
+from FiberFusing.fiber import FiberLoader
+
+fiber_loader = FiberLoader()
 
 
 SINGULAR_PLOTS = [
@@ -42,7 +38,7 @@ def setup_workflow():
     fibers = [
         fiber_loader.load_fiber("SMF28", clad_refractive_index=1.4444) for _ in range(2)
     ]
-    fused_structure = Profile()
+    fused_structure = TransverseStructure()
 
     fused_structure.add_structure(
         structure_type=StructureType.CIRCULAR,
@@ -52,23 +48,22 @@ def setup_workflow():
     )
     fused_structure.refractive_index = 1.4444
 
-    workflow = Workflow(
-        fiber_list=fibers,
-        clad_structure=fused_structure,
-        wavelength=1550e-9,
+    workflow = ModeSolver(
+        cross_section=CrossSection(
+            fibers=fibers,
+            cladding=fused_structure,
+            x_bounds=DomainAlignment.LEFT,
+            y_bounds=DomainAlignment.CENTERING,
+        ),
+        wavelength=1550 * ureg.nanometer,
         resolution=30,
-        x_bounds=DomainAlignment.LEFT,
-        y_bounds=DomainAlignment.CENTERING,
         debug_mode=0,
         boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC)],
-        n_sorted_mode=2,
-        n_added_mode=2,
+        n_modes=2,
+        n_extra_candidates=2,
     )
 
-    workflow.initialize_geometry()
-    workflow.run_solver()
-
-    return workflow
+    return workflow.solve()
 
 
 @pytest.mark.parametrize("plot_type", SINGULAR_PLOTS)
@@ -89,7 +84,7 @@ def test_superset_plot(mock_show, setup_workflow, plot_type):
     plot_type : str
         Type of plot to generate and test (e.g., 'index', 'beta').
     """
-    superset = setup_workflow.superset
+    superset = setup_workflow
 
     superset.plot(plot_type=plot_type, mode_of_interest="fundamental")
     mock_show.assert_called_once()
@@ -116,7 +111,7 @@ def test_representation_plot(mock_show, setup_workflow, plot_type):
     plot_type : str
         Type of mode-specific plot to generate and test (e.g., 'index', 'beta', 'normalized-coupling').
     """
-    mode = setup_workflow.superset[0]  # Use the first mode from the superset
+    mode = setup_workflow[0]  # Use the first mode from the superset
 
     representation_name = "eigenvalue" if plot_type == "eigen_value" else plot_type
     representation = getattr(mode, representation_name, None)
@@ -147,16 +142,40 @@ def test_coupled_representation_plot(mock_show, setup_workflow, plot_type):
     plot_type : str
         Type of mode-specific plot to generate and test (e.g., 'index', 'beta', 'normalized-coupling').
     """
-    mode = setup_workflow.superset[0]  # Use the first mode from the superset
+    mode = setup_workflow[0]  # Use the first mode from the superset
 
     representation = getattr(mode, plot_type, None)
 
-    other_mode = setup_workflow.superset[1]
+    other_mode = setup_workflow[1]
     representation.plot(other_supermode=other_mode)
 
     mock_show.assert_called_once()
     mock_show.reset_mock()
     plt.close()
+
+
+def test_superset_plot_reuses_axes_and_saves_without_showing(
+    setup_workflow, tmp_path, monkeypatch
+):
+    """Preserve axes, limits, and export options through the public plotting API."""
+    fig, axes = plt.subplots()
+    destination = tmp_path / "effective-index.png"
+
+    def unexpected_display():
+        """Fail if a plot requested with show=False opens the display."""
+        pytest.fail("A plot with show=False called pyplot.show.")
+
+    monkeypatch.setattr(plt, "show", unexpected_display)
+    try:
+        result = setup_workflow.plot_index(
+            axes=axes, xlim=(0.5, 1.0), show=False, save_as=destination
+        )
+        assert result is fig
+        assert axes.get_xlim() == (0.5, 1.0)
+        assert len(axes.lines) == len(setup_workflow.supermodes)
+        assert destination.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    finally:
+        plt.close(fig)
 
 
 if __name__ == "__main__":

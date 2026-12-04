@@ -3,8 +3,7 @@
 
 import numpy
 import matplotlib.pyplot as plt
-from MPSPlots.helper import post_mpl_plot
-
+from SuPyMode.plotting import matplotlib_plot
 from SuPyMode.supermode import SUPERMODE
 
 
@@ -48,7 +47,7 @@ class BeatingLength:
         """
         return self.supermode.get_beating_length_with_mode(other_supermode)
 
-    @post_mpl_plot
+    @matplotlib_plot()
     def plot(self, other_supermode: SUPERMODE, ax: plt.Axes = None) -> plt.Figure:
         """
         Plot the beating length between the parent supermode and another specified supermode.
@@ -77,7 +76,7 @@ class BeatingLength:
         ax.set_ylabel("Beating length [m]")
 
         if not self.supermode.is_computation_compatible(other_supermode):
-            return
+            return figure
 
         y = self.get_values(other_supermode=other_supermode)
 

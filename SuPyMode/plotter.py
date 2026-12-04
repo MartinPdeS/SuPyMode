@@ -2,15 +2,15 @@
 # -*- coding: utf-8 -*-
 from dataclasses import dataclass
 from typing import Optional, Sequence, Tuple
-from MPSPlots import colormaps
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
-
-from SuPyMode.taper import AlphaProfile
+from SuPyMode.plotting import mode_field_colormap
+from SuPyMode.taper import Taper
+from SuPyMode.units import Finite, Length, Scalar, unit_validator, ureg
 
 
 def generate_propagation_gif(
-    profile: AlphaProfile,
+    taper: Taper,
     output_directory: str = "./new_gif.gif",
     dpi: int = 100,
     fps: int = 20,
@@ -36,11 +36,11 @@ def generate_propagation_gif(
     )
     style_context = "dark_background" if dark_background else "default"
 
-    sub_sampling_factor = int(profile.distance.size / number_of_frames)
+    sub_sampling_factor = int(taper.distance.size / number_of_frames)
 
-    sub_distance = profile.distance[::sub_sampling_factor] * 1e3
-    sub_radius = profile.radius[::sub_sampling_factor]
-    sub_itr_list = profile.itr_list[::sub_sampling_factor]
+    sub_distance = taper.distance[::sub_sampling_factor] * 1e3
+    sub_radius = taper.radius[::sub_sampling_factor]
+    sub_itr_list = taper.itr_list[::sub_sampling_factor]
     with plt.style.context(style_context):
 
         def init_func() -> tuple:
@@ -153,10 +153,10 @@ class _AnimationSettings:
 
 class ModePropagationGifCreator:
     """
-    Create an animated GIF of mode fields along a taper profile.
+    Create an animated GIF of mode fields along a taper taper.
 
     The API is intentionally close to your original implementation:
-    - constructor takes (superset, profile, max_number_of_mode, dark_background)
+    - constructor takes (superset, taper, max_number_of_mode, dark_background)
     - make_animation(n_step, dpi, fps) writes "propagation.gif" by default
 
     Improvements
@@ -170,8 +170,8 @@ class ModePropagationGifCreator:
     Notes
     -----
     This expects:
-    - profile.distance, profile.radius, profile.length
-    - profile.master_interpolation_z_to_itr(z) -> float
+    - taper.distance, taper.radius, taper.length
+    - taper.master_interpolation_z_to_itr(z) -> float
     - superset.get_slice_structure(itr=..., add_symmetries=True) -> object with .fields
     - superset[mode].stylized_name
     """
@@ -179,12 +179,12 @@ class ModePropagationGifCreator:
     def __init__(
         self,
         superset,
-        profile,
+        taper,
         max_number_of_mode: Optional[int] = None,
         dark_background: bool = True,
     ):
         self.superset = superset
-        self.profile = profile
+        self.taper = taper
         self.dark_background = dark_background
 
         self.number_of_mode = (
@@ -226,15 +226,15 @@ class ModePropagationGifCreator:
     def _generate_profile_ax(self) -> None:
         self.ax_profile = self.figure.add_subplot(self.grid_spec[0, :])
         self.ax_profile.set_xlabel("Propagation distance z")
-        self.ax_profile.set_ylabel("Coupler profile")
+        self.ax_profile.set_ylabel("Coupler taper")
 
-        top = self.profile.radius
-        bottom = -self.profile.radius
+        top = self.taper.radius
+        bottom = -self.taper.radius
 
-        self.ax_profile.plot(self.profile.distance, top, color="black")
-        self.ax_profile.plot(self.profile.distance, bottom, color="black")
+        self.ax_profile.plot(self.taper.distance, top, color="black")
+        self.ax_profile.plot(self.taper.distance, bottom, color="black")
         self.ax_profile.fill_between(
-            self.profile.distance, top, bottom, color="lightblue", alpha=0.8
+            self.taper.distance, top, bottom, color="lightblue", alpha=0.8
         )
 
         self._profile_line = self.ax_profile.axvline(0.0, linestyle="--", color="red")
@@ -252,7 +252,7 @@ class ModePropagationGifCreator:
 
             # Placeholder mesh. We will replace data on first populate.
             mesh = ax.pcolormesh(
-                [[0.0, 0.0], [0.0, 0.0]], cmap=colormaps.blue_black_red, shading="auto"
+                [[0.0, 0.0], [0.0, 0.0]], cmap=mode_field_colormap, shading="auto"
             )
 
             self.field_axes.append(ax)
@@ -262,13 +262,16 @@ class ModePropagationGifCreator:
     # Frame evaluation
     # -------------------------
     def _get_fields_at_z(self, z: float):
-        itr = self.profile.master_interpolation_z_to_itr(z)
+        itr = self.taper.master_interpolation_z_to_itr(z)
         slice_structure = self.superset.get_slice_structure(
             itr=itr, add_symmetries=True
         )
         return itr, slice_structure.fields
 
-    def populate_axes(self, z: float) -> None:
+    @unit_validator
+    def populate_axes(self, z: Length[Scalar, Finite]) -> None:
+        """Draw the initial animation frame at the given axial position."""
+        z = z.m_as("meter")
         itr, fields = self._get_fields_at_z(z)
 
         self._profile_line.set_xdata([z, z])
@@ -280,7 +283,10 @@ class ModePropagationGifCreator:
 
         self.figure.canvas.draw_idle()
 
-    def update_axes(self, z: float) -> Sequence:
+    @unit_validator
+    def update_axes(self, z: Length[Scalar, Finite]) -> Sequence:
+        """Update the animation artists at the given axial position."""
+        z = z.m_as("meter")
         itr, fields = self._get_fields_at_z(z)
 
         self._profile_line.set_xdata([z, z])
@@ -300,14 +306,14 @@ class ModePropagationGifCreator:
     def make_animation(self, n_step: int = 20, dpi: float = 100, fps: int = 50):
         settings = _AnimationSettings(n_step=n_step, dpi=float(dpi), fps=int(fps))
 
-        self.populate_axes(z=0.0)
+        self.populate_axes(z=0 * ureg.meter)
 
-        z_max = float(self.profile.length)
+        z_max = float(self.taper.length)
         step = z_max / float(settings.n_step)
 
         def animate(frame_index: int):
             z = frame_index * step
-            return self.update_axes(z)
+            return self.update_axes(z * ureg.meter)
 
         animation = FuncAnimation(
             self.figure,

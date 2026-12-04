@@ -2,15 +2,11 @@
 # -*- coding: utf-8 -*-
 import pytest
 import numpy
-from SuPyMode.workflow import (
-    Workflow,
-    fiber_loader,
-    Boundaries,
-    Profile,
-    DomainAlignment,
-    BoundaryValue,
-    StructureType,
-)
+from SuPyMode import ureg
+from SuPyMode import ModeSolver, Boundaries, TransverseStructure, DomainAlignment, BoundaryValue, StructureType, CrossSection
+from FiberFusing.fiber import FiberLoader
+
+fiber_loader = FiberLoader()
 
 BOUNDARIES_LIST = [
     dict(
@@ -34,7 +30,7 @@ BOUNDARIES_LIST = [
 
 @pytest.fixture
 def reference_clad():
-    clad_structure = Profile()
+    clad_structure = TransverseStructure()
     clad_structure.add_structure(
         structure_type=StructureType.CIRCULAR,
         number_of_fibers=4,
@@ -47,7 +43,7 @@ def reference_clad():
 
 @pytest.fixture
 def symmetric_clad():
-    clad_structure = Profile()
+    clad_structure = TransverseStructure()
     clad_structure.add_structure(
         structure_type=StructureType.CIRCULAR,
         number_of_fibers=4,
@@ -64,7 +60,7 @@ def test_symmetry(
     reference_clad,
     symmetric_clad,
     fiber_name: str = "DCF1300S_33",
-    wavelength: float = 1.55e-6,
+    wavelength=1550 * ureg.nanometer,
     resolution: int = 61,
 ):
     """
@@ -80,11 +76,11 @@ def test_symmetry(
     kwargs = dict(
         wavelength=wavelength,
         resolution=resolution,
-        n_step=10,
-        itr_final=0.9,
+        n_slices=10,
+        inverse_taper_ratio_end=0.9,
         debug_mode=2,
-        n_sorted_mode=1,
-        n_added_mode=2,
+        n_modes=1,
+        n_extra_candidates=2,
     )
 
     fiber_list = [
@@ -93,36 +89,42 @@ def test_symmetry(
     ]
 
     # Setup for asymmetric boundary conditions
-    reference_workflow = Workflow(
-        fiber_list=fiber_list,
-        clad_structure=reference_clad,
+    reference_workflow = ModeSolver(
+        cross_section=CrossSection(
+            fibers=fiber_list,
+            cladding=reference_clad,
+            x_bounds=DomainAlignment.CENTERING,
+            y_bounds=DomainAlignment.CENTERING,
+        ),
         **kwargs,
-        x_bounds=DomainAlignment.CENTERING,
-        y_bounds=DomainAlignment.CENTERING,
         boundaries=[Boundaries()],
     )
 
-    reference_workflow.initialize_geometry()
-    reference_workflow.run_solver()
+    reference_modes = reference_workflow.solve()
 
     # Setup for symmetric boundary conditions
-    left_workflow = Workflow(
-        fiber_list=fiber_list, clad_structure=symmetric_clad, **boundaries, **kwargs
+    left_workflow = ModeSolver(
+        cross_section=CrossSection(
+            fibers=fiber_list,
+            cladding=symmetric_clad,
+            **{key: value for key, value in boundaries.items() if key != "boundaries"},
+        ),
+        boundaries=boundaries["boundaries"],
+        **kwargs,
     )
 
-    left_workflow.initialize_geometry()
-    left_workflow.run_solver()
+    left_modes = left_workflow.solve()
 
     # Compare the effective index data between the two configurations
     discrepancy = numpy.isclose(
-        reference_workflow.superset[0].index.data,
-        left_workflow.superset[0].index.data,
+        reference_modes[0].index.data,
+        left_modes[0].index.data,
         atol=1e-10,
         rtol=1e-10,
     )
 
     difference = abs(
-        reference_workflow.superset[0].index.data - left_workflow.superset[0].index.data
+        reference_modes[0].index.data - left_modes[0].index.data
     )
 
     if numpy.mean(discrepancy) <= 0.9:

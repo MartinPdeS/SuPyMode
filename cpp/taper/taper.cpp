@@ -2,7 +2,7 @@
 #include "taper.h"
 
 
-TaperSection AlphaProfile::get_constant_custom_section(
+TaperSection Taper::get_constant_custom_section(
     double length,
     double radius,
     double start_z,
@@ -13,7 +13,7 @@ TaperSection AlphaProfile::get_constant_custom_section(
     return TaperSection(std::move(z_array), std::move(radius_array));
 }
 
-void AlphaProfile::add_taper_segment(double alpha, double initial_heating_length, double stretching_length, size_t n_point) {
+void Taper::add_taper_segment(double alpha, double initial_heating_length, double stretching_length, size_t n_point) {
     add_taper_custom_segment(
         alpha,
         initial_heating_length,
@@ -23,7 +23,7 @@ void AlphaProfile::add_taper_segment(double alpha, double initial_heating_length
         n_point);
 }
 
-void AlphaProfile::add_end_of_taper_segment(std::size_t n_point) {
+void Taper::add_end_of_taper_segment(std::size_t n_point) {
     if (section_list_.empty()) return;
     if (last_section().is_constant()) return;
 
@@ -38,7 +38,7 @@ void AlphaProfile::add_end_of_taper_segment(std::size_t n_point) {
 }
 
 // Interpolation over assembled sections (z query)
-std::vector<double> AlphaProfile::compute_radius_from_segment_from_interpolation(const std::vector<double>& z) const {
+std::vector<double> Taper::compute_radius_from_segment_from_interpolation(const std::vector<double>& z) const {
     std::vector<double> radius_value(z.size(), 0.0);
 
     for (const auto& section : section_list_) {
@@ -52,7 +52,7 @@ std::vector<double> AlphaProfile::compute_radius_from_segment_from_interpolation
     return radius_value;
 }
 
-std::vector<double> AlphaProfile::compute_adiabatic(const std::vector<double>& distance, const std::vector<double>& radius) const {
+std::vector<double> Taper::compute_adiabatic(const std::vector<double>& distance, const std::vector<double>& radius) const {
     if (distance.size() != radius.size()) throw std::invalid_argument("compute_adiabatic: size mismatch.");
     if (distance.size() < 3) throw std::invalid_argument("compute_adiabatic: need at least 3 points.");
 
@@ -88,7 +88,7 @@ std::vector<double> AlphaProfile::compute_adiabatic(const std::vector<double>& d
     return adiabatic_value;
 }
 
-std::tuple<std::vector<double>, double, double> AlphaProfile::compute_radius_from_segment(
+std::tuple<std::vector<double>, double, double> Taper::compute_radius_from_segment(
     double alpha,
     double initial_heating_length,
     double stretching_length,
@@ -119,7 +119,7 @@ std::tuple<std::vector<double>, double, double> AlphaProfile::compute_radius_fro
 }
 
 
-void AlphaProfile::add_taper_custom_segment(
+void Taper::add_taper_custom_segment(
     double alpha,
     double initial_heating_length,
     double initial_radius,
@@ -147,14 +147,14 @@ void AlphaProfile::add_taper_custom_segment(
     initialized_ = false;
 }
 
-void AlphaProfile::add_constant_segment(double length, size_t n_point) {
+void Taper::add_constant_segment(double length, size_t n_point) {
     const double start_z = last_z();
     const double radius_value = last_radius();
     section_list_.push_back(get_constant_custom_section(length, radius_value, start_z, n_point));
     initialized_ = false;
 }
 
-std::vector<double> AlphaProfile::compute_taper_angle(const std::vector<double>& distance, const std::vector<double>& radius) const {
+std::vector<double> Taper::compute_taper_angle(const std::vector<double>& distance, const std::vector<double>& radius) const {
     if (distance.size() != radius.size()) throw std::invalid_argument("compute_taper_angle: size mismatch.");
     if (distance.size() < 3) throw std::invalid_argument("compute_taper_angle: need at least 3 points.");
 
@@ -169,7 +169,7 @@ std::vector<double> AlphaProfile::compute_taper_angle(const std::vector<double>&
     return angle;
 }
 
-std::vector<double> AlphaProfile::evaluate_adiabatic_factor(const std::vector<double>& itr) const {
+std::vector<double> Taper::evaluate_adiabatic_factor(const std::vector<double>& itr) const {
     ensure_initialized_("evaluate_adiabatic_factor");
 
     if (itr_to_adiabatic_x_.empty() || itr_to_adiabatic_y_.empty()) {
@@ -181,14 +181,14 @@ std::vector<double> AlphaProfile::evaluate_adiabatic_factor(const std::vector<do
     return interpolator(itr);
 }
 
-double AlphaProfile::evaluate_itr_at_distance(double z) const {
+double Taper::evaluate_itr_at_distance(double z) const {
     ensure_initialized_("evaluate_itr_at_distance");
 
     LinearInterpolator interpolator(distance_, itr_list_, false, 0.0);
     return interpolator(z);
 }
 
-std::vector<double> AlphaProfile::evaluate_distance_vs_itr(const std::vector<double>& itr_query) const {
+std::vector<double> Taper::evaluate_distance_vs_itr(const std::vector<double>& itr_query) const {
     ensure_initialized_("evaluate_distance_vs_itr");
 
     if (itr_to_distance_x_.empty() || itr_to_distance_y_.empty()) {
@@ -200,13 +200,13 @@ std::vector<double> AlphaProfile::evaluate_distance_vs_itr(const std::vector<dou
     return interpolator(itr_query);
 }
 
-LinearInterpolator AlphaProfile::get_itr_vs_distance_interpolation() const {
+LinearInterpolator Taper::get_itr_vs_distance_interpolation() const {
     ensure_initialized_("get_itr_vs_distance_interpolation");
     return LinearInterpolator(distance_, itr_list_, false, 0.0);
 }
 
 
-void AlphaProfile::initialize() {
+void Taper::initialize() {
     if (initialized_) return;
     if (add_end_of_taper_section_) {
         add_end_of_taper_segment();
@@ -324,7 +324,7 @@ void AlphaProfile::initialize() {
     initialized_ = true;
 }
 
-void AlphaProfile::ensure_initialized_(const char* field_name) const {
+void Taper::ensure_initialized_(const char* field_name) const {
     if (!initialized_) {
         throw std::runtime_error(std::string("Profile has not been initialized yet. Call initialize() before accessing ") + field_name + ".");
     }

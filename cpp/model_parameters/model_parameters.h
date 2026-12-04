@@ -51,20 +51,7 @@ public:
 
     void compute_scaled_parameters();
 
-    /**
-     * \brief Returns a tuple that can be used to pickle the ModelParameters object.
-     * \return A tuple containing the mesh, x_vector, y_vector, itr_list,
-     * wavelength, dx, dy, and debug_mode.
-     */
-    static pybind11::tuple get_pickle(const ModelParameters &model_parameters);
 
-    /**
-     * \brief Builds a ModelParameters object from a tuple.
-     * \param tuple A tuple containing the mesh, x_vector, y_vector, itr_list,
-     * wavelength, dx, dy, and debug_mode.
-     * \return A ModelParameters object constructed from the tuple.
-     */
-    static ModelParameters build_from_tuple(const pybind11::tuple &tuple);
 
     /**
      * \brief Overloads the output stream operator for ModelParameters.

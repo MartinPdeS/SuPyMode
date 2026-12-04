@@ -7,33 +7,33 @@ import pytest
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__]))
 
-from SuPyMode.workflow import (
-    Boundaries,
-    BoundaryValue,
-    DomainAlignment,
-    Workflow,
-    fiber_loader,
-)
+from SuPyMode import ureg
+from SuPyMode import Boundaries, BoundaryValue, DomainAlignment, ModeSolver, CrossSection
+from FiberFusing.fiber import FiberLoader
+
+fiber_loader = FiberLoader()
 
 
 def test_weak_mode_matches_identify_returned_modes():
     """Match diagnostics to adjacent fields across boundary solves and sorting."""
     fiber = fiber_loader.load_fiber("test_multimode_fiber", clad_refractive_index=1.4444, remove_cladding=False)
-    workflow = Workflow(
-        fiber_list=[fiber],
-        wavelength=1.55e-6,
+    workflow = ModeSolver(
+        cross_section=CrossSection(
+            fibers=[fiber],
+            background_index=1.4444,
+            x_bounds=DomainAlignment.LEFT,
+            y_bounds=DomainAlignment.BOTTOM,
+        ),
+        wavelength=1550 * ureg.nanometer,
         resolution=40,
-        background_index=1.4444,
-        x_bounds=DomainAlignment.LEFT,
-        y_bounds=DomainAlignment.BOTTOM,
         boundaries=[
             Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC),
             Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.ANTI_SYMMETRIC),
         ],
-        n_sorted_mode=2,
-        n_added_mode=2,
-        n_step=3,
-        itr_final=0.6,
+        n_modes=2,
+        n_extra_candidates=2,
+        n_slices=3,
+        inverse_taper_ratio_end=0.6,
         debug_mode=0,
     )
     result = workflow.solve()
@@ -58,6 +58,6 @@ def test_weak_mode_matches_identify_returned_modes():
     for match in matches:
         assert match.mode is result[match.mode.mode_number]
 
-    workflow.run_solver()
-    assert len(workflow.superset.weak_mode_matches) == len(matches)
+    fresh_result = workflow.solve()
+    assert len(fresh_result.weak_mode_matches) == len(matches)
     assert result.weak_mode_matches == matches

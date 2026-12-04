@@ -3,13 +3,11 @@
 import numpy
 import pytest
 import PyFiberModes
-from SuPyMode.workflow import (
-    BoundaryValue,
-    Boundaries,
-    DomainAlignment,
-    Workflow,
-    fiber_loader,
-)
+from SuPyMode import ureg
+from SuPyMode import BoundaryValue, Boundaries, DomainAlignment, ModeSolver, CrossSection
+from FiberFusing.fiber import FiberLoader
+
+fiber_loader = FiberLoader()
 
 
 def radial_normalized_coupling(*, fiber, modes, radial_samples=400, radial_extent=4):
@@ -79,50 +77,51 @@ def radial_normalized_coupling(*, fiber, modes, radial_samples=400, radial_exten
 
 def test_normalized_coupling():
     """Compare the simulated LP01–LP02 coupling with a radial reference."""
-    wavelength = 1550e-9
+    wavelength=1550 * ureg.nanometer
     fiber_name = "test_multimode_fiber"
     reference_fiber = PyFiberModes.fiber.load_fiber(
-        fiber_name=fiber_name, wavelength=wavelength, add_air_layer=False
+        fiber_name=fiber_name, wavelength=wavelength.m_as("meter"), add_air_layer=False
     )
     cladding_index = reference_fiber.index_list[-1]
     fiber = fiber_loader.load_fiber(
         fiber_name, clad_refractive_index=cladding_index, remove_cladding=False
     )
-    workflow = Workflow(
-        fiber_list=[fiber],
+    workflow = ModeSolver(
+        cross_section=CrossSection(
+            fibers=[fiber],
+            background_index=cladding_index,
+            x_bounds=DomainAlignment.LEFT,
+            y_bounds=DomainAlignment.BOTTOM,
+        ),
         wavelength=wavelength,
         resolution=140,
-        background_index=cladding_index,
-        x_bounds=DomainAlignment.LEFT,
-        y_bounds=DomainAlignment.BOTTOM,
         boundaries=[
             Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC)
         ],
-        n_sorted_mode=4,
-        n_added_mode=8,
+        n_modes=4,
+        n_extra_candidates=8,
         debug_mode=0,
         auto_label=True,
-        itr_final=0.9,
-        n_step=12,
+        inverse_taper_ratio_end=0.9,
+        n_slices=12,
     )
-    workflow.initialize_geometry()
-    workflow.run_solver()
+    modes = workflow.solve()
 
-    modes = (PyFiberModes.LP01, PyFiberModes.LP02)
+    reference_modes = (PyFiberModes.LP01, PyFiberModes.LP02)
     analytical = numpy.array(
         [
             radial_normalized_coupling(
-                fiber=reference_fiber.scale(factor=itr), modes=modes
+                fiber=reference_fiber.scale(factor=itr), modes=reference_modes
             )
-            for itr in workflow.superset.model_parameters.itr_list
+            for itr in modes.model_parameters.itr_list
         ]
     )
     refined_reference = radial_normalized_coupling(
-        fiber=reference_fiber, modes=modes, radial_samples=1600, radial_extent=8
+        fiber=reference_fiber, modes=reference_modes, radial_samples=1600, radial_extent=8
     )
     numpy.testing.assert_allclose(analytical[0], refined_reference, rtol=1e-3)
     simulation = numpy.abs(
-        workflow.superset.LP01.normalized_coupling.get_values(workflow.superset.LP02)
+        modes.by_label("LP01").normalized_coupling.get_values(modes.by_label("LP02"))
     )
     assert numpy.all(numpy.isfinite(analytical))
     numpy.testing.assert_allclose(simulation, analytical, rtol=0.10, atol=0)

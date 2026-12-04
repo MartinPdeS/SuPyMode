@@ -2,11 +2,10 @@
 # # -*- coding: utf-8 -*-
 
 import numpy
-from MPSPlots import colormaps
 import matplotlib.pyplot as plt
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 from matplotlib import colors
-
+from SuPyMode.plotting import mode_field_colormap
 from SuPyMode.utils import (
     interpret_slice_number_and_itr,
     slice_to_itr,
@@ -435,7 +434,7 @@ class Field:
             x * 1e6,
             y * 1e6,
             field,
-            cmap=colormaps.blue_black_red,
+            cmap=mode_field_colormap,
             norm=colors.CenteredNorm(),
         )
         plt.setp(ax.get_xticklabels(), visible=False)

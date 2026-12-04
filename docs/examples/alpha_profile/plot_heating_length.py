@@ -3,24 +3,25 @@ Compare heating lengths
 =======================
 
 For the same stretch, a longer hot zone produces a gentler radius reduction.
-Distances and heating lengths are in metres; the radius is normalised to its
-initial value. This example compares profiles, not optical mode solutions.
+Heating lengths are specified in millimetres. The sampled radius is
+normalised to its initial value.
 """
 
 import matplotlib.pyplot as plt
-from SuPyMode.workflow import AlphaProfile
+from SuPyMode import Taper, ureg
 
 fig, ax = plt.subplots()
-for heating_length in (4e-3, 8e-3, 12e-3):
-    profile = AlphaProfile(
-        initial_radius=1.0, symmetric=False, add_end_of_taper_section=False
+for heating_length_mm in (4, 8, 12):
+    heating_length = heating_length_mm * ureg.millimeter
+    taper = Taper(
+        initial_radius=1 * ureg.meter, symmetric=False, add_end_of_taper_section=False
     )
-    profile.add_taper_segment(
-        alpha=0.2, initial_heating_length=heating_length, stretching_length=4e-3
+    taper.add_taper_segment(
+        alpha=0.2, initial_heating_length=heating_length, stretching_length=4 * ureg.millimeter
     )
-    profile.initialize()
+    taper.initialize()
     ax.plot(
-        profile.distance * 1e3, profile.itr_list, label=f"{heating_length * 1e3:g} mm"
+        taper.distance * 1e3, taper.itr_list, label=f"{heating_length_mm:g} mm"
     )
 ax.set(
     xlabel="Distance (mm)",

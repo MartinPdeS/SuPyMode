@@ -4,16 +4,17 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 from scipy.optimize import linear_sum_assignment
+from SuPyMode import ureg
 from SuPyMode.eigensolver import _match_modes
-from SuPyMode.superset import SuperSet
-from SuPyMode.taper import AlphaProfile
+from SuPyMode.modes import ModeSet
+from SuPyMode.taper import Taper
 
 
 def taper(*, symmetric=False):
     """Build a taper whose waist lies between modal slices."""
-    profile = AlphaProfile(symmetric=symmetric, add_end_of_taper_section=False)
+    profile = Taper(initial_radius=62.5 * ureg.micrometer, symmetric=symmetric, add_end_of_taper_section=False)
     profile.add_taper_segment(
-        alpha=0.1, initial_heating_length=200e-6, stretching_length=100e-6
+        alpha=0.1, initial_heating_length=200 * ureg.micrometer, stretching_length=100 * ureg.micrometer
     )
     profile.initialize()
     return profile
@@ -21,8 +22,8 @@ def taper(*, symmetric=False):
 
 def modes(*, grid, betas, coupling=0j):
     """Construct a modal basis with known propagation and coupling coefficients."""
-    group = SuperSet(
-        model_parameters=SimpleNamespace(itr_list=grid, wavelength=1.55e-6)
+    group = ModeSet(
+        model_parameters=SimpleNamespace(itr_list=grid, wavelength=(1550 * ureg.nanometer).m_as("meter"))
     )
     for index, beta in enumerate(betas):
         group.supermodes.append(
@@ -34,6 +35,7 @@ def modes(*, grid, betas, coupling=0j):
                     get_values=lambda other: np.broadcast_to(coupling, grid.shape)
                 ),
                 stylized_label=str(index),
+                label=f"mode_{index}",
             )
         )
     return group
@@ -49,11 +51,11 @@ def test_relative_phase(rotating_frame):
     distance = np.linspace(0, profile.distance[-1], 9)
     launch = np.array([1.0, -0.5])
     result = group.propagate(
-        profile=profile,
+        taper=profile,
         initial_amplitude=launch,
         add_coupling=False,
         rotating_frame=rotating_frame,
-        t_eval=distance,
+        t_eval=distance * ureg.meter,
     )
     expected = launch[:, None] * np.exp(1j * beta[:, None] * distance)
     np.testing.assert_allclose(result.amplitudes, expected, atol=1e-7)
@@ -74,20 +76,20 @@ def test_power_transfer(symmetric, caplog, monkeypatch):
     waist = min(profile.itr_list)
     coupling = np.pi / (2 * np.log(1 / waist))
     group = modes(grid=grid, betas=[5.8e6] * 2, coupling=1j * coupling)
-    _, ratios, matrix = group.get_transmision_matrix_from_profile(profile=profile)
+    _, ratios, matrix = group.sample_coupled_mode_operator(taper=profile)
     assert ratios[-1] == waist
     assert np.isfinite(matrix).all()
     result = group.propagate(
-        profile=profile,
+        taper=profile,
         initial_amplitude=[2.0, 0.0],
-        t_eval=profile.distance,
+        t_eval=profile.distance * ureg.meter,
         rtol=1e-10,
     )
     angle = coupling * np.log(1 / np.asarray(profile.itr_list))
     np.testing.assert_allclose(
         abs(result.amplitudes[1]) ** 2, 4 * np.sin(angle) ** 2, atol=4e-5
     )
-    assert result.distance[-1] == profile.distance[-1]
+    assert result.distance[-1].m_as("meter") == profile.distance[-1]
     assert "Power drift" not in caplog.text
     monkeypatch.setattr(plt, "show", lambda: None)
     result.plot()
@@ -98,12 +100,12 @@ def test_power_transfer(symmetric, caplog, monkeypatch):
 def test_failed_integration(monkeypatch):
     """A failed integrator cannot return a plausible partial propagation."""
     monkeypatch.setattr(
-        "SuPyMode.superset.solve_ivp",
+        "SuPyMode.modes.solve_ivp",
         lambda **kwargs: SimpleNamespace(success=False, message="failed step"),
     )
     group = modes(grid=np.array([1, 0.6]), betas=[2.0])
     with pytest.raises(RuntimeError, match="failed step"):
-        group.propagate(profile=taper(), initial_amplitude=[1.0])
+        group.propagate(taper=taper(), initial_amplitude=[1.0])
 
 
 def test_global_assignment():
@@ -143,7 +145,7 @@ def test_constant_coupling_length():
         coupling=1j * spatial_coupling * grid * length / (1 - waist),
     )
     result = group.propagate(
-        profile=profile, initial_amplitude=[1.0, 0.0], t_eval=distance
+        taper=profile, initial_amplitude=[1.0, 0.0], t_eval=distance * ureg.meter
     )
     expected = np.array(
         [np.cos(spatial_coupling * distance), -np.sin(spatial_coupling * distance)]
@@ -187,11 +189,29 @@ def test_tracking_across_crossing():
         )
         np.testing.assert_allclose(subspace[1:], 1, atol=1e-14)
         result = group.propagate(
-            profile=profile, initial_amplitude=[1.0, 0.0], rtol=1e-10
+            taper=profile, initial_amplitude=[1.0, 0.0], rtol=1e-10
         )
         powers.append(abs(result.amplitudes[1, -1]) ** 2)
     assert 0.1 < powers[-1] < 0.9
     np.testing.assert_allclose(powers, powers[-1], atol=2e-5)
+
+
+def test_modal_transfer_matches_analytic_two_mode_rotation():
+    """Compare both launch columns, including phase, to an analytical coupler."""
+    profile = taper()
+    waist = min(profile.itr_list)
+    beta = 5.8e6
+    coupling = np.pi / (2 * np.log(1 / waist))
+    group = modes(grid=np.linspace(1, 0.5, 6), betas=[beta, beta], coupling=1j * coupling)
+    transfer = group.transfer_matrix(taper=profile, rtol=1e-10, atol=1e-12)
+    reference = np.exp(1j * beta * profile.distance[-1]) * np.array([[0, 1], [-1, 0]])
+    np.testing.assert_allclose(transfer.amplitudes, reference, atol=2e-6)
+    np.testing.assert_allclose(transfer.power, [[0, 1], [1, 0]], atol=2e-6)
+    assert [mode.label for mode in transfer.input_modes] == ["mode_0", "mode_1"]
+    assert transfer.input_modes == transfer.output_modes
+    launch = np.array([0.6j, 0.8])
+    result = group.propagate(taper=profile, initial_amplitude=launch, rtol=1e-10, atol=1e-12)
+    np.testing.assert_allclose(transfer.amplitudes @ launch, result.amplitudes[:, -1], atol=2e-7)
 
 
 if __name__ == "__main__":

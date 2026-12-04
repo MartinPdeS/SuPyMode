@@ -67,6 +67,7 @@ PYBIND11_MODULE(taper, module_handle) {
         .def(
             "__call__",
             [](const Interpolator1D& self, py::object x_like) -> py::object {
+                x_like = numerical_input(x_like, self.requires_distance_units() ? "meter" : "", "x");
                 if (!py::isinstance<py::array>(x_like) && !py::isinstance<py::sequence>(x_like)) {
                     const double x = py::cast<double>(x_like);
                     return py::float_(self(x));
@@ -179,26 +180,28 @@ PYBIND11_MODULE(taper, module_handle) {
                 return TaperSection(
                     numerical_input(z_array, "meter", "z_array", 1).cast<std::vector<double>>(),
                     numerical_input(radius_array, "meter", "radius_array", 1, true).cast<std::vector<double>>(),
-                    numerical_input(initial, "meter", "heating_length_initial", 0, false, false).cast<double>(),
-                    numerical_input(final, "meter", "heating_length_final", 0, false, false).cast<double>());
+                    initial.is_none() ? std::numeric_limits<double>::quiet_NaN() :
+                        numerical_input(initial, "meter", "heating_length_initial", 0).cast<double>(),
+                    final.is_none() ? std::numeric_limits<double>::quiet_NaN() :
+                        numerical_input(final, "meter", "heating_length_final", 0).cast<double>());
             }),
             py::arg("z_array"),
             py::arg("radius_array"),
-            py::arg("heating_length_initial") = std::numeric_limits<double>::quiet_NaN(),
-            py::arg("heating_length_final") = std::numeric_limits<double>::quiet_NaN(),
+            py::arg("heating_length_initial") = py::none(),
+            py::arg("heating_length_final") = py::none(),
             R"pdoc(
                 Construct a taper section.
 
                 Parameters
                 ----------
-                z_array : List[float]
-                    List of z coordinates defining the section.
-                radius_array : List[float]
-                    List of radius values corresponding to each z coordinate.
-                heating_length_initial : float, optional
-                    Heating length at the start of the section. May be nan if not set.
-                heating_length_final : float, optional
-                    Heating length at the end of the section. May be nan if not set.
+                z_array : Quantity
+                    Vector of axial positions as a length quantity.
+                radius_array : Quantity
+                    Vector of radii as a length quantity.
+                heating_length_initial : Quantity, optional
+                    Heating length at the start of the section. Omit to leave it unspecified.
+                heating_length_final : Quantity, optional
+                    Heating length at the end of the section. Omit to leave it unspecified.
 
                 Returns
                 -------
@@ -331,7 +334,7 @@ PYBIND11_MODULE(taper, module_handle) {
                 )pdoc"
         );
 
-    py::class_<AlphaProfile>(module_handle, "AlphaProfile",
+    py::class_<Taper>(module_handle, "Taper",
         R"pdoc(
             Taper profile built from multiple taper sections and sampled onto a uniform grid.
 
@@ -346,10 +349,10 @@ PYBIND11_MODULE(taper, module_handle) {
         )pdoc")
         .def(
             py::init([](py::object initial_radius, size_t n_point, bool symmetric, std::string label, bool add_end) {
-                return AlphaProfile(numerical_input(initial_radius, "meter", "initial_radius", 0, true).cast<double>(),
+                return Taper(numerical_input(initial_radius, "meter", "initial_radius", 0, true).cast<double>(),
                     n_point, symmetric, label, add_end);
             }),
-            py::arg("initial_radius") = 1.0,
+            py::arg("initial_radius"),
             py::arg("n_point") = 200,
             py::arg("symmetric") = false,
             py::arg("label") = "profile",
@@ -359,7 +362,7 @@ PYBIND11_MODULE(taper, module_handle) {
 
                 Parameters
                 ----------
-                initial_radius : float, optional
+                initial_radius : Quantity
                     Reference radius used to define the inverse taper ratio.
                 n_point : int, optional
                     Number of points used when sampling the assembled profile in initialize.
@@ -372,14 +375,14 @@ PYBIND11_MODULE(taper, module_handle) {
 
                 Returns
                 -------
-                AlphaProfile
+                Taper
                     Newly created profile object.
             )pdoc"
         )
 
         .def(
             "add_taper_segment",
-            [](AlphaProfile& self, py::object alpha, py::object heating, py::object stretching, size_t n_point) {
+            [](Taper& self, py::object alpha, py::object heating, py::object stretching, size_t n_point) {
                 self.add_taper_segment(numerical_input(alpha, "", "alpha", 0).cast<double>(),
                     numerical_input(heating, "meter", "initial_heating_length", 0, true).cast<double>(),
                     numerical_input(stretching, "meter", "stretching_length", 0).cast<double>(), n_point);
@@ -395,9 +398,9 @@ PYBIND11_MODULE(taper, module_handle) {
                 ----------
                 alpha : float
                     Alpha parameter controlling how heating length evolves with stretching.
-                initial_heating_length : float
+                initial_heating_length : Quantity
                     Heating length at the start of the segment.
-                stretching_length : float
+                stretching_length : Quantity
                     Stretching length applied for this segment.
                 n_point : int, optional
                     Number of discretization points used for this segment.
@@ -415,7 +418,7 @@ PYBIND11_MODULE(taper, module_handle) {
 
         .def(
             "add_constant_segment",
-            [](AlphaProfile& self, py::object length, size_t n_point) {
+            [](Taper& self, py::object length, size_t n_point) {
                 self.add_constant_segment(numerical_input(length, "meter", "length", 0).cast<double>(), n_point);
             },
             py::arg("length"),
@@ -425,7 +428,7 @@ PYBIND11_MODULE(taper, module_handle) {
 
                 Parameters
                 ----------
-                length : float
+                length : Quantity
                     Length of the constant segment.
                 n_point : int, optional
                     Number of discretization points for the constant segment.
@@ -438,7 +441,7 @@ PYBIND11_MODULE(taper, module_handle) {
 
         .def(
             "add_end_of_taper_segment",
-            &AlphaProfile::add_end_of_taper_segment,
+            &Taper::add_end_of_taper_segment,
             py::arg("n_point") = 100,
             R"pdoc(
                 Append a constant segment at the end if the last section is not constant.
@@ -460,7 +463,7 @@ PYBIND11_MODULE(taper, module_handle) {
         )
         .def(
             "initialize",
-            &AlphaProfile::initialize,
+            &Taper::initialize,
             R"pdoc(
                 Assemble the full profile arrays and compute derived quantities.
 
@@ -485,7 +488,7 @@ PYBIND11_MODULE(taper, module_handle) {
         )
         .def_property_readonly(
             "n_point",
-            &AlphaProfile::n_point,
+            &Taper::n_point,
             R"pdoc(
                 Number of sampling points used in initialize.
 
@@ -502,7 +505,7 @@ PYBIND11_MODULE(taper, module_handle) {
         )
         .def_property_readonly(
             "initial_radius",
-            &AlphaProfile::initial_radius,
+            &Taper::initial_radius,
             R"pdoc(
                 Reference radius used to define the inverse taper ratio.
 
@@ -519,7 +522,7 @@ PYBIND11_MODULE(taper, module_handle) {
         )
         .def_property_readonly(
             "symmetric",
-            &AlphaProfile::symmetric,
+            &Taper::symmetric,
             R"pdoc(
                 Whether the assembled profile is mirrored.
 
@@ -536,7 +539,7 @@ PYBIND11_MODULE(taper, module_handle) {
         )
         .def_property_readonly(
             "label",
-            &AlphaProfile::label,
+            &Taper::label,
             R"pdoc(
                 Label stored for identification.
 
@@ -553,7 +556,7 @@ PYBIND11_MODULE(taper, module_handle) {
         )
         .def_property_readonly(
             "last_z",
-            &AlphaProfile::last_z,
+            &Taper::last_z,
             R"pdoc(
                 End coordinate of the piecewise section definition.
 
@@ -570,7 +573,7 @@ PYBIND11_MODULE(taper, module_handle) {
         )
         .def_property_readonly(
             "total_length",
-            &AlphaProfile::total_length,
+            &Taper::total_length,
             R"pdoc(
                 Total length of the piecewise section definition.
 
@@ -587,7 +590,7 @@ PYBIND11_MODULE(taper, module_handle) {
         )
         .def_property_readonly(
             "last_radius",
-            &AlphaProfile::last_radius,
+            &Taper::last_radius,
             R"pdoc(
                 Radius at the end of the piecewise section definition.
 
@@ -604,7 +607,7 @@ PYBIND11_MODULE(taper, module_handle) {
         )
         .def_property_readonly(
             "smallest_itr",
-            &AlphaProfile::smallest_itr,
+            &Taper::smallest_itr,
             R"pdoc(
                 Smallest inverse taper ratio after initialization.
 
@@ -628,7 +631,7 @@ PYBIND11_MODULE(taper, module_handle) {
         .def_property_readonly(
             "distance",
             [](py::object self_object) {
-                const auto& self_reference = self_object.cast<const AlphaProfile&>();
+                const auto& self_reference = self_object.cast<const Taper&>();
                 return make_vector_view_1d(self_reference.distance(), self_object);
             },
             R"pdoc(
@@ -658,7 +661,7 @@ PYBIND11_MODULE(taper, module_handle) {
         .def_property_readonly(
             "radius",
             [](py::object self_object) {
-                const auto& self_reference = self_object.cast<const AlphaProfile&>();
+                const auto& self_reference = self_object.cast<const Taper&>();
                 return make_vector_view_1d(self_reference.radius(), self_object);
             },
             R"pdoc(
@@ -682,7 +685,7 @@ PYBIND11_MODULE(taper, module_handle) {
         .def_property_readonly(
             "itr_list",
             [](py::object self_object) {
-                const auto& self_reference = self_object.cast<const AlphaProfile&>();
+                const auto& self_reference = self_object.cast<const Taper&>();
                 return make_vector_view_1d(self_reference.itr_list(), self_object);
             },
             R"pdoc(
@@ -706,7 +709,7 @@ PYBIND11_MODULE(taper, module_handle) {
         .def_property_readonly(
             "adiabatic",
             [](py::object self_object) {
-                const auto& self_reference = self_object.cast<const AlphaProfile&>();
+                const auto& self_reference = self_object.cast<const Taper&>();
                 return make_vector_view_1d(self_reference.adiabatic(), self_object);
             },
             R"pdoc(
@@ -730,7 +733,7 @@ PYBIND11_MODULE(taper, module_handle) {
         .def_property_readonly(
             "taper_angle",
             [](py::object self_object) {
-                const auto& self_reference = self_object.cast<const AlphaProfile&>();
+                const auto& self_reference = self_object.cast<const Taper&>();
                 return make_vector_view_1d(self_reference.taper_angle(), self_object);
             },
             R"pdoc(
@@ -753,7 +756,7 @@ PYBIND11_MODULE(taper, module_handle) {
         )
         .def(
             "evaluate_adiabatic_factor",
-            [](AlphaProfile& profile, py::object itr) {
+            [](Taper& profile, py::object itr) {
                 auto itr_array = py::array_t<double, py::array::c_style | py::array::forcecast>::ensure(
                     numerical_input(itr, "", "itr", 1, true));
                 const auto buffer = itr_array.request();
@@ -788,9 +791,9 @@ PYBIND11_MODULE(taper, module_handle) {
         )
         .def(
             "evaluate_distance_vs_itr",
-            [](AlphaProfile& profile, py::object distance) {
+            [](Taper& profile, py::object itr) {
                 auto distance_array = py::array_t<double, py::array::c_style | py::array::forcecast>::ensure(
-                    numerical_input(distance, "", "itr", 1, true));
+                    numerical_input(itr, "", "itr", 1, true));
                 const auto buffer = distance_array.request();
                 const auto* data_ptr = static_cast<const double*>(buffer.ptr);
 
@@ -805,26 +808,26 @@ PYBIND11_MODULE(taper, module_handle) {
                 std::copy(result_values.begin(), result_values.end(), out_ptr);
                 return result;
             },
-            py::arg("distance"),
+            py::arg("itr"),
             R"pdoc(
-                Evaluate the inverse taper ratio for a given distance array.
+                Evaluate the distance for a given inverse taper ratio array.
 
                 Returns
                 -------
                 numpy.ndarray
-                    1D array of inverse taper ratio values.
+                    1D array of distances in metres.
 
                 Raises
                 ------
                 RuntimeError
                     If the profile has not been initialized.
                 IndexError
-                    If any distance value is outside the interpolation range.
+                    If any inverse taper ratio is outside the interpolation range.
                 )pdoc"
         )
         .def(
             "get_itr_vs_distance_interpolation",
-            [](const AlphaProfile& profile) {
+            [](const Taper& profile) {
                 return profile.get_itr_vs_distance_interpolation_object();
             },
             R"pdoc(
@@ -837,12 +840,12 @@ PYBIND11_MODULE(taper, module_handle) {
                 Returns
                 -------
                 Interpolator1D
-                    Callable interpolator f(z) -> itr.
+                    Callable interpolator taking a length quantity and returning ITR.
             )pdoc"
         )
         .def(
             "get_distance_vs_itr_interpolation",
-            [](const AlphaProfile& profile) {
+            [](const Taper& profile) {
                 return profile.get_distance_vs_itr_interpolation_object();
             },
             R"pdoc(
