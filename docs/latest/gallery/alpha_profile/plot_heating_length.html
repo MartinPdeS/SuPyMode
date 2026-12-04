@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Compare heating lengths &#8212; SuPyMode 2.6.0 documentation</title>
+    <title>Compare heating lengths &#8212; SuPyMode 2.7.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f82422d1"></script>
+    <script src="../../_static/documentation_options.js?v=9cebf295"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.6.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.6.0" />
+  <meta name="docsearch:version" content="2.7.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -564,22 +564,23 @@ to download the full example code.</p>
 <section class="sphx-glr-example-title" id="compare-heating-lengths">
 <span id="sphx-glr-gallery-alpha-profile-plot-heating-length-py"></span><h1>Compare heating lengths<a class="headerlink" href="#compare-heating-lengths" title="Link to this heading">#</a></h1>
 <p>For the same stretch, a longer hot zone produces a gentler radius reduction.
-Distances and heating lengths are in metres; the radius is normalised to its
-initial value. This example compares profiles, not optical mode solutions.</p>
+Heating lengths are specified in millimetres. The sampled radius is
+normalised to its initial value.</p>
 <img src="../../_images/sphx_glr_plot_heating_length_001.png" srcset="../../_images/sphx_glr_plot_heating_length_001.png" alt="Effect of heating length" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="nn">.</span><span class="nn">workflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlphaProfile</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.Taper" title="SuPyMode.Taper"><span class="n">Taper</span></a><span class="p">,</span> <span class="n">ureg</span><span class="w">
 </span><span class="w">
 </span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="k">for</span> <span class="n">heating_length</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">4e-3</span><span class="p">,</span> <span class="mf">8e-3</span><span class="p">,</span> <span class="mf">12e-3</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>    <span class="n">profile</span> <span class="o">=</span> <span class="n">AlphaProfile</span><span class="p">(</span><span class="w">
-</span>        <span class="n">initial_radius</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">symmetric</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_end_of_taper_section</span><span class="o">=</span><span class="kc">False</span><span class="w">
+</span><span class="k">for</span> <span class="n">heating_length_mm</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">heating_length</span> <span class="o">=</span> <span class="n">heating_length_mm</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">millimeter</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.Taper" title="SuPyMode.Taper"><span class="n">taper</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.Taper" title="SuPyMode.Taper"><span class="n">Taper</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">initial_radius</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span> <span class="n">symmetric</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_end_of_taper_section</span><span class="o">=</span><span class="kc">False</span><span class="w">
 </span>    <span class="p">)</span><span class="w">
-</span>    <span class="n">profile</span><span class="o">.</span><span class="n">add_taper_segment</span><span class="p">(</span><span class="w">
-</span>        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">initial_heating_length</span><span class="o">=</span><span class="n">heating_length</span><span class="p">,</span> <span class="n">stretching_length</span><span class="o">=</span><span class="mf">4e-3</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.Taper.add_taper_segment" title="SuPyMode.Taper.add_taper_segment"><span class="n">taper</span><span class="o">.</span><span class="n">add_taper_segment</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">initial_heating_length</span><span class="o">=</span><span class="n">heating_length</span><span class="p">,</span> <span class="n">stretching_length</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">millimeter</span><span class="w">
 </span>    <span class="p">)</span><span class="w">
-</span>    <span class="n">profile</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span>    <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.Taper.initialize" title="SuPyMode.Taper.initialize"><span class="n">taper</span><span class="o">.</span><span class="n">initialize</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="w">
-</span>        <span class="n">profile</span><span class="o">.</span><span class="n">distance</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <span class="n">profile</span><span class="o">.</span><span class="n">itr_list</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">heating_length</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e3</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> mm</span><span class="s2">&quot;</span><span class="w">
+</span>        <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.distance" title="SuPyMode.Taper.distance"><span class="n">taper</span><span class="o">.</span><span class="n">distance</span></a> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.itr_list" title="SuPyMode.Taper.itr_list"><span class="n">taper</span><span class="o">.</span><span class="n">itr_list</span></a><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">heating_length_mm</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> mm</span><span class="s2">&quot;</span><span class="w">
 </span>    <span class="p">)</span><span class="w">
 </span><span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="w">
 </span>    <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Distance (mm)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
@@ -589,7 +590,7 @@ initial value. This example compares profiles, not optical mode solutions.</p>
 </span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Heating length</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.081 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.056 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-alpha-profile-plot-heating-length-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/1db7a6a19895bc0724592c11924c16d0/plot_heating_length.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_heating_length.ipynb</span></code></a></p>

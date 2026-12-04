@@ -7,20 +7,18 @@ Effective index: DCF1300S
 # Imports
 # ~~~~~~~
 import numpy
-from SuPyMode.workflow import (
-    Workflow,
-    fiber_loader,
-    Boundaries,
-    BoundaryValue,
-    DomainAlignment,
-)
+from SuPyMode import ureg
+from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, CrossSection
+from FiberFusing.fiber import FiberLoader
+
 from PyOptik import material
 
 from PyFiberModes import LP01
 from PyFiberModes.fiber import load_fiber
 import matplotlib.pyplot as plt
 
-wavelength = 1550e-9
+fiber_loader = FiberLoader()
+wavelength = 1550 * ureg.nanometer
 fiber_name = "DCF1300S_33"
 
 
@@ -31,7 +29,7 @@ fiber_name = "DCF1300S_33"
 fiber_list = [
     fiber_loader.load_fiber(
         fiber_name,
-        clad_refractive_index=material("SiO2").compute_refractive_index(wavelength),
+        clad_refractive_index=material("SiO2").compute_refractive_index(wavelength.m_as("meter")),
     )  # Refractive index of silica at the specified wavelength
 ]
 
@@ -46,40 +44,41 @@ boundaries = [
 # %%
 # Generating the computing workflow
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Workflow class to define all the computation parameters before initializing the solver
-workflow = Workflow(
-    fiber_list=fiber_list,  # List of fiber to be added in the mesh, the order matters.
-    wavelength=wavelength,  # Wavelength used for the mode computation.
-    resolution=80,  # Number of point in the x and y axis [is divided by half if symmetric or anti-symmetric boundaries].
-    x_bounds=DomainAlignment.LEFT,  # Mesh x-boundary structure.
-    y_bounds=DomainAlignment.TOP,  # Mesh y-boundary structure.
-    air_padding_factor=1.3,
-    boundaries=boundaries,  # Set of symmetries to be evaluated, each symmetry add a round of simulation
-    n_sorted_mode=3,  # Total computed and sorted mode.
-    n_added_mode=4,  # Additional computed mode that are not considered later except for field comparison [the higher the better but the slower].
-    debug_mode=0,  # Print the iteration step for the solver plus some other important steps.
-    auto_label=True,  # Auto labeling the mode. Label are not always correct and should be verified afterwards.
-    itr_final=0.2,  # Final value of inverse taper ratio to simulate
-    n_step=70,
+# Configure the transverse mode solve.
+workflow = ModeSolver(
+    cross_section=CrossSection(
+        fibers=fiber_list,
+        x_bounds=DomainAlignment.LEFT,
+        y_bounds=DomainAlignment.TOP,
+        air_padding_factor=1.3,
+    ),
+    wavelength=wavelength,
+    resolution=80,
+    boundaries=boundaries,
+    n_modes=3,
+    n_extra_candidates=4,
+    debug_mode=0,
+    auto_label=True,
+    inverse_taper_ratio_end=0.2,
+    n_slices=70,
 )
 
-workflow.initialize_geometry()  # Initialize the geometry and plot it
 
-workflow.run_solver()  # Run the solver to compute the modes
+modes = workflow.solve()
 
 # %%
 # Plotting the geometry
-workflow.geometry.plot()
+modes.plot_geometry()
 
 # %%
 # Plotting the field distribution
-workflow.plot("field")
+modes.plot("field")
 
-itr_list = workflow.superset.model_parameters.itr_list
+itr_list = modes.model_parameters.itr_list
 
 # %%
 # Computing the analytical values using FiberModes solver.
-dcf_fiber = load_fiber(fiber_name=fiber_name, wavelength=wavelength, add_air_layer=True)
+dcf_fiber = load_fiber(fiber_name=fiber_name, wavelength=wavelength.m_as("meter"), add_air_layer=True)
 
 # %%
 # Preparing the figure
@@ -90,7 +89,7 @@ ax.set(
 )
 
 pyfibermodes_mode = LP01
-supymode_mode = workflow.superset.LP01
+supymode_mode = modes.by_label("LP01")
 
 analytical = numpy.empty(itr_list.shape)
 for idx, itr in enumerate(itr_list):

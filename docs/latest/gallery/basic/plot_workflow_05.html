@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>5x5 Coupler &#8212; SuPyMode 2.6.0 documentation</title>
+    <title>5x5 Coupler &#8212; SuPyMode 2.7.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f82422d1"></script>
+    <script src="../../_static/documentation_options.js?v=9cebf295"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.6.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.6.0" />
+  <meta name="docsearch:version" content="2.7.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -641,27 +641,27 @@ to download the full example code.</p>
 </span>    <span class="n">index_scrambling</span><span class="o">=</span><span class="mf">1e-4</span>           <span class="c1"># Scrambling of refractive index value in order to lift mode degeneracy [useful for some analysis]</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-SuPyMode-superset sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.superset.SuperSet" title="SuPyMode.superset.SuperSet"><span class="n">superset</span></a> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">get_superset</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">superset</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">get_superset</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_plot_workflow_05_001.png" srcset="../../_images/sphx_glr_plot_workflow_05_001.png" alt="Fiber structure, Fiber structure" class = "sphx-glr-single-img"/></section>
 <section id="field-computation-e-i-j">
 <h2>Field computation: <span class="math notranslate nohighlight">\(E_{i,j}\)</span><a class="headerlink" href="#field-computation-e-i-j" title="Link to this heading">#</a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">_</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode-superset sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.superset.SuperSet.plot" title="SuPyMode.superset.SuperSet.plot"><span class="n">superset</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="n">plot_type</span><span class="o">=</span><span class="s1">'</span><span class="s1">field</span><span class="s1">'</span><span class="p">,</span> <span class="n">itr_list</span><span class="o">=</span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">_</span> <span class="o">=</span> <span class="n">superset</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">plot_type</span><span class="o">=</span><span class="s1">'</span><span class="s1">field</span><span class="s1">'</span><span class="p">,</span> <span class="n">itr_list</span><span class="o">=</span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_plot_workflow_05_002.png" srcset="../../_images/sphx_glr_plot_workflow_05_002.png" alt="$mode_{0}$ slice: 0  itr: 1.000, $mode_{1}$ slice: 0  itr: 1.000, $mode_{2}$ slice: 0  itr: 1.000, $mode_{3}$ slice: 0  itr: 1.000, $mode_{0}$ slice: 499  itr: 0.100, $mode_{1}$ slice: 499  itr: 0.100, $mode_{2}$ slice: 499  itr: 0.100, $mode_{3}$ slice: 499  itr: 0.100" class = "sphx-glr-single-img"/></section>
 <section id="effective-index-n-eff-i-j">
 <h2>Effective index: <span class="math notranslate nohighlight">\(n^{eff}_{i,j}\)</span><a class="headerlink" href="#effective-index-n-eff-i-j" title="Link to this heading">#</a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">_</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode-superset sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.superset.SuperSet.plot" title="SuPyMode.superset.SuperSet.plot"><span class="n">superset</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="n">plot_type</span><span class="o">=</span><span class="s1">'</span><span class="s1">index</span><span class="s1">'</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">_</span> <span class="o">=</span> <span class="n">superset</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">plot_type</span><span class="o">=</span><span class="s1">'</span><span class="s1">index</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_plot_workflow_05_003.png" srcset="../../_images/sphx_glr_plot_workflow_05_003.png" alt="plot workflow 05" class = "sphx-glr-single-img"/></section>
 <section id="modal-normalized-coupling-c-i-j">
 <h2>Modal normalized coupling: <span class="math notranslate nohighlight">\(C_{i,j}\)</span><a class="headerlink" href="#modal-normalized-coupling-c-i-j" title="Link to this heading">#</a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">_</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode-superset sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.superset.SuperSet.plot" title="SuPyMode.superset.SuperSet.plot"><span class="n">superset</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="n">plot_type</span><span class="o">=</span><span class="s1">'</span><span class="s1">normalized-coupling</span><span class="s1">'</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">_</span> <span class="o">=</span> <span class="n">superset</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">plot_type</span><span class="o">=</span><span class="s1">'</span><span class="s1">normalized-coupling</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_plot_workflow_05_004.png" srcset="../../_images/sphx_glr_plot_workflow_05_004.png" alt="plot workflow 05" class = "sphx-glr-single-img"/></section>
 <section id="adiabatic-criterion-tilde-c-i-j">
 <h2>Adiabatic criterion: <span class="math notranslate nohighlight">\(\tilde{C}_{i,j}\)</span><a class="headerlink" href="#adiabatic-criterion-tilde-c-i-j" title="Link to this heading">#</a></h2>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">_</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode-superset sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.superset.SuperSet.plot" title="SuPyMode.superset.SuperSet.plot"><span class="n">superset</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="n">plot_type</span><span class="o">=</span><span class="s1">'</span><span class="s1">adiabatic</span><span class="s1">'</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">_</span> <span class="o">=</span> <span class="n">superset</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">plot_type</span><span class="o">=</span><span class="s1">'</span><span class="s1">adiabatic</span><span class="s1">'</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="c1"># -</span><span class="w">
 </span></pre></div></div>

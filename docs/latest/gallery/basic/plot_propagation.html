@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>4x4 Coupler [linear] &#8212; SuPyMode 2.6.0 documentation</title>
+    <title>4x4 Coupler [linear] &#8212; SuPyMode 2.7.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f82422d1"></script>
+    <script src="../../_static/documentation_options.js?v=9cebf295"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.6.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.6.0" />
+  <meta name="docsearch:version" content="2.7.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -635,7 +635,7 @@ to download the full example code.</p>
 </span>    <span class="n">itr_final</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>                  <span class="c1"># Final value of inverse taper ratio to simulate</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-SuPyMode-superset sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.superset.SuperSet" title="SuPyMode.superset.SuperSet"><span class="n">superset</span></a> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">get_superset</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">superset</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">get_superset</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="w">
 </span><span class="n">profile</span> <span class="o">=</span> <span class="n">AlphaProfile</span><span class="p">(</span><span class="n">symmetric</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_end_of_taper_section</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
@@ -649,9 +649,9 @@ to download the full example code.</p>
 </span><span class="w">
 </span><span class="n">profile</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">propagation</span> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">superset</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">add_coupling</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="n">initial_amplitude</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.Propagation" title="SuPyMode.Propagation"><span class="n">propagation</span></a> <span class="o">=</span> <span class="n">workflow</span><span class="o">.</span><span class="n">superset</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">add_coupling</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="n">initial_amplitude</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">propagation</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.Propagation.plot" title="SuPyMode.Propagation.plot"><span class="n">propagation</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="c1"># -</span><span class="w">
 </span></pre></div></div>
 <img src="../../_images/sphx_glr_plot_propagation_002.png" srcset="../../_images/sphx_glr_plot_propagation_002.png" alt="plot propagation" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 8.991 seconds)</p>

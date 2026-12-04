@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Choose a workflow &#8212; SuPyMode 2.6.0 documentation</title>
+    <title>Choose a workflow &#8212; SuPyMode 2.7.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=f82422d1"></script>
+    <script src="_static/documentation_options.js?v=9cebf295"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.6.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.6.0" />
+  <meta name="docsearch:version" content="2.7.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -579,35 +579,35 @@ returned complex amplitude accumulates phase as <span class="math notranslate no
 By default, propagation subtracts a constant common propagation constant during
 integration and restores the optical phase at every output distance. Use
 <code class="docutils literal notranslate"><span class="pre">rotating_frame=False</span></code> to compare with direct laboratory-frame integration.
-Use <code class="docutils literal notranslate"><span class="pre">t_eval</span></code> (meters) to specify output distances, especially when plotting
-the real part of an optical field. Adaptive envelope samples can undersample
+Use a length array for <code class="docutils literal notranslate"><span class="pre">t_eval</span></code>, for example <code class="docutils literal notranslate"><span class="pre">profile.distance</span> <span class="pre">*</span> <span class="pre">ureg.meter</span></code>,
+to specify output distances when plotting the real part of an optical field. Adaptive envelope samples can undersample
 the restored carrier.</p>
 <p>For a lossless calculation, compare the sum of squared modal amplitudes at
 each distance with the launch power. The returned distance spans the full
 profile, including the expanding half of a symmetric taper. Integration
 failure raises a runtime error.</p>
 <p>To inspect two nearly degenerate modes from the same boundary solve:</p>
-<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">matched</span><span class="p">,</span> <span class="n">subspace</span> <span class="o">=</span> <span class="n">superset</span><span class="o">.</span><span class="n">tracking_overlaps</span><span class="p">(</span><span class="n">modes</span><span class="o">=</span><span class="p">[</span><span class="n">superset</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">superset</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">matched</span><span class="p">,</span> <span class="n">subspace</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">tracking_overlaps</span><span class="p">(</span><span class="n">modes</span><span class="o">=</span><span class="p">[</span><span class="n">modes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">modes</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span>
 </pre></div>
 </div>
 <p>Each column of <code class="docutils literal notranslate"><span class="pre">matched</span></code> compares fields at consecutive ITR slices.
 A subspace overlap near one means the selected span persists, even when the
 individual fields rotate. The first slice has no predecessor and reports NaN.</p>
 <p>Inspect assignments below the solver’s absolute overlap threshold of 0.5:</p>
-<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">superset</span><span class="o">.</span><span class="n">weak_mode_matches</span><span class="p">:</span>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">modes</span><span class="o">.</span><span class="n">weak_mode_matches</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">mode</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">match</span><span class="o">.</span><span class="n">slice_index</span><span class="p">,</span> <span class="n">match</span><span class="o">.</span><span class="n">inverse_taper_ratio</span><span class="p">,</span> <span class="n">match</span><span class="o">.</span><span class="n">overlap</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Each match identifies the returned mode and the later of the two slices. Compare
 individual and subspace overlaps around that slice. If both are low, try
-increasing <code class="docutils literal notranslate"><span class="pre">n_step</span></code> to bring slices closer together, or <code class="docutils literal notranslate"><span class="pre">n_added_mode</span></code> to include
+increasing <code class="docutils literal notranslate"><span class="pre">n_slices</span></code> to bring slices closer together, or <code class="docutils literal notranslate"><span class="pre">n_extra_candidates</span></code> to include
 more candidate fields. If only the individual overlap is low, inspect the modes
 together, especially when their propagation constants are nearly equal.</p>
-<p>A propagation result stores distance in meters. Access modal power as an
+<p>A propagation result stores distance as a length quantity. Access modal power as an
 array of shape (number of modes, number of distances), or select the curve
 for one of the modes used in the solve:</p>
 <div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">input_mode</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">by_label</span><span class="p">(</span><span class="s2">"LP01"</span><span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="n">launch</span><span class="o">=</span><span class="n">input_mode</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span> <span class="n">launch</span><span class="o">=</span><span class="n">input_mode</span><span class="p">)</span>
 <span class="n">output_power</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">power_for</span><span class="p">(</span><span class="n">input_mode</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 <span class="n">total_power</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">total_power</span>
 <span class="n">ax</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">plot_power</span><span class="p">()</span>
@@ -619,6 +619,51 @@ For a coherent superposition, pass <code class="docutils literal notranslate"><s
 amplitude for every mode in the current mode order. Power uses the launch
 amplitude normalization, so a single launch amplitude of 2 gives an initial
 total power of 4.</p>
+</section>
+<section id="reuse-or-compare-solved-modes">
+<h2>Reuse or compare solved modes<a class="headerlink" href="#reuse-or-compare-solved-modes" title="Link to this heading">#</a></h2>
+<p>Save a mode set once, then load it to propagate a different taper or launch:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModeSet</span>
+
+<span class="n">modes</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">"solved-modes.npz"</span><span class="p">)</span>
+<span class="n">restored</span> <span class="o">=</span> <span class="n">ModeSet</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">"solved-modes.npz"</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">restored</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span> <span class="n">launch</span><span class="o">=</span><span class="n">restored</span><span class="o">.</span><span class="n">by_label</span><span class="p">(</span><span class="s2">"LP01"</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The archive stores the sampled refractive-index mesh, labelled modal basis,
+boundary conditions, units, solver settings, and tracking diagnostics. Loading
+reconstructs the numerical model from arrays and JSON metadata. The archive
+preserves the solved mesh, so replay does not regenerate the transverse geometry.</p>
+<p>For a fixed taper, compute the output for every unit launch in the retained basis:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">transfer</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">transfer_matrix</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">channel</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">channel</span> <span class="ow">in</span> <span class="n">transfer</span><span class="o">.</span><span class="n">output_modes</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">channel</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">channel</span> <span class="ow">in</span> <span class="n">transfer</span><span class="o">.</span><span class="n">input_modes</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">transfer</span><span class="o">.</span><span class="n">power</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Rows represent output modes and columns represent input modes. Multiply
+<code class="docutils literal notranslate"><span class="pre">transfer.amplitudes</span></code> by a complex input vector in column order to obtain
+the output amplitudes. The matrix describes coupling within the solved basis.
+Radiation and modes outside that basis are outside this model.</p>
+<p>Check changes in an output mode while refining one numerical setting at a time:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">convergence</span><span class="p">(</span>
+    <span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span>
+    <span class="n">launch_label</span><span class="o">=</span><span class="s2">"LP01"</span><span class="p">,</span>
+    <span class="n">output_label</span><span class="o">=</span><span class="s2">"LP01"</span><span class="p">,</span>
+    <span class="n">resolutions</span><span class="o">=</span><span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="mi">80</span><span class="p">],</span>
+    <span class="n">slice_counts</span><span class="o">=</span><span class="p">[</span><span class="mi">75</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>
+    <span class="n">power_tolerance</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">report</span><span class="o">.</span><span class="n">points</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">parameter</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">output_power</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">change</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Each sweep starts from the same baseline. The report compares consecutive
+output powers as fractions of unit launch power, which remains meaningful
+near zero crosstalk. Check the mode labels and reported weak overlaps across
+the sweep, especially near degeneracies. The tolerance describes measured
+changes between the tested settings. It supplies no bound on the remaining
+discretization error.</p>
 </section>
 </section>
 
@@ -646,6 +691,7 @@ total power of 4.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-modal-propagation">Checking modal propagation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reuse-or-compare-solved-modes">Reuse or compare solved modes</a></li>
 </ul>
   </nav></div>
 

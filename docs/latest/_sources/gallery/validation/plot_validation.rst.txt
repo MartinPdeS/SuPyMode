@@ -26,30 +26,28 @@ Multimode effective-index comparison
 Imports
 ~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-32
+.. GENERATED FROM PYTHON SOURCE LINES 9-30
 
 .. code-block:: Python
 
     import numpy
-    from SuPyMode.workflow import (
-        Workflow,
-        fiber_loader,
-        Boundaries,
-        BoundaryValue,
-        DomainAlignment,
-    )
+    from SuPyMode import ureg
+    from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, CrossSection
+    from FiberFusing.fiber import FiberLoader
+
     from PyOptik import material
 
     import PyFiberModes
     from PyFiberModes.fiber import load_fiber
     import matplotlib.pyplot as plt
 
-    wavelength = 1550e-9
+    fiber_loader = FiberLoader()
+    wavelength = 1550 * ureg.nanometer
     fiber_name = "test_multimode_fiber"
     scale_factor = 4
 
     clad_refractive_index = material("SiO2").compute_refractive_index(
-        wavelength
+        wavelength.m_as("meter")
     )  # Refractive index of silica at the specified wavelength
 
 
@@ -60,13 +58,13 @@ Imports
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-36
+.. GENERATED FROM PYTHON SOURCE LINES 31-34
 
 Generating the fiber structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Here we define the cladding and fiber structure to model the problem
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-42
+.. GENERATED FROM PYTHON SOURCE LINES 34-40
 
 .. code-block:: Python
 
@@ -83,11 +81,11 @@ Here we define the cladding and fiber structure to model the problem
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-44
+.. GENERATED FROM PYTHON SOURCE LINES 41-42
 
 Defining the boundaries of the system
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-48
+.. GENERATED FROM PYTHON SOURCE LINES 42-46
 
 .. code-block:: Python
 
@@ -102,42 +100,64 @@ Defining the boundaries of the system
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-52
+.. GENERATED FROM PYTHON SOURCE LINES 47-50
 
 Generating the computing workflow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Workflow class to define all the computation parameters before initializing the solver
+Configure the transverse mode solve.
 
-.. GENERATED FROM PYTHON SOURCE LINES 52-73
+.. GENERATED FROM PYTHON SOURCE LINES 50-72
 
 .. code-block:: Python
 
-    workflow = Workflow(
-        fiber_list=fiber_list,  # List of fiber to be added in the mesh, the order matters.
-        wavelength=wavelength,  # Wavelength used for the mode computation.
-        resolution=180,  # Number of point in the x and y axis [is divided by half if symmetric or anti-symmetric boundaries].
-        x_bounds=DomainAlignment.LEFT,  # Mesh x-boundary structure.
-        y_bounds=DomainAlignment.TOP,  # Mesh y-boundary structure.
-        air_padding_factor=2.0,
-        boundaries=boundaries,  # Set of symmetries to be evaluated, each symmetry add a round of simulation
-        n_sorted_mode=7,  # Total computed and sorted mode.
-        n_added_mode=6,  # Additional computed mode that are not considered later except for field comparison [the higher the better but the slower].
-        debug_mode=1,  # Print the iteration step for the solver plus some other important steps.
-        auto_label=True,  # Auto labeling the mode. Label are not always correct and should be verified afterwards.
-        itr_final=0.4,  # Final value of inverse taper ratio to simulate
-        n_step=100,
+    workflow = ModeSolver(
+        cross_section=CrossSection(
+            fibers=fiber_list,
+            x_bounds=DomainAlignment.LEFT,
+            y_bounds=DomainAlignment.TOP,
+            air_padding_factor=2.0,
+        ),
+        wavelength=wavelength,
+        resolution=180,
+        boundaries=boundaries,
+        n_modes=7,
+        n_extra_candidates=6,
+        debug_mode=1,
+        auto_label=True,
+        inverse_taper_ratio_end=0.4,
+        n_slices=100,
     )
 
 
-    workflow.initialize_geometry(plot=True)  # Initialize the geometry and plot it
 
-    workflow.run_solver()  # Run the solver to compute the modes
+    modes = workflow.solve()
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 73-74
+
+Plotting the geometry
+
+.. GENERATED FROM PYTHON SOURCE LINES 74-80
+
+.. code-block:: Python
+
+    modes.plot_geometry()
+
+
+    modes.label_supermodes("LP01", "LP21", "LP02", "LP03", "LP22", "LP41")
+
 
 
 
 
 .. image-sg:: /gallery/validation/images/sphx_glr_plot_validation_001.png
-   :alt: Fiber structure, Fiber structure
+   :alt: plot validation
    :srcset: /gallery/validation/images/sphx_glr_plot_validation_001.png
    :class: sphx-glr-single-img
 
@@ -145,25 +165,24 @@ Workflow class to define all the computation parameters before initializing the 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-75
+.. GENERATED FROM PYTHON SOURCE LINES 81-82
 
-Plotting the geometry
+Plotting the field distribution
 
-.. GENERATED FROM PYTHON SOURCE LINES 75-81
+.. GENERATED FROM PYTHON SOURCE LINES 82-87
 
 .. code-block:: Python
 
-    workflow.geometry.plot()
+    modes.plot(plot_type="field")
 
-
-    workflow.superset.label_supermodes("LP01", "LP21", "LP02", "LP03", "LP22", "LP41")
+    itr_list = modes.model_parameters.itr_list
 
 
 
 
 
 .. image-sg:: /gallery/validation/images/sphx_glr_plot_validation_002.png
-   :alt: Fiber structure, Fiber structure
+   :alt: $LP01$ slice: 0  itr: 1.000, $LP21$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP03$ slice: 0  itr: 1.000, $LP22$ slice: 0  itr: 1.000, $LP41$ slice: 0  itr: 1.000, $LP61_a$ slice: 0  itr: 1.000, $LP01$ slice: -1  itr: 0.400, $LP21$ slice: -1  itr: 0.400, $LP02$ slice: -1  itr: 0.400, $LP03$ slice: -1  itr: 0.400, $LP22$ slice: -1  itr: 0.400, $LP41$ slice: -1  itr: 0.400, $LP61_a$ slice: -1  itr: 0.400
    :srcset: /gallery/validation/images/sphx_glr_plot_validation_002.png
    :class: sphx-glr-single-img
 
@@ -171,41 +190,16 @@ Plotting the geometry
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-83
-
-Plotting the field distribution
-
-.. GENERATED FROM PYTHON SOURCE LINES 83-88
-
-.. code-block:: Python
-
-    workflow.superset.plot(plot_type="field")
-
-    itr_list = workflow.superset.model_parameters.itr_list
-
-
-
-
-
-.. image-sg:: /gallery/validation/images/sphx_glr_plot_validation_003.png
-   :alt: $LP01$ slice: 0  itr: 1.000, $LP21$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP03$ slice: 0  itr: 1.000, $LP22$ slice: 0  itr: 1.000, $LP41$ slice: 0  itr: 1.000, $LP61_a$ slice: 0  itr: 1.000, $LP01$ slice: -1  itr: 0.400, $LP21$ slice: -1  itr: 0.400, $LP02$ slice: -1  itr: 0.400, $LP03$ slice: -1  itr: 0.400, $LP22$ slice: -1  itr: 0.400, $LP41$ slice: -1  itr: 0.400, $LP61_a$ slice: -1  itr: 0.400
-   :srcset: /gallery/validation/images/sphx_glr_plot_validation_003.png
-   :class: sphx-glr-single-img
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 89-90
+.. GENERATED FROM PYTHON SOURCE LINES 88-89
 
 Computing the analytical values using FiberModes solver.
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-95
+.. GENERATED FROM PYTHON SOURCE LINES 89-94
 
 .. code-block:: Python
 
     initial_fiber = load_fiber(
-        fiber_name=fiber_name, wavelength=wavelength, add_air_layer=False
+        fiber_name=fiber_name, wavelength=wavelength.m_as("meter"), add_air_layer=False
     )
 
 
@@ -216,11 +210,11 @@ Computing the analytical values using FiberModes solver.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 96-97
+.. GENERATED FROM PYTHON SOURCE LINES 95-96
 
 Preparing the figure
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-141
+.. GENERATED FROM PYTHON SOURCE LINES 96-140
 
 .. code-block:: Python
 
@@ -242,7 +236,7 @@ Preparing the figure
     for idx, mode in enumerate(["LP01", "LP02", "LP03"]):
         color = f"C{idx}"
 
-        supymode_mode = getattr(workflow.superset, mode)
+        supymode_mode = modes.by_label(mode)
         ax.scatter(
             itr_list,
             supymode_mode.index.data,
@@ -271,9 +265,9 @@ Preparing the figure
 
 
 
-.. image-sg:: /gallery/validation/images/sphx_glr_plot_validation_004.png
+.. image-sg:: /gallery/validation/images/sphx_glr_plot_validation_003.png
    :alt: plot validation
-   :srcset: /gallery/validation/images/sphx_glr_plot_validation_004.png
+   :srcset: /gallery/validation/images/sphx_glr_plot_validation_003.png
    :class: sphx-glr-single-img
 
 
@@ -283,7 +277,7 @@ Preparing the figure
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 15.266 seconds)
+   **Total running time of the script:** (0 minutes 14.142 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_plot_validation.py:

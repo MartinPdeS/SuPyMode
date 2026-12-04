@@ -8,15 +8,16 @@ in a propagation calculation.
 """
 
 import matplotlib.pyplot as plt
-from SuPyMode.workflow import AlphaProfile
+from SuPyMode import ureg
+from SuPyMode import Taper
 
 fig, ax = plt.subplots()
 for points in (20, 200):
-    profile = AlphaProfile(
-        n_point=points, symmetric=False, add_end_of_taper_section=False
+    profile = Taper(
+        initial_radius=62.5 * ureg.micrometer, n_point=points, symmetric=False, add_end_of_taper_section=False
     )
     profile.add_taper_segment(
-        alpha=0.2, initial_heating_length=8e-3, stretching_length=4e-3
+        alpha=0.2, initial_heating_length=8 * ureg.millimeter, stretching_length=4 * ureg.millimeter
     )
     profile.initialize()
     ax.plot(

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Non-symmetric coupler z-profile &#8212; SuPyMode 2.6.0 documentation</title>
+    <title>Non-symmetric coupler z-profile &#8212; SuPyMode 2.7.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f82422d1"></script>
+    <script src="../../_static/documentation_options.js?v=9cebf295"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.6.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.7.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.6.0" />
+  <meta name="docsearch:version" content="2.7.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -564,30 +564,31 @@ to download the full example code.</p>
 <section class="sphx-glr-example-title" id="non-symmetric-coupler-z-profile">
 <span id="sphx-glr-gallery-alpha-profile-plot-alpha-profile-0-py"></span><h1>Non-symmetric coupler z-profile<a class="headerlink" href="#non-symmetric-coupler-z-profile" title="Link to this heading">#</a></h1>
 <p>Importing the script dependencies</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="nn">.</span><span class="nn">workflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">AlphaProfile</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.Taper" title="SuPyMode.Taper"><span class="n">Taper</span></a><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
 </span><span class="w">
 </span><span class="w">
-</span><span class="n">profile</span> <span class="o">=</span> <span class="n">AlphaProfile</span><span class="p">(</span><span class="n">symmetric</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_end_of_taper_section</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.Taper" title="SuPyMode.Taper"><span class="n">profile</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.Taper" title="SuPyMode.Taper"><span class="n">Taper</span></a><span class="p">(</span><span class="n">initial_radius</span><span class="o">=</span><span class="mf">62.5</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span> <span class="n">symmetric</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_end_of_taper_section</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>Adding a first taper segment with large initial heating length (i.e. slow reduction)</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">profile</span><span class="o">.</span><span class="n">add_taper_segment</span><span class="p">(</span><span class="w">
-</span>    <span class="n">alpha</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">initial_heating_length</span><span class="o">=</span><span class="mf">8e-3</span><span class="p">,</span> <span class="n">stretching_length</span><span class="o">=</span><span class="mf">0.2e-3</span> <span class="o">*</span> <span class="mi">20</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.Taper.add_taper_segment" title="SuPyMode.Taper.add_taper_segment"><span class="n">profile</span><span class="o">.</span><span class="n">add_taper_segment</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">alpha</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">initial_heating_length</span><span class="o">=</span><span class="mi">8</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">millimeter</span><span class="p">,</span> <span class="n">stretching_length</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">millimeter</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">profile</span><span class="o">.</span><span class="n">initialize</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.Taper.initialize" title="SuPyMode.Taper.initialize"><span class="n">profile</span><span class="o">.</span><span class="n">initialize</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">itr_list</span><span class="p">,</span> <span class="n">profile</span><span class="o">.</span><span class="n">adiabatic</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.itr_list" title="SuPyMode.Taper.itr_list"><span class="n">profile</span><span class="o">.</span><span class="n">itr_list</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.adiabatic" title="SuPyMode.Taper.adiabatic"><span class="n">profile</span><span class="o">.</span><span class="n">adiabatic</span></a><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Inverse taper ratio</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Adiabatic criterion</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">distance</span><span class="p">,</span> <span class="n">profile</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.distance" title="SuPyMode.Taper.distance"><span class="n">profile</span><span class="o">.</span><span class="n">distance</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.radius" title="SuPyMode.Taper.radius"><span class="n">profile</span><span class="o">.</span><span class="n">radius</span></a><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Z-propagation</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Radius</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">profile</span><span class="o">.</span><span class="n">distance</span><span class="p">,</span> <span class="n">profile</span><span class="o">.</span><span class="n">taper_angle</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.distance" title="SuPyMode.Taper.distance"><span class="n">profile</span><span class="o">.</span><span class="n">distance</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.taper_angle" title="SuPyMode.Taper.taper_angle"><span class="n">profile</span><span class="o">.</span><span class="n">taper_angle</span></a><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Z-propagation</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Taper angle</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
@@ -595,7 +596,7 @@ to download the full example code.</p>
 </span><span class="w">
 </span><span class="c1"># -</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_alpha_profile_0_001.png" srcset="../../_images/sphx_glr_plot_alpha_profile_0_001.png" alt="plot alpha profile 0" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.201 seconds)</p>
+<img src="../../_images/sphx_glr_plot_alpha_profile_0_001.png" srcset="../../_images/sphx_glr_plot_alpha_profile_0_001.png" alt="plot alpha profile 0" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.143 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-alpha-profile-plot-alpha-profile-0-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/81aac6f560b264de5f5119f829ff10a3/plot_alpha_profile_0.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_alpha_profile_0.ipynb</span></code></a></p>

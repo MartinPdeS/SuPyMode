@@ -51,7 +51,7 @@ Coupler Alpha Profile
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="For the same stretch, a longer hot zone produces a gentler radius reduction. Distances and heating lengths are in metres; the radius is normalised to its initial value. This example compares profiles, not optical mode solutions.">
+    <div class="sphx-glr-thumbcontainer" tooltip="For the same stretch, a longer hot zone produces a gentler radius reduction. Heating lengths are specified in millimetres. The sampled radius is normalised to its initial value.">
 
 .. only:: html
 

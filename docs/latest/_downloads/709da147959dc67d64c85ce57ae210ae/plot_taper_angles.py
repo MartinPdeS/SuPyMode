@@ -7,21 +7,23 @@ Compare two heating lengths before choosing a profile for an optical calculation
 """
 
 import matplotlib.pyplot as plt
-from SuPyMode.workflow import AlphaProfile
+from SuPyMode import ureg
+from SuPyMode import Taper
 
 fig, ax = plt.subplots()
-for heating in (4e-3, 10e-3):
-    profile = AlphaProfile(
-        initial_radius=62.5e-6,
+for heating_length_mm in (4, 10):
+    heating = heating_length_mm * ureg.millimeter
+    profile = Taper(
+        initial_radius=62.5 * ureg.micrometer,
         n_point=200,
         symmetric=False,
         add_end_of_taper_section=False,
     )
     profile.add_taper_segment(
-        alpha=0.2, initial_heating_length=heating, stretching_length=4e-3
+        alpha=0.2, initial_heating_length=heating, stretching_length=4 * ureg.millimeter
     )
     profile.initialize()
-    ax.plot(profile.distance * 1e3, profile.taper_angle, label=f"{heating * 1e3:g} mm")
+    ax.plot(profile.distance * 1e3, profile.taper_angle, label=f"{heating_length_mm:g} mm")
 ax.set(xlabel="Distance (mm)", ylabel="Radius slope |dr/dz|")
 ax.legend(title="Heating length")
 plt.show()

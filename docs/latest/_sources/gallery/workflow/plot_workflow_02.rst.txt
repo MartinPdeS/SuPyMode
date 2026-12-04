@@ -25,23 +25,19 @@
 
 Importing the script dependencies
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-22
+.. GENERATED FROM PYTHON SOURCE LINES 8-18
 
 .. code-block:: Python
 
-    from SuPyMode.workflow import (
-        Workflow,
-        fiber_loader,
-        Boundaries,
-        BoundaryValue,
-        DomainAlignment,
-        Profile,
-        StructureType,
-    )
+    from SuPyMode import ureg
+    from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, TransverseStructure, StructureType, CrossSection
+    from FiberFusing.fiber import FiberLoader
+
 
     from PyOptik import material
 
-    wavelength = 1550e-9
+    fiber_loader = FiberLoader()
+    wavelength = 1550 * ureg.nanometer
 
 
 
@@ -50,27 +46,27 @@ Importing the script dependencies
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-26
+.. GENERATED FROM PYTHON SOURCE LINES 19-22
 
 Generating the fiber structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Here we define the cladding and fiber structure to model the problem
 
-.. GENERATED FROM PYTHON SOURCE LINES 26-63
+.. GENERATED FROM PYTHON SOURCE LINES 22-59
 
 .. code-block:: Python
 
-    clad_structure = Profile()
+    clad_structure = TransverseStructure()
 
     clad_structure.add_structure(
         structure_type=StructureType.CIRCULAR,
         number_of_fibers=4,
         fusion_degree=0.5,
-        fiber_radius=62.5e-6,
+        fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
     )
 
     clad_structure.refractive_index = material("SiO2").compute_refractive_index(
-        wavelength
+        wavelength.m_as("meter")
     )  # Refractive index of silica at the specified wavelength
 
 
@@ -104,11 +100,11 @@ Here we define the cladding and fiber structure to model the problem
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-65
+.. GENERATED FROM PYTHON SOURCE LINES 60-61
 
 Defining the boundaries of the system
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-70
+.. GENERATED FROM PYTHON SOURCE LINES 61-66
 
 .. code-block:: Python
 
@@ -124,56 +120,45 @@ Defining the boundaries of the system
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-74
+.. GENERATED FROM PYTHON SOURCE LINES 67-70
 
 Generating the computing workflow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Workflow class to define all the computation parameters before initializing the solver
+Configure the transverse mode solve.
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-95
+.. GENERATED FROM PYTHON SOURCE LINES 70-92
 
 .. code-block:: Python
 
-    workflow = Workflow(
-        fiber_list=fiber_list,  # List of fiber to be added in the mesh, the order matters.
-        clad_structure=clad_structure,  # Cladding structure, if None provided then no cladding is set.
-        wavelength=wavelength,  # Wavelength used for the mode computation.
-        resolution=60,  # Number of point in the x and y axis [is divided by half if symmetric or anti-symmetric boundaries].
-        x_bounds=DomainAlignment.LEFT,  # Mesh x-boundary structure.
-        y_bounds=DomainAlignment.BOTTOM,  # Mesh y-boundary structure.
-        boundaries=boundaries,  # Set of symmetries to be evaluated, each symmetry add a round of simulation
-        n_sorted_mode=2,  # Total computed and sorted mode.
-        n_added_mode=2,  # Additional computed mode that are not considered later except for field comparison [the higher the better but the slower].
-        debug_mode=0,  # Print the iteration step for the solver plus some other important steps.
-        auto_label=True,  # Auto labeling the mode. Label are not always correct and should be verified afterwards.
-        itr_final=0.1,  # Final value of inverse taper ratio to simulate
+    workflow = ModeSolver(
+        cross_section=CrossSection(
+            fibers=fiber_list,
+            cladding=clad_structure,
+            x_bounds=DomainAlignment.LEFT,
+            y_bounds=DomainAlignment.BOTTOM,
+        ),
+        wavelength=wavelength,
+        resolution=60,
+        boundaries=boundaries,
+        n_modes=2,
+        n_extra_candidates=2,
+        debug_mode=0,
+        auto_label=True,
+        inverse_taper_ratio_end=0.1,
     )
 
-    workflow.initialize_geometry(plot=True)  # Initialize the geometry and plot it
 
-    workflow.run_solver()  # Run the solver to compute the modes
+    modes = workflow.solve()
 
-    workflow.geometry.plot()
-
+    modes.plot_geometry()
 
 
 
-.. rst-class:: sphx-glr-horizontal
 
-
-    *
-
-      .. image-sg:: /gallery/workflow/images/sphx_glr_plot_workflow_02_001.png
-         :alt: Fiber structure, Fiber structure
-         :srcset: /gallery/workflow/images/sphx_glr_plot_workflow_02_001.png
-         :class: sphx-glr-multi-img
-
-    *
-
-      .. image-sg:: /gallery/workflow/images/sphx_glr_plot_workflow_02_002.png
-         :alt: Fiber structure, Fiber structure
-         :srcset: /gallery/workflow/images/sphx_glr_plot_workflow_02_002.png
-         :class: sphx-glr-multi-img
+.. image-sg:: /gallery/workflow/images/sphx_glr_plot_workflow_02_001.png
+   :alt: plot workflow 02
+   :srcset: /gallery/workflow/images/sphx_glr_plot_workflow_02_001.png
+   :class: sphx-glr-single-img
 
 
 .. rst-class:: sphx-glr-script-out
@@ -181,26 +166,49 @@ Workflow class to define all the computation parameters before initializing the 
  .. code-block:: none
 
 
-    <Figure size 640x480 with 3 Axes>
+    <Figure size 500x500 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 96-98
+.. GENERATED FROM PYTHON SOURCE LINES 93-95
 
 Field computation: :math:`E_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-100
+.. GENERATED FROM PYTHON SOURCE LINES 95-97
 
 .. code-block:: Python
 
-    _ = workflow.plot(plot_type="field", itr_list=[1.0, 0.1])
+    _ = modes.plot(plot_type="field", itr_list=[1.0, 0.1])
+
+
+
+
+.. image-sg:: /gallery/workflow/images/sphx_glr_plot_workflow_02_002.png
+   :alt: $LP01$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP11_b$ slice: 0  itr: 1.000, $LP31_b$ slice: 0  itr: 1.000, $LP01$ slice: 499  itr: 0.100, $LP21_a$ slice: 499  itr: 0.100, $LP11_b$ slice: 499  itr: 0.100, $LP31_b$ slice: 499  itr: 0.100
+   :srcset: /gallery/workflow/images/sphx_glr_plot_workflow_02_002.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 98-100
+
+Effective index: :math:`n^{eff}_{i,j}`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. GENERATED FROM PYTHON SOURCE LINES 100-102
+
+.. code-block:: Python
+
+    _ = modes.plot(plot_type="beta")
 
 
 
 
 .. image-sg:: /gallery/workflow/images/sphx_glr_plot_workflow_02_003.png
-   :alt: $LP01$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP11_b$ slice: 0  itr: 1.000, $LP31_b$ slice: 0  itr: 1.000, $LP01$ slice: 499  itr: 0.100, $LP21_a$ slice: 499  itr: 0.100, $LP11_b$ slice: 499  itr: 0.100, $LP31_b$ slice: 499  itr: 0.100
+   :alt: plot workflow 02
    :srcset: /gallery/workflow/images/sphx_glr_plot_workflow_02_003.png
    :class: sphx-glr-single-img
 
@@ -208,16 +216,16 @@ Field computation: :math:`E_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 101-103
-
-Effective index: :math:`n^{eff}_{i,j}`
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
 .. GENERATED FROM PYTHON SOURCE LINES 103-105
+
+Modal normalized coupling: :math:`C_{i,j}`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. GENERATED FROM PYTHON SOURCE LINES 105-107
 
 .. code-block:: Python
 
-    _ = workflow.plot(plot_type="beta")
+    _ = modes.plot(plot_type="normalized-coupling")
 
 
 
@@ -231,17 +239,19 @@ Effective index: :math:`n^{eff}_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 106-108
-
-Modal normalized coupling: :math:`C_{i,j}`
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
 .. GENERATED FROM PYTHON SOURCE LINES 108-110
+
+Adiabatic criterion: :math:`\tilde{C}_{i,j}`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. GENERATED FROM PYTHON SOURCE LINES 110-114
 
 .. code-block:: Python
 
-    _ = workflow.plot(plot_type="normalized-coupling")
+    _ = modes.plot(plot_type="adiabatic", save_as="test.png")
 
+
+    # -
 
 
 
@@ -254,35 +264,10 @@ Modal normalized coupling: :math:`C_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-113
-
-Adiabatic criterion: :math:`\tilde{C}_{i,j}`
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. GENERATED FROM PYTHON SOURCE LINES 113-117
-
-.. code-block:: Python
-
-    _ = workflow.plot(plot_type="adiabatic", save_as="test.png")
-
-
-    # -
-
-
-
-.. image-sg:: /gallery/workflow/images/sphx_glr_plot_workflow_02_006.png
-   :alt: plot workflow 02
-   :srcset: /gallery/workflow/images/sphx_glr_plot_workflow_02_006.png
-   :class: sphx-glr-single-img
-
-
-
-
-
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 12.031 seconds)
+   **Total running time of the script:** (0 minutes 7.622 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_workflow_02.py:
