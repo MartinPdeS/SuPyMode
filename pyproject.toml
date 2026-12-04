@@ -90,18 +90,18 @@ archs = ["x86_64"]
 build = ["cp311-manylinux*", "cp312-manylinux*", "cp313-manylinux*", "cp314-manylinux*"]
 manylinux-x86_64-image = "manylinux_2_28"
 repair-wheel-command = "auditwheel repair -w {dest_dir} {wheel}"
-test-command = "cd /tmp && python -m pytest --import-mode=importlib --config-file={project}/pytest.ini {project}/tests"
+test-command = "cd /tmp && python -m pytest --no-cov --import-mode=importlib --config-file={project}/pytest.ini {project}/tests"
 
 [tool.cibuildwheel.macos]
 archs = ["arm64"]
 build = ["cp311-*", "cp312-*", "cp313-*", "cp314-*"]
 repair-wheel-command = "delocate-wheel -w {dest_dir} -v {wheel}"
-test-command = "cd /tmp && python -m pytest --import-mode=importlib --config-file={project}/pytest.ini {project}/tests"
+test-command = "cd /tmp && python -m pytest --no-cov --import-mode=importlib --config-file={project}/pytest.ini {project}/tests"
 
 [tool.cibuildwheel.windows]
 archs = ["AMD64"]
 build = ["cp311-*", "cp312-*", "cp313-*", "cp314-*"]
-test-command = "cd /d %TEMP% && python -m pytest --import-mode=importlib --config-file={project}/pytest.ini {project}/tests"
+test-command = "cd /d %TEMP% && python -m pytest --no-cov --import-mode=importlib --config-file={project}/pytest.ini {project}/tests"
 
 [tool.mps-maintenance]
 version-file = "SuPyMode/_version.py"
