@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Choose a workflow &#8212; SuPyMode 2.7.0 documentation</title>
+    <title>Choose a workflow &#8212; SuPyMode 2.8.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=9cebf295"></script>
+    <script src="_static/documentation_options.js?v=e9694baa"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.7.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,12 +62,12 @@
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Theoretical background" href="theory.html" />
+    <link rel="next" title="Theory of tapered waveguides" href="theory.html" />
     <link rel="prev" title="Getting started" href="getting_started.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.7.0" />
+  <meta name="docsearch:version" content="2.8.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -163,6 +163,13 @@
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Theory
   </a>
 </li>
 
@@ -339,6 +346,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="examples.html">
     Examples
   </a>
@@ -459,15 +473,62 @@
 
 
 
+  
+
 <nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
   <p class="bd-links__title">
     
-    <a href="#">Choose a workflow</a>
+    <a href="index.html">Documentation</a>
     
   </p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="theory.html">Theoretical background</a></li>
-</ul></div>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Start</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/workflow/index.html">Standard workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_01.html">1x1 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_02.html">2x2 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_03.html">3x3 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_04.html">4x4 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_05.html">5x5 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_06.html">4x4 Coupler [linear]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_07.html">4x4 Coupler [linear]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_base.html">1x1 Coupler – Base Workflow</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/alpha_profile/index.html">Coupler Alpha Profile</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_alpha_profile_0.html">Non-symmetric coupler z-profile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_alpha_profile_1.html">Symmetric coupler z-profile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_heating_length.html">Compare heating lengths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_waist_section.html">Add a constant waist</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_beta_DCF.html">Effective index: DCF1300S</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_beta_SMF28.html">Effective index: SMF28</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_taper_radius_reference.html">Validate a taper against its radius formula</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_validation.html">Multimode effective-index comparison</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/extra/index.html">Extra examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_graded_index.html">1x1 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_profile_sampling.html">Inspect taper sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_propagation.html">4x4 Coupler [linear]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_taper_angles.html">Inspect taper angle</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="code.html">API</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
   
 </nav></div>
     </div>
@@ -566,12 +627,35 @@ Numerical validation</div>
 Understand the equations</div>
 <p class="sd-card-text">Read the model and its assumptions.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="theory.html"><span class="doc">Theoretical background</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="theory.html"><span class="doc">Theory of tapered waveguides</span></a></div>
 </div>
 </div>
 </div>
-<div class="toctree-wrapper compound">
-</div>
+<section id="sampling-the-taper">
+<h2>Sampling the taper<a class="headerlink" href="#sampling-the-taper" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ModeSolver</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">slice_algorithm=&quot;adaptive&quot;</span></code>. It starts with nine
+uniform inverse taper ratio (ITR) slices, then solves at interval midpoints.
+It retains more slices where the propagation constants or their gaps within
+a boundary solve depart from linear interpolation, or where the fields are
+hard to track. Nearly degenerate modes can be tracked as a subspace. All
+boundary conditions share the same final grid.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">n_slices</span></code> to change the initial grid density. Set
+<code class="docutils literal notranslate"><span class="pre">adaptive_beta_tolerance</span></code> as an inverse-length quantity (the default is
+<code class="docutils literal notranslate"><span class="pre">50</span> <span class="pre">/</span> <span class="pre">ureg.meter</span></code>) and <code class="docutils literal notranslate"><span class="pre">adaptive_min_overlap</span></code> as a fraction (the default
+is <code class="docutils literal notranslate"><span class="pre">0.99</span></code>). Use <code class="docutils literal notranslate"><span class="pre">adaptive_max_slices</span></code> to bound the number of ITR coordinates
+evaluated per boundary, including midpoint probes omitted from the final
+grid. By default, the budget is at least 257 coordinates and allows a
+midpoint probe for each initial interval.</p>
+<p>Read the retained coordinates from <code class="docutils literal notranslate"><span class="pre">modes.model_parameters.itr_list</span></code>.
+<code class="docutils literal notranslate"><span class="pre">modes.solve_settings</span></code> records <code class="docutils literal notranslate"><span class="pre">retained_slices</span></code>, <code class="docutils literal notranslate"><span class="pre">eigensolver_calls</span></code>
+(across all boundaries), and <code class="docutils literal notranslate"><span class="pre">adaptive_unresolved_intervals</span></code>, which lists
+intervals that could not be checked or still exceeded a threshold when
+refinement stopped. The midpoint tolerance controls sampling of the
+eigenmode solution. Propagated power accuracy also depends on the taper
+and the retained mode basis.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">slice_algorithm=&quot;linear&quot;</span></code> for a uniform ITR grid with exactly
+<code class="docutils literal notranslate"><span class="pre">n_slices</span></code> samples. Linear sampling defaults to 500 slices.</p>
+</section>
 <section id="checking-modal-propagation">
 <h2>Checking modal propagation<a class="headerlink" href="#checking-modal-propagation" title="Link to this heading">#</a></h2>
 <p>Propagation constants are in radians per meter. For an uncoupled mode the
@@ -658,7 +742,9 @@ Radiation and modes outside that basis are outside this model.</p>
     <span class="nb">print</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">parameter</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">output_power</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">change</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Each sweep starts from the same baseline. The report compares consecutive
+<p>A slice-count sweep varies the initial grid under adaptive sampling and the
+final grid under linear sampling. Each sweep starts from the same baseline.
+The report compares consecutive
 output powers as fractions of unit launch power, which remains meaningful
 near zero crosstalk. Check the mode labels and reported weak overlaps across
 the sweep, especially near degeneracies. The tolerance describes measured
@@ -690,6 +776,7 @@ discretization error.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sampling-the-taper">Sampling the taper</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-modal-propagation">Checking modal propagation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reuse-or-compare-solved-modes">Reuse or compare solved modes</a></li>
 </ul>

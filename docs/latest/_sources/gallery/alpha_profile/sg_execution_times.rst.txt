@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.385** total execution time for 4 files **from gallery/alpha_profile**:
+**00:00.349** total execution time for 4 files **from gallery/alpha_profile**:
 
 .. container::
 
@@ -32,15 +32,15 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_gallery_alpha_profile_plot_alpha_profile_1.py` (``plot_alpha_profile_1.py``)
-     - 00:00.143
-     - 0.0
    * - :ref:`sphx_glr_gallery_alpha_profile_plot_alpha_profile_0.py` (``plot_alpha_profile_0.py``)
-     - 00:00.143
+     - 00:00.130
+     - 0.0
+   * - :ref:`sphx_glr_gallery_alpha_profile_plot_alpha_profile_1.py` (``plot_alpha_profile_1.py``)
+     - 00:00.128
      - 0.0
    * - :ref:`sphx_glr_gallery_alpha_profile_plot_heating_length.py` (``plot_heating_length.py``)
-     - 00:00.056
+     - 00:00.052
      - 0.0
    * - :ref:`sphx_glr_gallery_alpha_profile_plot_waist_section.py` (``plot_waist_section.py``)
-     - 00:00.043
+     - 00:00.039
      - 0.0

@@ -33,10 +33,34 @@ modal results to a physical propagation length.
 
       Read the model and its assumptions.
 
-.. toctree::
-   :hidden:
+Sampling the taper
+------------------
 
-   theory
+``ModeSolver`` defaults to ``slice_algorithm="adaptive"``. It starts with nine
+uniform inverse taper ratio (ITR) slices, then solves at interval midpoints.
+It retains more slices where the propagation constants or their gaps within
+a boundary solve depart from linear interpolation, or where the fields are
+hard to track. Nearly degenerate modes can be tracked as a subspace. All
+boundary conditions share the same final grid.
+
+Set ``n_slices`` to change the initial grid density. Set
+``adaptive_beta_tolerance`` as an inverse-length quantity (the default is
+``50 / ureg.meter``) and ``adaptive_min_overlap`` as a fraction (the default
+is ``0.99``). Use ``adaptive_max_slices`` to bound the number of ITR coordinates
+evaluated per boundary, including midpoint probes omitted from the final
+grid. By default, the budget is at least 257 coordinates and allows a
+midpoint probe for each initial interval.
+
+Read the retained coordinates from ``modes.model_parameters.itr_list``.
+``modes.solve_settings`` records ``retained_slices``, ``eigensolver_calls``
+(across all boundaries), and ``adaptive_unresolved_intervals``, which lists
+intervals that could not be checked or still exceeded a threshold when
+refinement stopped. The midpoint tolerance controls sampling of the
+eigenmode solution. Propagated power accuracy also depends on the taper
+and the retained mode basis.
+
+Use ``slice_algorithm="linear"`` for a uniform ITR grid with exactly
+``n_slices`` samples. Linear sampling defaults to 500 slices.
 
 Checking modal propagation
 --------------------------
@@ -134,7 +158,9 @@ Check changes in an output mode while refining one numerical setting at a time::
     for point in report.points:
         print(point.parameter, point.value, point.output_power, point.change)
 
-Each sweep starts from the same baseline. The report compares consecutive
+A slice-count sweep varies the initial grid under adaptive sampling and the
+final grid under linear sampling. Each sweep starts from the same baseline.
+The report compares consecutive
 output powers as fractions of unit launch power, which remains meaningful
 near zero crosstalk. Check the mode labels and reported weak overlaps across
 the sweep, especially near degeneracies. The tolerance describes measured

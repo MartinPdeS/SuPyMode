@@ -68,7 +68,6 @@ for learning the API.
        cross_section=cross_section,
        wavelength=1550 * ureg.nanometer,
        resolution=40,
-       n_slices=50,
        n_modes=2,
        n_extra_candidates=2,
        inverse_taper_ratio_end=0.8,
@@ -101,4 +100,6 @@ To inspect the mesh before solving, use
 mode shapes after solving, use ``modes.plot_field()``.
 
 Continue with :doc:`guide` for transfer matrices, archived modes, and convergence
-studies. If installation or rendering fails, see :doc:`troubleshooting`.
+studies. See :doc:`theory` for an illustrated example that connects the mode
+fields and propagation constants to power transfer. If installation or rendering
+fails, see :doc:`troubleshooting`.

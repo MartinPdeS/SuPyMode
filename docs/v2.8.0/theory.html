@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Theory of tapered waveguides &#8212; SuPyMode 2.8.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=e7c5c2f8" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=cb7b8a55" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=e9694baa"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'theory';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Examples" href="examples.html" />
+    <link rel="prev" title="Choose a workflow" href="guide.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.8.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="dark">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="_static/logo.png" class="logo__image only-dark" alt="SuPyMode logo"/>
+    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="SuPyMode logo"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/SuPyMode" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/SuPyMode/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/SuPyMode" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/SuPyMode" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/SuPyMode/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/SuPyMode" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+  
+
+
+
+  
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="index.html">Documentation</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Guide</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Theory</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/workflow/index.html">Standard workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_01.html">1x1 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_02.html">2x2 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_03.html">3x3 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_04.html">4x4 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_05.html">5x5 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_06.html">4x4 Coupler [linear]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_07.html">4x4 Coupler [linear]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_base.html">1x1 Coupler – Base Workflow</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/alpha_profile/index.html">Coupler Alpha Profile</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_alpha_profile_0.html">Non-symmetric coupler z-profile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_alpha_profile_1.html">Symmetric coupler z-profile</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_heating_length.html">Compare heating lengths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_waist_section.html">Add a constant waist</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_beta_DCF.html">Effective index: DCF1300S</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_beta_SMF28.html">Effective index: SMF28</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_taper_radius_reference.html">Validate a taper against its radius formula</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_validation.html">Multimode effective-index comparison</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/extra/index.html">Extra examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_graded_index.html">1x1 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_profile_sampling.html">Inspect taper sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_propagation.html">4x4 Coupler [linear]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_taper_angles.html">Inspect taper angle</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="code.html">API</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+  
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Theory of tapered waveguides</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="theory-of-tapered-waveguides">
+<span id="theory"></span><h1>Theory of tapered waveguides<a class="headerlink" href="#theory-of-tapered-waveguides" title="Link to this heading">#</a></h1>
+<p>SuPyMode solves for local optical modes at a sequence of transverse
+cross-sections. A separate longitudinal calculation uses those modes to
+propagate a launch through a physical taper. The same transverse solution
+can therefore describe a short taper and a long taper that pass through
+the same cross-sectional sizes.</p>
+<p>The figures on this page come from
+<a class="reference internal" href="gallery/extra/plot_local_mode_theory.html#sphx-glr-gallery-extra-plot-local-mode-theory-py"><span class="std std-ref">Local modes and power transfer in a taper</span></a>, a four-mode
+calculation for a multimode fiber at 1550 nm.</p>
+<section id="cross-section-scaling-and-local-modes">
+<h2>Cross-section scaling and local modes<a class="headerlink" href="#cross-section-scaling-and-local-modes" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(z\)</span> be the propagation distance in metres and <span class="math notranslate nohighlight">\(\rho(z)\)</span> a
+reference radius of the taper. SuPyMode calls the dimensionless ratio
+<span class="math notranslate nohighlight">\(s(z)=\rho(z)/\rho_0\)</span> the <strong>inverse taper ratio</strong> (ITR), where
+<span class="math notranslate nohighlight">\(\rho_0\)</span> is the input radius. The input has <span class="math notranslate nohighlight">\(s=1\)</span>, and the
+cross-section shrinks as <span class="math notranslate nohighlight">\(s\)</span> decreases. The model scales all
+transverse lengths together. If <span class="math notranslate nohighlight">\(n_{\rm ref}\)</span> is the input index
+map, the index at a physical transverse coordinate
+<span class="math notranslate nohighlight">\(\mathbf r=(x,y)\)</span> is <span class="math notranslate nohighlight">\(n_s(\mathbf r)=n_{\rm ref}(\mathbf r/s)\)</span>.</p>
+<p>At each <span class="math notranslate nohighlight">\(s\)</span>, <a class="reference internal" href="code.html#SuPyMode.ModeSolver" title="SuPyMode.ModeSolver"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModeSolver</span></code></a> uses a finite-difference
+discretization of the scalar transverse Helmholtz equation.</p>
+<div class="math notranslate nohighlight">
+\[\left[\nabla_\perp^2+k_0^2 n_s^2(\mathbf r)\right]
+\psi_j(\mathbf r;s) = \beta_j(s)^2\,\psi_j(\mathbf r;s),
+\qquad k_0=\frac{2\pi}{\lambda_0}.\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\lambda_0\)</span> is the vacuum wavelength, <span class="math notranslate nohighlight">\(\beta_j\)</span> is the
+forward propagation constant in radians per metre, and
+<span class="math notranslate nohighlight">\(n_{\mathrm{eff},j}=\beta_j/k_0\)</span> is the effective index. The fields
+<span class="math notranslate nohighlight">\(\psi_j\)</span> are normalized on the physical mesh of each slice so that
+the discretized integral of <span class="math notranslate nohighlight">\(|\psi_j|^2\)</span> is one over the solved
+domain. Symmetric and antisymmetric boundaries select the transverse
+parity of the fields. The example uses a quadrant with even symmetry
+about both axes and reconstructs the full fields for display.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="_images/local-fields.png"><img alt="Four transverse intensity maps showing LP01 and LP02 at the input and final inverse taper ratios." src="_images/local-fields.png" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Local LP01 and LP02 fields at the input and the final slice. The plots
+share physical axes and each panel is normalized to its own peak.
+The radial node of LP02 separates its central lobe from its outer ring.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="slice-placement-and-mode-identity">
+<h2>Slice placement and mode identity<a class="headerlink" href="#slice-placement-and-mode-identity" title="Link to this heading">#</a></h2>
+<p>The transverse grid is sampled in <span class="math notranslate nohighlight">\(s\)</span>. Given a physical taper
+<span class="math notranslate nohighlight">\(s(z)\)</span>, a uniform ITR grid can map to uneven distances along
+<span class="math notranslate nohighlight">\(z\)</span>. In adaptive mode, SuPyMode starts with nine ITR samples. It
+probes intervals at their midpoint and bisects where the propagation
+constants or their within-boundary gaps depart from linear interpolation
+by more than the chosen tolerance, or where the tracked fields change too
+much. A midpoint that passes the checks can be omitted from the final
+grid. With <code class="docutils literal notranslate"><span class="pre">slice_algorithm=&quot;linear&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">n_slices</span></code> gives the exact
+number of evenly spaced ITR samples.</p>
+<p>A mode is tracked by field overlap between slices. The sign of a real
+eigenfield is arbitrary, so SuPyMode aligns signs along the tracked
+branch. Nearly degenerate modes can rotate within a shared span. In that
+case, the span may be tracked reliably even when individual field
+overlaps are low. Inspect <a class="reference internal" href="code.html#SuPyMode.ModeSet.tracking_overlaps" title="SuPyMode.ModeSet.tracking_overlaps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">tracking_overlaps()</span></code></a>
+and <code class="docutils literal notranslate"><span class="pre">modes.solve_settings[&quot;adaptive_unresolved_intervals&quot;]</span></code> when a
+result depends on mode identity through a close approach. See
+<a class="reference internal" href="guide.html"><span class="doc">Choose a workflow</span></a> for sampling controls and convergence checks.</p>
+</section>
+<section id="from-local-modes-to-coupling">
+<h2>From local modes to coupling<a class="headerlink" href="#from-local-modes-to-coupling" title="Link to this heading">#</a></h2>
+<p>The separation <span class="math notranslate nohighlight">\(\Delta\beta_{ij}=\beta_i-\beta_j\)</span> controls how
+quickly two modes accumulate relative phase. Over a uniform section,
+their relative phase advances by <span class="math notranslate nohighlight">\(2\pi\)</span> in one <strong>beat length</strong>,
+<span class="math notranslate nohighlight">\(L_{\mathrm b,ij}=2\pi/|\Delta\beta_{ij}|\)</span>.</p>
+<p>A longitudinal change in index can transfer amplitude between fields that
+overlap where the index changes. For uniform transverse scaling,
+the index derivative at fixed <span class="math notranslate nohighlight">\(\mathbf r\)</span> factors as
+<span class="math notranslate nohighlight">\(\partial_z n_s^2=g(z)\,\mathbf r\cdot\nabla_\perp n_s^2\)</span>,
+where <span class="math notranslate nohighlight">\(g(z)=-\mathrm d\ln s/\mathrm dz\)</span>. The real-field overlap
+used by SuPyMode gives the dimensionless normalized coupling.</p>
+<div class="math notranslate nohighlight">
+\[\widehat C_{ij}(s) =
+-\frac{\mathrm i\,k_0^2}
+{2\sqrt{\beta_i\beta_j}\,\Delta\beta_{ij}}
+\int_A \psi_i(\mathbf r;s)\,\psi_j(\mathbf r;s)\,
+         \big[\mathbf r\cdot\nabla_\perp n_s^2(\mathbf r)\big]\,
+         \mathrm dA.\]</div>
+<p>The integration area <span class="math notranslate nohighlight">\(A\)</span> is the solved transverse domain. The
+magnitude of the physical coupling is
+<span class="math notranslate nohighlight">\(|g(z)\widehat C_{ij}(s(z))|\)</span> in inverse metres. It vanishes on a
+constant-radius section, where <span class="math notranslate nohighlight">\(g=0\)</span>. Modes from different symmetry
+sectors have zero coupling in the symmetry-preserving model.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="_images/local-coupling.png"><img alt="Two graphs of the LP01 to LP02 propagation-constant gap and normalized coupling versus inverse taper ratio with retained slices marked." src="_images/local-coupling.png" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Local gap and normalized coupling for LP01 and LP02. Each marker is a
+retained ITR slice. The lines connect the sampled values, with the input
+on the left. Slice placement considers all four retained modes.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="adiabaticity-and-propagated-power">
+<h2>Adiabaticity and propagated power<a class="headerlink" href="#adiabaticity-and-propagated-power" title="Link to this heading">#</a></h2>
+<p>A local way to assess the transition between two modes is to compare
+the coupling magnitude with the propagation-constant gap. In SuPyMode,
+<code class="docutils literal notranslate"><span class="pre">mode.adiabatic.get_values(other_mode)</span></code> returns the <strong>characteristic
+taper rate</strong> <span class="math notranslate nohighlight">\(g_{\mathrm{crit},ij}=|\Delta\beta_{ij}|/|\widehat C_{ij}|\)</span>
+in inverse metres. When the ratio <span class="math notranslate nohighlight">\(|g|/g_{\mathrm{crit},ij}\)</span>
+is much less than one, the pair is locally in the weak-coupling regime.
+The output power also depends on the phase accumulated across the complete
+taper and on coupling to other retained modes.</p>
+<p>For propagation, collect the complex amplitudes in a vector <span class="math notranslate nohighlight">\(a(z)\)</span>.
+SuPyMode integrates the forward system</p>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm d a}{\mathrm dz}
+   =\mathrm i\,\big[\operatorname{diag}(\beta_j(s(z)))+g(z)K(s(z))\big],a,
+\qquad K_{ij}=-\widehat C_{ij},\quad K_{ji}=+\widehat C_{ij}\quad(i&lt;j).\]</div>
+<p>The diagonal of <span class="math notranslate nohighlight">\(K\)</span> is zero. In this convention, <span class="math notranslate nohighlight">\(g\)</span> is positive
+on the contracting half and negative on the expanding half. The matrix
+<span class="math notranslate nohighlight">\(K\)</span> is Hermitian because <span class="math notranslate nohighlight">\(\widehat C_{ij}\)</span> is imaginary for real
+fields. A mode with no coupling acquires the phase
+<span class="math notranslate nohighlight">\(\exp\!\big(\mathrm i\int_{z_0}^{z}\beta_j(s(z'))\,\mathrm dz'\big)\)</span>.
+The default rotating frame removes a constant common propagation
+constant during integration and restores its phase in the output.</p>
+<p><a class="reference internal" href="code.html#SuPyMode.ModeSet.propagate" title="SuPyMode.ModeSet.propagate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">propagate()</span></code></a> returns the modal powers
+<span class="math notranslate nohighlight">\(|a_j(z)|^2\)</span>. For a unit launch these are fractions of the input
+power. The sum over the retained modes is conserved by the lossless
+equations, up to numerical integration error.</p>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="_images/taper-power.png"><img alt="A common inverse taper ratio profile and the LP01 and LP02 powers for short and long tapers." src="_images/taper-power.png" style="width: 95%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Both taper profiles reach the same final radius and coincide when
+plotted against fractional distance <span class="math notranslate nohighlight">\(z/L\)</span>. The longer taper
+changes the radius more slowly in physical distance and transfers
+less power out of LP01 in this example. The output LP02 power is 34.4%
+for the 81 µm taper and 3.2% for the 648 µm taper. The curves show two
+of the four modes in the propagation basis.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="model-limits-and-convergence">
+<h2>Model limits and convergence<a class="headerlink" href="#model-limits-and-convergence" title="Link to this heading">#</a></h2>
+<p>The scalar calculation describes spatial modes with a truncated
+forward-propagating basis. Its power balance covers the retained modes.
+Devices where polarization, reflections, absorption, or radiation are
+important require a model that includes those effects. A small or
+vanishing gap also makes the pairwise coupling expression sensitive to
+numerical errors and to the basis chosen within a degeneracy.</p>
+<p>For a quantitative power result, refine the transverse mesh, the ITR
+grid, and the number of retained modes independently. Check the mode
+fields and compare output powers on the same physical taper. A small
+midpoint error controls interpolation of the sampled propagation
+constants. Propagated-power accuracy is assessed separately by convergence.</p>
+</section>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Gonthier, Hénault, Lacroix, Black and Bures compare coupled local modes
+with beam propagation in <a class="reference external" href="https://doi.org/10.1364/JOSAB.8.000416">Mode coupling in nonuniform fibers</a>.</p></li>
+<li><p>Love and colleagues discuss taper-rate and beat-length criteria in
+<a class="reference external" href="https://doi.org/10.1049/ip-j.1991.0060">Tapered single-mode fibres and devices. I. Adiabaticity criteria</a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-section-scaling-and-local-modes">Cross-section scaling and local modes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slice-placement-and-mode-identity">Slice placement and mode identity</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-local-modes-to-coupling">From local modes to coupling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adiabaticity-and-propagated-power">Adiabaticity and propagated power</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-limits-and-convergence">Model limits and convergence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further reading</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

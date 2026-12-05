@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:49.711** total execution time for 4 files **from gallery/extra**:
+**00:24.360** total execution time for 5 files **from gallery/extra**:
 
 .. container::
 
@@ -33,14 +33,17 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_extra_plot_graded_index.py` (``plot_graded_index.py``)
-     - 00:45.327
+     - 00:19.292
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_propagation.py` (``plot_propagation.py``)
-     - 00:04.289
+     - 00:03.143
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extra_plot_local_mode_theory.py` (``plot_local_mode_theory.py``)
+     - 00:01.838
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_taper_angles.py` (``plot_taper_angles.py``)
-     - 00:00.050
+     - 00:00.046
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_profile_sampling.py` (``plot_profile_sampling.py``)
-     - 00:00.045
+     - 00:00.042
      - 0.0

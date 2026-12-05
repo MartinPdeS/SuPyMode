@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting started &#8212; SuPyMode 2.7.0 documentation</title>
+    <title>Getting started &#8212; SuPyMode 2.8.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=9cebf295"></script>
+    <script src="_static/documentation_options.js?v=e9694baa"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.7.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.7.0" />
+  <meta name="docsearch:version" content="2.8.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -162,6 +162,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Theory
   </a>
 </li>
 
@@ -338,6 +345,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="examples.html">
     Examples
   </a>
@@ -468,10 +482,8 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Start</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="guide.html">Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="theory.html">Theoretical background</a></li>
-</ul>
-</details></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/workflow/index.html">Standard workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_01.html">1x1 Coupler</a></li>
@@ -500,6 +512,7 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/extra/index.html">Extra examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_graded_index.html">1x1 Coupler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_profile_sampling.html">Inspect taper sampling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_propagation.html">4x4 Coupler [linear]</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_taper_angles.html">Inspect taper angle</a></li>
@@ -631,7 +644,6 @@ for learning the API.</p>
     <span class="n">cross_section</span><span class="o">=</span><span class="n">cross_section</span><span class="p">,</span>
     <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
     <span class="n">resolution</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span>
-    <span class="n">n_slices</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
     <span class="n">n_modes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
     <span class="n">n_extra_candidates</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
     <span class="n">inverse_taper_ratio_end</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
@@ -663,7 +675,9 @@ for learning the API.</p>
 <code class="docutils literal notranslate"><span class="pre">cross_section.build_mesh(resolution=solver.resolution).plot()</span></code>. To inspect
 mode shapes after solving, use <code class="docutils literal notranslate"><span class="pre">modes.plot_field()</span></code>.</p>
 <p>Continue with <a class="reference internal" href="guide.html"><span class="doc">Choose a workflow</span></a> for transfer matrices, archived modes, and convergence
-studies. If installation or rendering fails, see <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting</span></a>.</p>
+studies. See <a class="reference internal" href="theory.html"><span class="doc">Theory of tapered waveguides</span></a> for an illustrated example that connects the mode
+fields and propagation constants to power transfer. If installation or rendering
+fails, see <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting</span></a>.</p>
 </section>
 </section>
 

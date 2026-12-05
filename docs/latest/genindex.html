@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; SuPyMode 2.7.0 documentation</title>
+    <title>Index &#8212; SuPyMode 2.8.0 documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=9cebf295"></script>
+    <script src="_static/documentation_options.js?v=e9694baa"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.7.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.7.0" />
+  <meta name="docsearch:version" content="2.8.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -159,6 +159,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Theory
   </a>
 </li>
 
@@ -333,6 +340,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="examples.html">
     Examples
   </a>
@@ -497,18 +511,24 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#SuPyMode.ModeSolver.accuracy">accuracy (ModeSolver attribute)</a>
 </li>
+      <li><a href="code.html#SuPyMode.ModeSolver.adaptive_beta_tolerance">adaptive_beta_tolerance (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.adaptive_max_slices">adaptive_max_slices (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.adaptive_min_overlap">adaptive_min_overlap (ModeSolver attribute)</a>
+</li>
       <li><a href="code.html#SuPyMode.CrossSection.add_capillary">add_capillary() (CrossSection method)</a>
 </li>
       <li><a href="code.html#SuPyMode.Taper.add_constant_segment">add_constant_segment() (Taper method)</a>
 </li>
       <li><a href="code.html#SuPyMode.ModeSet.add_coupling_to_t_matrix">add_coupling_to_t_matrix() (ModeSet method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#SuPyMode.Taper.add_end_of_taper_segment">add_end_of_taper_segment() (Taper method)</a>
 </li>
       <li><a href="code.html#SuPyMode.CrossSection.add_fiber">add_fiber() (CrossSection method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#SuPyMode.CrossSection.add_fused_cladding">add_fused_cladding() (CrossSection method)</a>
 </li>
       <li><a href="code.html#SuPyMode.Taper.add_taper_segment">add_taper_segment() (Taper method)</a>
@@ -762,6 +782,8 @@
       <li><a href="code.html#SuPyMode.ModeSet.sample_coupled_mode_operator">sample_coupled_mode_operator() (ModeSet method)</a>
 </li>
       <li><a href="code.html#SuPyMode.ModeSet.save">save() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.slice_algorithm">slice_algorithm (ModeSolver attribute)</a>
 </li>
       <li><a href="code.html#SuPyMode.Taper.smallest_itr">smallest_itr (Taper property)</a>
 </li>

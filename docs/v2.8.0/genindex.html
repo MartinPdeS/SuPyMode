@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; SuPyMode 2.8.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=e7c5c2f8" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=cb7b8a55" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=e9694baa"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.8.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="dark">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="_static/logo.png" class="logo__image only-dark" alt="SuPyMode logo"/>
+    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="SuPyMode logo"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/SuPyMode" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/SuPyMode/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/SuPyMode" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/SuPyMode" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/SuPyMode/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/SuPyMode" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ | <a href="#X"><strong>X</strong></a>
+ | <a href="#Y"><strong>Y</strong></a>
+ | <a href="#Z"><strong>Z</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSolver.accuracy">accuracy (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.adaptive_beta_tolerance">adaptive_beta_tolerance (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.adaptive_max_slices">adaptive_max_slices (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.adaptive_min_overlap">adaptive_min_overlap (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.CrossSection.add_capillary">add_capillary() (CrossSection method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.add_constant_segment">add_constant_segment() (Taper method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.add_coupling_to_t_matrix">add_coupling_to_t_matrix() (ModeSet method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Taper.add_end_of_taper_segment">add_end_of_taper_segment() (Taper method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.CrossSection.add_fiber">add_fiber() (CrossSection method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.CrossSection.add_fused_cladding">add_fused_cladding() (CrossSection method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.add_taper_segment">add_taper_segment() (Taper method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.adiabatic">adiabatic (Taper property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.CrossSection.air_padding_factor">air_padding_factor (CrossSection attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModalTransfer.amplitudes">amplitudes (ModalTransfer attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.auto_label">auto_label (ModeSolver attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.CrossSection.background_index">background_index (CrossSection attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.boundaries">boundaries (ModeSolver attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.CrossSection.build_mesh">build_mesh() (CrossSection method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.by_label">by_label() (ModeSet method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.CrossSection.capillary">capillary (CrossSection attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.CrossSection.cladding">cladding (CrossSection attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.CrossSection.cladding_rotation">cladding_rotation (CrossSection attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.compute_coupling_factor">compute_coupling_factor() (ModeSet method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSet.compute_transmission_matrix">compute_transmission_matrix() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.convergence">convergence() (ModeSolver method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.CrossSection.core_position_scrambling">core_position_scrambling (CrossSection attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.cross_section">cross_section (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.CrossSection">CrossSection (class in SuPyMode)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSolver.debug_mode">debug_mode (ModeSolver attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Taper.distance">distance (Taper property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Taper.evaluate_adiabatic_factor">evaluate_adiabatic_factor() (Taper method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.evaluate_distance_vs_itr">evaluate_distance_vs_itr() (Taper method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSet.export_data">export_data() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.extrapolation_order">extrapolation_order (ModeSolver attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.CrossSection.fibers">fibers (CrossSection attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSet.fundamental_supermodes">fundamental_supermodes (ModeSet property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.CrossSection.gaussian_filter_factor">gaussian_filter_factor (CrossSection attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Propagation.generate_gif">generate_gif() (Propagation method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.get_distance_vs_itr_interpolation">get_distance_vs_itr_interpolation() (Taper method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Propagation.get_field_combination">get_field_combination() (Propagation method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSet.get_fundamental_supermodes">get_fundamental_supermodes() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.get_itr_vs_distance_interpolation">get_itr_vs_distance_interpolation() (Taper method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.get_mode_solver_classification">get_mode_solver_classification() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.get_non_fundamental_supermodes">get_non_fundamental_supermodes() (ModeSet method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.CrossSection.index_scrambling">index_scrambling (CrossSection attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.initial_radius">initial_radius (Taper property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.initialize">initialize() (Taper method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModalTransfer.input_modes">input_modes (ModalTransfer attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.interpret_combination">interpret_combination() (ModeSet method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSolver.inverse_taper_ratio_end">inverse_taper_ratio_end (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.inverse_taper_ratio_start">inverse_taper_ratio_start (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.is_compute_compatible">is_compute_compatible() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.itr_list">itr_list (Taper property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.itr_to_slice">itr_to_slice() (ModeSet method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Taper.label">label (Taper property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.label_supermodes">label_supermodes() (ModeSet method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Taper.last_radius">last_radius (Taper property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.last_z">last_z (Taper property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.load">load() (ModeSet class method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Propagation.modal_power">modal_power (Propagation property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModalTransfer">ModalTransfer (class in SuPyMode)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSet.model_parameters">model_parameters (ModeSet attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet">ModeSet (class in SuPyMode)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver">ModeSolver (class in SuPyMode)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSolver.n_extra_candidates">n_extra_candidates (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.n_modes">n_modes (ModeSolver attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Taper.n_point">n_point (Taper property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.n_slices">n_slices (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.non_fundamental_supermodes">non_fundamental_supermodes (ModeSet property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModalTransfer.output_modes">output_modes (ModalTransfer attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Propagation.plot">plot() (Propagation method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Propagation.plot_power">plot_power() (Propagation method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModalTransfer.power">power (ModalTransfer property)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Propagation.power_for">power_for() (Propagation method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.propagate">propagate() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Propagation">Propagation (class in SuPyMode)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Taper.radius">radius (Taper property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.remove_duplicate_combination">remove_duplicate_combination() (ModeSet method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSet.reset_labels">reset_labels() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.resolution">resolution (ModeSolver attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSet.sample_coupled_mode_operator">sample_coupled_mode_operator() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.save">save() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.slice_algorithm">slice_algorithm (ModeSolver attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.smallest_itr">smallest_itr (Taper property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSolver.solve">solve() (ModeSolver method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSet.solve_settings">solve_settings (ModeSet attribute)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.sort_modes">sort_modes() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.sort_modes_by_beta">sort_modes_by_beta() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.sort_modes_by_solver_and_beta">sort_modes_by_solver_and_beta() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.symmetric">symmetric (Taper property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Taper">Taper (class in SuPyMode)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.taper_angle">taper_angle (Taper property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.Taper.total_length">total_length (Taper property)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Propagation.total_power">total_power (Propagation property)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.tracking_overlaps">tracking_overlaps() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.transfer_matrix">transfer_matrix() (ModeSet method)</a>
+</li>
+      <li><a href="code.html#SuPyMode.ModeSet.transmission_matrix">transmission_matrix (ModeSet property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSolver.wavelength">wavelength (ModeSolver attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.ModeSet.weak_mode_matches">weak_mode_matches (ModeSet property)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="X">X</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.CrossSection.x_bounds">x_bounds (CrossSection attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Y">Y</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.CrossSection.y_bounds">y_bounds (CrossSection attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Z">Z</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#SuPyMode.Propagation.z_to_itr">z_to_itr() (Propagation method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

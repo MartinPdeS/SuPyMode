@@ -151,7 +151,7 @@ Field computation: :math:`E_{i,j}`
 
 
 .. image-sg:: /gallery/extra/images/sphx_glr_plot_graded_index_001.png
-   :alt: $LP01$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP41_a$ slice: 0  itr: 1.000, $LP01$ slice: 473  itr: 0.099, $LP21_a$ slice: 473  itr: 0.099, $LP02$ slice: 473  itr: 0.099, $LP41_a$ slice: 473  itr: 0.099
+   :alt: $LP01$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP41_a$ slice: 0  itr: 1.000, $LP01$ slice: 64  itr: 0.100, $LP21_a$ slice: 64  itr: 0.100, $LP02$ slice: 64  itr: 0.100, $LP41_a$ slice: 64  itr: 0.100
    :srcset: /gallery/extra/images/sphx_glr_plot_graded_index_001.png
    :class: sphx-glr-single-img
 
@@ -232,7 +232,7 @@ Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 45.327 seconds)
+   **Total running time of the script:** (0 minutes 19.292 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_plot_graded_index.py:

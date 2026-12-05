@@ -44,6 +44,7 @@ Check convergence before interpreting coupling or propagation. See :doc:`theory`
 
    Start <getting_started>
    Guide <guide>
+   Theory <theory>
    Examples <examples>
    API <code>
    Resources <resources>

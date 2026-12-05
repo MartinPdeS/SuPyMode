@@ -172,7 +172,7 @@ Field computation: :math:`E_{i,j}`
 
 
 .. image-sg:: /gallery/workflow/images/sphx_glr_plot_workflow_04_001.png
-   :alt: $LP01$ slice: 0  itr: 1.000, $LP11_b$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP01$ slice: 499  itr: 0.050, $LP11_b$ slice: 499  itr: 0.050, $LP21_a$ slice: 499  itr: 0.050, $LP02$ slice: 499  itr: 0.050
+   :alt: $LP01$ slice: 0  itr: 1.000, $LP11_b$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP01$ slice: 121  itr: 0.050, $LP11_b$ slice: 121  itr: 0.050, $LP21_a$ slice: 121  itr: 0.050, $LP02$ slice: 121  itr: 0.050
    :srcset: /gallery/workflow/images/sphx_glr_plot_workflow_04_001.png
    :class: sphx-glr-single-img
 
@@ -253,7 +253,7 @@ Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.709 seconds)
+   **Total running time of the script:** (0 minutes 4.980 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_workflow_04.py:

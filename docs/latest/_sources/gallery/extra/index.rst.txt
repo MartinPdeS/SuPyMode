@@ -34,6 +34,23 @@ Extra examples
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Follow a four-mode calculation at 1550 nm from transverse fields to propagated power. Two tapers reach the same final radius over different lengths, so both can reuse one transverse mode solve.">
+
+.. only:: html
+
+  .. image:: /gallery/extra/images/thumb/sphx_glr_plot_local_mode_theory_thumb.png
+    :alt:
+
+  :doc:`/gallery/extra/plot_local_mode_theory`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Local modes and power transfer in a taper</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Compare two sampling densities of the same taper. A coarse grid is useful for exploration; increase the sampling and check convergence before using a profile in a propagation calculation.">
 
 .. only:: html
@@ -94,6 +111,7 @@ Extra examples
    :hidden:
 
    /gallery/extra/plot_graded_index
+   /gallery/extra/plot_local_mode_theory
    /gallery/extra/plot_profile_sampling
    /gallery/extra/plot_propagation
    /gallery/extra/plot_taper_angles

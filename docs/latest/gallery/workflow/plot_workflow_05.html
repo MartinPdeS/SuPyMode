@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>5x5 Coupler &#8212; SuPyMode 2.7.0 documentation</title>
+    <title>5x5 Coupler &#8212; SuPyMode 2.8.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=9cebf295"></script>
+    <script src="../../_static/documentation_options.js?v=e9694baa"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.7.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.7.0" />
+  <meta name="docsearch:version" content="2.8.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -163,6 +163,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../guide.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../theory.html">
+    Theory
   </a>
 </li>
 
@@ -338,6 +345,13 @@
 </li>
 
 
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../theory.html">
+    Theory
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../../examples.html">
     Examples
@@ -493,6 +507,7 @@
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Extra examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../extra/plot_graded_index.html">1x1 Coupler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extra/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extra/plot_profile_sampling.html">Inspect taper sampling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extra/plot_propagation.html">4x4 Coupler [linear]</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extra/plot_taper_angles.html">Inspect taper angle</a></li>
@@ -670,7 +685,7 @@ to download the full example code.</p>
 <h2>Field computation: <span class="math notranslate nohighlight">\(E_{i,j}\)</span><a class="headerlink" href="#field-computation-e-i-j" title="Link to this heading">#</a></h2>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">_</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.ModeSet" title="SuPyMode.ModeSet"><span class="n">modes</span></a><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">plot_type</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">field</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">itr_list</span><span class="o">=</span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_workflow_05_001.png" srcset="../../_images/sphx_glr_plot_workflow_05_001.png" alt="$LP01$ slice: 0  itr: 1.000, $LP11_b$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP01$ slice: 499  itr: 0.100, $LP11_b$ slice: 499  itr: 0.100, $LP21_a$ slice: 499  itr: 0.100, $LP02$ slice: 499  itr: 0.100" class = "sphx-glr-single-img"/></section>
+<img src="../../_images/sphx_glr_plot_workflow_05_001.png" srcset="../../_images/sphx_glr_plot_workflow_05_001.png" alt="$LP01$ slice: 0  itr: 1.000, $LP11_b$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP01$ slice: 61  itr: 0.100, $LP11_b$ slice: 61  itr: 0.100, $LP21_a$ slice: 61  itr: 0.100, $LP02$ slice: 61  itr: 0.100" class = "sphx-glr-single-img"/></section>
 <section id="effective-index-n-eff-i-j">
 <h2>Effective index: <span class="math notranslate nohighlight">\(n^{eff}_{i,j}\)</span><a class="headerlink" href="#effective-index-n-eff-i-j" title="Link to this heading">#</a></h2>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">_</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.ModeSet" title="SuPyMode.ModeSet"><span class="n">modes</span></a><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">plot_type</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">index</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
@@ -687,7 +702,7 @@ to download the full example code.</p>
 </span><span class="w">
 </span><span class="c1"># -</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_workflow_05_004.png" srcset="../../_images/sphx_glr_plot_workflow_05_004.png" alt="plot workflow 05" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 13.825 seconds)</p>
+<img src="../../_images/sphx_glr_plot_workflow_05_004.png" srcset="../../_images/sphx_glr_plot_workflow_05_004.png" alt="plot workflow 05" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.405 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-workflow-plot-workflow-05-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/dedaa2ecba7ea4d82db341522e98f987/plot_workflow_05.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_workflow_05.ipynb</span></code></a></p>
