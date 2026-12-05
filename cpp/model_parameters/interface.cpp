@@ -131,6 +131,17 @@ PYBIND11_MODULE(model_parameters, module) {
             )pbdoc"
         )
         .def(
+            "initialize_grid",
+            [](ModelParameters& self, pybind11::object wavelength, pybind11::object itr) {
+                auto ratios = pybind11::array_t<double, pybind11::array::c_style | pybind11::array::forcecast>::ensure(
+                    numerical_input(itr, "", "itr", 1, true));
+                self.initialize_grid(numerical_input(wavelength, "meter", "wavelength", 0, true).cast<double>(),
+                    Eigen::Map<const Eigen::VectorXd>(ratios.data(), ratios.size()));
+            },
+            pybind11::arg("wavelength"), pybind11::arg("itr"),
+            "Initialize on an explicit monotonic inverse taper ratio grid."
+        )
+        .def(
             "initialize",
             [](ModelParameters& self, pybind11::object wavelength, pybind11::object itr_initial,
                 pybind11::object itr_final, size_t n_step) {

@@ -32,7 +32,7 @@ class EigenSolver
         size_t n_sorted_mode;
         Boundaries boundaries;
 
-        size_t iteration;
+        size_t iteration = 0;
         size_t mode_number = 0;
         size_t solver_number = 0;
 
@@ -160,6 +160,11 @@ class EigenSolver
      * \param alpha The alpha parameter for the eigenvalue problem.
      */
     void loop_over_itr(double guess_index, bool auto_label);
+    std::tuple<Eigen::MatrixXd, Eigen::VectorXd> probe_slice(double itr, double guess_index);
+    void finish_adaptive(const ModelParameters& parameters, std::vector<Eigen::MatrixXd> fields,
+                         const Eigen::MatrixXd& eigenvalues, const Eigen::MatrixXd& overlaps,
+                         bool auto_label);
+    void finalize_modes(bool auto_label);
 
     /**
      * \brief Sorts the modes based on the last propagation constant.

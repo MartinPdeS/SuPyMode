@@ -64,6 +64,8 @@ public:
 public:
     void init();
 
+    void initialize_grid(double wavelength, const Eigen::VectorXd& ratios);
+
     void initialize(
         const double wavelength,
         const double itr_initial,

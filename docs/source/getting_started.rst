@@ -68,7 +68,6 @@ for learning the API.
        cross_section=cross_section,
        wavelength=1550 * ureg.nanometer,
        resolution=40,
-       n_slices=50,
        n_modes=2,
        n_extra_candidates=2,
        inverse_taper_ratio_end=0.8,

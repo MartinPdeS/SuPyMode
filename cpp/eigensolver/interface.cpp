@@ -238,6 +238,8 @@ PYBIND11_MODULE(eigensolver, module)
                 If boundary conditions are not recognized or parameters are invalid.
         )pbdoc"
     )
+    .def("_probe_slice", &EigenSolver::probe_slice)
+    .def("_finish_adaptive", &EigenSolver::finish_adaptive)
     .def(
         "loop_over_itr",
         &EigenSolver::loop_over_itr,

@@ -1,9 +1,11 @@
 """Public mode solver and one-parameter refinement studies."""
 
-from dataclasses import dataclass, replace
-from typing import Sequence
+from dataclasses import dataclass, field, replace
+from typing import Literal, Sequence
+import numpy
 from PyFinitDiff import BoundaryValue
 from PyFinitDiff.finite_difference_2D import Boundaries
+from SuPyMode._adaptive import solve_adaptive
 from SuPyMode._solver import _EigenmodeSolver
 from SuPyMode.cross_section import CrossSection
 from SuPyMode.modes import ModeSet
@@ -69,8 +71,21 @@ class ModeSolver:
         Number of retained modes per boundary solve.
     n_extra_candidates : int, optional
         Additional eigenvectors available for tracking at each slice.
+    slice_algorithm : {"adaptive", "linear"}, optional
+        Refine intervals with large midpoint errors or weak mode continuity.
+        Use "linear" for a uniform inverse taper ratio grid.
     n_slices : int, optional
-        Number of inverse taper ratio samples.
+        Initial slice count for adaptive sampling, or exact slice count for
+        linear sampling. Defaults to 9 for adaptive and 500 for linear.
+    adaptive_beta_tolerance : Quantity, optional
+        Maximum midpoint interpolation error in propagation constants and
+        same-sector propagation constant gaps. Defaults to 50 inverse metres.
+    adaptive_min_overlap : float, optional
+        Minimum field or near-degenerate subspace overlap, default 0.99.
+    adaptive_max_slices : int, optional
+        Maximum distinct coordinates evaluated per boundary, including discarded
+        midpoint probes. Defaults to at least 257, with enough probes to check
+        each initial interval once.
     inverse_taper_ratio_start, inverse_taper_ratio_end : float, optional
         Distinct positive inverse taper ratios defining the sweep.
     accuracy, extrapolation_order : int, optional
@@ -87,7 +102,11 @@ class ModeSolver:
     resolution: int
     n_modes: int = 4
     n_extra_candidates: int = 4
-    n_slices: int = 500
+    slice_algorithm: Literal["adaptive", "linear"] = "adaptive"
+    n_slices: int | None = None
+    adaptive_beta_tolerance: Quantity = field(default_factory=lambda: 50 / ureg.meter)
+    adaptive_min_overlap: float = 0.99
+    adaptive_max_slices: int | None = None
     inverse_taper_ratio_start: float = 1.0
     inverse_taper_ratio_end: float = 0.05
     accuracy: int = 2
@@ -119,6 +138,15 @@ class ModeSolver:
         if not boundaries or any(not isinstance(boundary, Boundaries) for boundary in boundaries):
             raise ValueError("Supply at least one valid boundary condition.")
         object.__setattr__(self, "boundaries", boundaries)
+        if self.slice_algorithm not in ("adaptive", "linear"):
+            raise ValueError("slice_algorithm must be 'linear' or 'adaptive'.")
+        if self.n_slices is None:
+            object.__setattr__(self, "n_slices", 9 if self.slice_algorithm == "adaptive" else 500)
+        if self.slice_algorithm == "adaptive":
+            validate_quantity(self.adaptive_beta_tolerance, unit="1 / meter", name="adaptive_beta_tolerance", registry=ureg, shape=(), positive=True)
+            validate_annotation(self.adaptive_min_overlap, annotation=NoUnit[Scalar, Finite, Positive], name="adaptive_min_overlap")
+            if self.adaptive_min_overlap > 1:
+                raise ValueError("adaptive_min_overlap must be at most one.")
         for name, minimum in (
             ("resolution", 2),
             ("n_slices", 2),
@@ -129,48 +157,86 @@ class ModeSolver:
             if type(value) is not int or value < minimum:
                 raise ValueError(f"{name} must be an integer of at least {minimum}.")
 
+        if self.slice_algorithm == "adaptive" and self.adaptive_max_slices is not None and (type(self.adaptive_max_slices) is not int or self.adaptive_max_slices < self.n_slices):
+            raise ValueError("adaptive_max_slices must be an integer at least as large as n_slices.")
+
     def solve(self) -> ModeSet:
         """Solve on a fresh mesh and return the tracked modes."""
         geometry = self.cross_section.build_mesh(resolution=self.resolution)
-        native = _EigenmodeSolver(
-            mesh=geometry.mesh,
-            x=geometry.coordinate_system.x_vector * ureg.meter,
-            y=geometry.coordinate_system.y_vector * ureg.meter,
-            tolerance=1e-20,
-            max_iteration=5000,
-            accuracy=self.accuracy,
-            debug_mode=self.debug_mode,
-            extrapolation_order=self.extrapolation_order,
-        )
-        native.initialize_modes(
-            wavelength=self.wavelength,
-            n_step=self.n_slices,
-            itr_initial=self.inverse_taper_ratio_start,
-            itr_final=self.inverse_taper_ratio_end,
-        )
-        for boundary in self.boundaries:
-            native.add_modes(
-                n_sorted_mode=self.n_modes,
-                n_added_mode=self.n_extra_candidates,
-                boundaries=boundary,
+
+        def create_solver():
+            """Set up the transverse grid for a native eigensolver."""
+            native = _EigenmodeSolver(
+                mesh=geometry.mesh,
+                x=geometry.coordinate_system.x_vector * ureg.meter,
+                y=geometry.coordinate_system.y_vector * ureg.meter,
+                tolerance=1e-20,
+                max_iteration=5000,
+                accuracy=self.accuracy,
+                debug_mode=self.debug_mode,
+                extrapolation_order=self.extrapolation_order,
+            )
+            native.initialize_modes(
+                wavelength=self.wavelength,
+                n_step=self.n_slices,
+                itr_initial=self.inverse_taper_ratio_start,
+                itr_final=self.inverse_taper_ratio_end,
+            )
+            return native
+
+        if self.slice_algorithm == "linear":
+            native = create_solver()
+            for boundary in self.boundaries:
+                native.add_modes(
+                    n_sorted_mode=self.n_modes,
+                    n_added_mode=self.n_extra_candidates,
+                    boundaries=boundary,
+                    auto_label=self.auto_label,
+                )
+            result = native.mode_set
+            result.solve_settings["eigensolver_calls"] = self.n_slices * len(self.boundaries)
+        else:
+            solvers = []
+            grid = numpy.linspace(self.inverse_taper_ratio_start, self.inverse_taper_ratio_end, self.n_slices)
+            for boundary in self.boundaries:
+                native = create_solver()
+                native.prepare_boundary(boundaries=boundary, n_modes=self.n_modes, n_candidates=self.n_modes + self.n_extra_candidates)
+                solvers.append(native)
+            max_slices = self.adaptive_max_slices if self.adaptive_max_slices is not None else max(257, 2 * self.n_slices - 1)
+            result = solve_adaptive(
+                solvers=solvers,
+                wavelength=self.wavelength,
+                seed_grid=grid,
+                n_modes=self.n_modes,
+                beta_tolerance=self.adaptive_beta_tolerance.m_as("1 / meter"),
+                min_overlap=self.adaptive_min_overlap,
+                max_slices=max_slices,
                 auto_label=self.auto_label,
             )
-        result = native.mode_set
-        result.solve_settings = {
-            "resolution": self.resolution,
-            "n_slices": self.n_slices,
-            "n_modes": self.n_modes,
-            "n_extra_candidates": self.n_extra_candidates,
-            "accuracy": self.accuracy,
-            "extrapolation_order": self.extrapolation_order,
-            "auto_label": self.auto_label,
-            "eigenvalue_tolerance": 1e-20,
-            "maximum_eigenvalue_iterations": 5000,
-            "inverse_taper_ratio_start": self.inverse_taper_ratio_start,
-            "inverse_taper_ratio_end": self.inverse_taper_ratio_end,
-            "core_position_scrambling": self.cross_section.core_position_scrambling,
-            "index_scrambling": self.cross_section.index_scrambling,
-        }
+            result.solve_settings.update(
+                adaptive_beta_tolerance_per_meter=self.adaptive_beta_tolerance.m_as("1 / meter"),
+                adaptive_min_overlap=self.adaptive_min_overlap,
+                adaptive_max_slices=max_slices,
+            )
+        result.solve_settings.update(
+            {
+                "resolution": self.resolution,
+                "n_slices": self.n_slices,
+                "retained_slices": len(result.model_parameters.itr_list),
+                "slice_algorithm": self.slice_algorithm,
+                "n_modes": self.n_modes,
+                "n_extra_candidates": self.n_extra_candidates,
+                "accuracy": self.accuracy,
+                "extrapolation_order": self.extrapolation_order,
+                "auto_label": self.auto_label,
+                "eigenvalue_tolerance": 1e-20,
+                "maximum_eigenvalue_iterations": 5000,
+                "inverse_taper_ratio_start": self.inverse_taper_ratio_start,
+                "inverse_taper_ratio_end": self.inverse_taper_ratio_end,
+                "core_position_scrambling": self.cross_section.core_position_scrambling,
+                "index_scrambling": self.cross_section.index_scrambling,
+            }
+        )
         return result
 
     def convergence(

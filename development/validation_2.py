@@ -46,7 +46,7 @@ solver = ModeSolver(
         fibers=fiber_list, x_bounds=DomainAlignment.RIGHT, y_bounds=DomainAlignment.BOTTOM,
     ),
     wavelength=wavelength, boundaries=boundaries, resolution=150,
-    n_modes=6, n_extra_candidates=10, n_slices=400,
+    n_modes=6, n_extra_candidates=10, slice_algorithm="linear", n_slices=400,
     inverse_taper_ratio_end=0.3,
 )
 modes = solver.solve()

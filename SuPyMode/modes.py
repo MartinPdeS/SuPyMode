@@ -407,13 +407,11 @@ class ModeSet(ModeSetPlots):
         Returns
         -------
         numpy.ndarray
-            Coupling factor in inverse metres along the coupler.
+            Coupling factor in inverse metres for an inverse taper ratio ramp linear in distance.
         """
-        dx = coupler_length.m_as("meter") / (self.model_parameters.n_slice)
-
-        ditr = numpy.gradient(numpy.log(self.model_parameters.itr_list), axis=0)
-
-        return ditr / dx
+        ratios = numpy.asarray(self.model_parameters.itr_list)
+        distance = (ratios - ratios[0]) / (ratios[-1] - ratios[0]) * coupler_length.m_as("meter")
+        return numpy.gradient(numpy.log(ratios), distance)
 
     def sample_coupled_mode_operator(
         self, *, taper: Taper, add_coupling: bool = True

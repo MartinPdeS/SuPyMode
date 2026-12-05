@@ -32,6 +32,7 @@ def test_weak_mode_matches_identify_returned_modes():
         ],
         n_modes=2,
         n_extra_candidates=2,
+        slice_algorithm="linear",
         n_slices=3,
         inverse_taper_ratio_end=0.6,
         debug_mode=0,

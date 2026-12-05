@@ -76,6 +76,7 @@ def test_symmetry(
     kwargs = dict(
         wavelength=wavelength,
         resolution=resolution,
+        slice_algorithm="linear",
         n_slices=10,
         inverse_taper_ratio_end=0.9,
         debug_mode=2,

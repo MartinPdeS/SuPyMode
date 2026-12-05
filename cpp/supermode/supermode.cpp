@@ -190,46 +190,16 @@ Eigen::VectorXd SuperMode::get_field_interpolation(const double itr) const {
         throw std::runtime_error("Cannot interpolate a field with incomplete model data.");
     }
 
-    // Create an output array to hold the interpolated field data
-    Eigen::VectorXd interpolated_field(field_size);
+    const auto& ratios = model_parameters.itr_list;
+    Eigen::Index right = 0;
+    const bool ascending = ratios[0] < ratios[ratios.size() - 1];
+    while (right < ratios.size() && (ascending ? ratios[right] < itr : ratios[right] > itr))
+        ++right;
+    if (right == 0)
+        return fields.col(0);
+    if (right == ratios.size())
+        return fields.col(right - 1);
 
-    // Map the output array to an Eigen matrix for easier manipulation
-    Eigen::Map<Eigen::MatrixXd> interpolated_field_map(
-        interpolated_field.data(),
-        model_parameters.nx,
-        model_parameters.ny
-
-    );
-
-    // Perform linear interpolation for each point in the field
-    for (size_t i = 0; i < model_parameters.nx; ++i) {
-        for (size_t j = 0; j < model_parameters.ny; ++j) {
-            // Find the two slices that bracket the desired iteration value
-            size_t slice_0 = 0;
-            while (slice_0 + 1 < n_slice && model_parameters.itr_list[slice_0 + 1] < itr) {
-                ++slice_0;
-            }
-            // At the final sample there is no slice to the right.  Reuse the
-            // endpoint so an exact (or out-of-range) query cannot read past
-            // the fields and iteration arrays.
-            const size_t slice_1 = std::min(slice_0 + 1, n_slice - 1);
-
-            // Get the field values at the two slices
-            double field_0 = this->fields(i + j * model_parameters.nx, slice_0);
-            double field_1 = this->fields(i + j * model_parameters.nx, slice_1);
-
-            // Get the iteration values at the two slices
-            double itr_0 = model_parameters.itr_list[slice_0];
-            double itr_1 = model_parameters.itr_list[slice_1];
-
-            // Perform linear interpolation
-            if (itr_1 != itr_0) {
-                interpolated_field_map(i, j) = field_0 + (field_1 - field_0) * (itr - itr_0) / (itr_1 - itr_0);
-            } else {
-                interpolated_field_map(i, j) = field_0; // or field_1, they are the same in this case
-            }
-        }
-    }
-
-    return interpolated_field;
+    const double fraction = (itr - ratios[right - 1]) / (ratios[right] - ratios[right - 1]);
+    return fields.col(right - 1) + fraction * (fields.col(right) - fields.col(right - 1));
 }

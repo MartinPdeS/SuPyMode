@@ -96,14 +96,10 @@ def load_modes(*, mode_set_type, filename: Path | str):
             dx=ureg.Quantity(metadata["dx_meter"], "meter"),
             dy=ureg.Quantity(metadata["dy_meter"], "meter"),
         )
-        parameters.initialize(
+        parameters.initialize_grid(
             wavelength=ureg.Quantity(metadata["wavelength_meter"], "meter"),
-            itr_initial=float(ratios[0]),
-            itr_final=float(ratios[-1]),
-            n_step=ratios.size,
+            itr=ratios,
         )
-        if not numpy.array_equal(parameters.itr_list, ratios):
-            raise ValueError("The archive requires a uniform inverse taper ratio grid.")
         mode_set = mode_set_type(model_parameters=parameters, solve_settings=metadata["solve_settings"])
         for index, channel in enumerate(metadata["modes"]):
             if type(channel["solver_number"]) is not int or channel["solver_number"] < 0:

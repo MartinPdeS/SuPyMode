@@ -184,6 +184,19 @@ class _EigenmodeSolver(EIGENSOLVER):
         None
             This method updates the solver's internal state but does not return any value.
         """
+        self.prepare_boundary(
+            boundaries=boundaries,
+            n_modes=n_sorted_mode,
+            n_candidates=n_sorted_mode + n_added_mode,
+        )
+        self.loop_over_itr(guess_index=index_guess, auto_label=auto_label)
+
+        self.collect_modes(mode_set=self.mode_set, n_modes=n_sorted_mode)
+
+    def prepare_boundary(
+        self, *, boundaries: Boundaries, n_modes: int, n_candidates: int
+    ) -> None:
+        """Build the finite-difference operator for a boundary sector."""
         finit_difference_array = self.get_finit_difference_array(
             boundaries=boundaries,
         )
@@ -200,15 +213,17 @@ class _EigenmodeSolver(EIGENSOLVER):
         self.initialize(
             model_parameters=self.model_parameters,
             finit_matrix=finit_difference_array.T,
-            n_computed_mode=n_sorted_mode + n_added_mode,
-            n_sorted_mode=n_sorted_mode,
+            n_computed_mode=n_candidates,
+            n_sorted_mode=n_modes,
         )
 
-        self.loop_over_itr(guess_index=index_guess, auto_label=auto_label)
-
-        solved_modes = [self.get_sorted_mode(binding_number) for binding_number in range(n_sorted_mode)]
+    def collect_modes(self, *, mode_set: ModeSet, n_modes: int) -> None:
+        """Attach the solved modes and their native tracking diagnostics."""
+        solved_modes = [
+            self.get_sorted_mode(binding_number) for binding_number in range(n_modes)
+        ]
         inverse_taper_ratios = self.model_parameters.itr_list
-        self.mode_set._weak_mode_matches.extend(
+        mode_set._weak_mode_matches.extend(
             WeakModeMatch(
                 slice_index=slice_index,
                 inverse_taper_ratio=float(inverse_taper_ratios[slice_index]),
@@ -217,5 +232,5 @@ class _EigenmodeSolver(EIGENSOLVER):
             )
             for slice_index, mode_index, overlap in self._weak_mode_matches
         )
-        self.mode_set.supermodes.extend(solved_modes)
-        self.mode_set._transmission_matrix = None
+        mode_set.supermodes.extend(solved_modes)
+        mode_set._transmission_matrix = None

@@ -54,17 +54,22 @@ void ModelParameters::initialize(
     const double itr_final,
     const size_t n_slice
 ) {
-    this->n_slice = n_slice;
-    this->wavelength = wavelength;
-    this->wavenumber = 2 * PI / wavelength;
-    this->itr_list = Eigen::VectorXd::LinSpaced(n_slice, itr_initial, itr_final);
-
-    this->ditr = std::abs(itr_list[1] - itr_list[0]);
-    this->init();
-    this->compute_scaled_parameters();
-
-
+    if (n_slice < 2)
+        throw pybind11::value_error("The inverse taper ratio grid needs at least two slices.");
+    initialize_grid(wavelength, Eigen::VectorXd::LinSpaced(n_slice, itr_initial, itr_final));
 }
 
-
-// -
+void ModelParameters::initialize_grid(double wavelength, const Eigen::VectorXd& ratios) {
+    if (ratios.size() < 2 || !ratios.allFinite() || (ratios.array() <= 0).any())
+        throw pybind11::value_error("The inverse taper ratio grid needs at least two positive finite slices.");
+    const auto steps = ratios.tail(ratios.size() - 1) - ratios.head(ratios.size() - 1);
+    if (!(steps.array() > 0).all() && !(steps.array() < 0).all())
+        throw pybind11::value_error("The inverse taper ratio grid must be strictly monotonic.");
+    this->n_slice = ratios.size();
+    this->wavelength = wavelength;
+    this->wavenumber = 2 * PI / wavelength;
+    this->itr_list = ratios;
+    this->ditr = std::abs(ratios[1] - ratios[0]);
+    this->init();
+    this->compute_scaled_parameters();
+}

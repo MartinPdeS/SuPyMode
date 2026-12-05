@@ -19,8 +19,6 @@ void EigenSolver::initialize(
         finit_difference_triplets_py.request().shape[1]
     );
 
-    this->generate_mode_set();
-
     this->compute_laplacian();
 
 }
@@ -98,8 +96,6 @@ std::tuple<Eigen::MatrixXd, Eigen::VectorXd> EigenSolver::compute_eigen_solution
     Eigen::MatrixXd eigen_vectors = eigs.eigenvectors().real();
     Eigen::VectorXd eigen_values = eigs.eigenvalues().real();
 
-    this->sort_eigen_decomposition(eigen_vectors, eigen_values);
-
     return std::make_tuple(eigen_vectors, eigen_values);
 }
 
@@ -138,9 +134,6 @@ void EigenSolver::populate_sorted_supermodes(size_t slice, Eigen::MatrixXd &eige
         mode.eigen_value[slice] = eigen_values[mode.mode_number];
 
         mode.fields.col(slice) << eigen_vectors.col(mode.mode_number);
-
-        mode.betas[slice] = sqrt( abs(mode.eigen_value[slice]) ) / this->model_parameters.itr_list[slice];
-        mode.index[slice] = mode.betas[slice] / this->model_parameters.wavenumber;
     }
 }
 
@@ -151,12 +144,16 @@ void EigenSolver::loop_over_itr(const double guess_index, bool auto_label)
     if (this->model_parameters.debug_mode > 0)
         std::cout << "Starting iterative eigenvalue computation with extrapolation order: " << this->extrapolation_order << ", alpha: " << alpha << std::endl;
 
-    this->iteration = 0;
-    weak_mode_matches.clear();
+    this->reset_solver();
+    this->generate_mode_set();
 
     Eigen::MatrixXd eigen_vectors;
     Eigen::VectorXd eigen_values;
 
+    const auto& ratios = model_parameters.itr_list;
+    const bool uniform = ratios.isApprox(
+        Eigen::VectorXd::LinSpaced(ratios.size(), ratios[0], ratios[ratios.size() - 1]), 1e-12
+    );
     Extrapolator extrapolator = Extrapolator(
         this->model_parameters.ditr,
         this->extrapolation_order
@@ -177,6 +174,7 @@ void EigenSolver::loop_over_itr(const double guess_index, bool auto_label)
         k_taper = this->model_parameters.wavenumber * this->model_parameters.itr_list[slice];
 
         std::tie(eigen_vectors, eigen_values) = this->compute_eigen_solution(alpha);
+        this->sort_eigen_decomposition(eigen_vectors, eigen_values);
 
         if (this->model_parameters.debug_mode > 0)
         {
@@ -190,11 +188,66 @@ void EigenSolver::loop_over_itr(const double guess_index, bool auto_label)
 
         alpha_vector.insert(alpha_vector.begin(), eigen_values[0]);
 
-        alpha = extrapolator.extrapolate_next(alpha_vector);
+        if (uniform) {
+            alpha = extrapolator.extrapolate_next(alpha_vector);
+        } else {
+            alpha = eigen_values[0];
+            if (slice > 0 && slice + 1 < model_parameters.n_slice) {
+                const double step_ratio = (ratios[slice + 1] - ratios[slice]) / (ratios[slice] - ratios[slice - 1]);
+                alpha += step_ratio * (alpha_vector[0] - alpha_vector[1]);
+            }
+        }
 
         this->iteration++;
     }
 
+    finalize_modes(auto_label);
+}
+
+std::tuple<Eigen::MatrixXd, Eigen::VectorXd> EigenSolver::probe_slice(double itr, double guess_index)
+{
+    k_taper = model_parameters.wavenumber * itr;
+    const double index = guess_index > 0.0 ? guess_index : compute_max_index();
+    return compute_eigen_solution(-std::pow(k_taper * index, 2));
+}
+
+void EigenSolver::finish_adaptive(const ModelParameters& parameters, std::vector<Eigen::MatrixXd> fields,
+                                 const Eigen::MatrixXd& eigenvalues, const Eigen::MatrixXd& overlaps,
+                                 bool auto_label)
+{
+    const auto count = static_cast<Eigen::Index>(n_sorted_mode);
+    const auto slices = static_cast<Eigen::Index>(parameters.n_slice);
+    const auto points = static_cast<Eigen::Index>(parameters.nx * parameters.ny);
+    if (fields.size() != n_sorted_mode || eigenvalues.rows() != count ||
+        eigenvalues.cols() != slices || overlaps.rows() != count || overlaps.cols() != slices)
+        throw pybind11::value_error("Adaptive solutions must match the solved basis and slice grid.");
+
+    model_parameters = parameters;
+    sorted_supermodes.clear();
+    weak_mode_matches.clear();
+    sorted_supermodes.reserve(n_sorted_mode);
+    for (Eigen::Index mode = 0; mode < count; ++mode) {
+        if (fields[mode].rows() != points || fields[mode].cols() != slices)
+            throw pybind11::value_error("Adaptive field samples must match the model grid.");
+        auto& result = sorted_supermodes.emplace_back();
+        result.mode_number = mode;
+        result.fields = std::move(fields[mode]);
+        result.eigen_value = eigenvalues.row(mode).transpose();
+        result.model_parameters = model_parameters;
+        result.boundaries = boundaries;
+        for (Eigen::Index slice = 1; slice < slices; ++slice)
+            if (overlaps(mode, slice) < 0.5)
+                weak_mode_matches.emplace_back(slice, mode, overlaps(mode, slice));
+    }
+    finalize_modes(auto_label);
+}
+
+void EigenSolver::finalize_modes(bool auto_label)
+{
+    for (auto& mode : sorted_supermodes) {
+        mode.betas = mode.eigen_value.cwiseAbs().cwiseSqrt().cwiseQuotient(model_parameters.itr_list);
+        mode.index = mode.betas / model_parameters.wavenumber;
+    }
     this->sort_mode_per_last_propagation_constant();
 
     this->normalize_mode_field();
