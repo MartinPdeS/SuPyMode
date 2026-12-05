@@ -33,11 +33,6 @@ modal results to a physical propagation length.
 
       Read the model and its assumptions.
 
-.. toctree::
-   :hidden:
-
-   theory
-
 Sampling the taper
 ------------------
 

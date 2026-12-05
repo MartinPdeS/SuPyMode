@@ -100,4 +100,6 @@ To inspect the mesh before solving, use
 mode shapes after solving, use ``modes.plot_field()``.
 
 Continue with :doc:`guide` for transfer matrices, archived modes, and convergence
-studies. If installation or rendering fails, see :doc:`troubleshooting`.
+studies. See :doc:`theory` for an illustrated example that connects the mode
+fields and propagation constants to power transfer. If installation or rendering
+fails, see :doc:`troubleshooting`.
