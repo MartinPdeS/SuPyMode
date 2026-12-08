@@ -1,5 +1,9 @@
-SuPyMode documentation
-======================
+.. title:: SuPyMode
+
+.. image:: _static/logo.png
+   :alt: SuPyMode — Optical supermode simulations
+   :align: center
+   :width: 520px
 
 Model optical supermodes in tapered fiber components. Build a cross-section, solve the modes along a taper, and inspect effective indices, coupling and propagation.
 
