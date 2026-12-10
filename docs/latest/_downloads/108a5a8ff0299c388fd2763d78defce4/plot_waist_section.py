@@ -18,6 +18,8 @@ profile.add_taper_segment(
 )
 profile.add_constant_segment(length=2 * ureg.millimeter)
 profile.initialize()
+
+# %%
 fig, ax = plt.subplots()
 ax.plot(profile.distance * 1e3, profile.radius * 1e6)
 ax.set(xlabel="Distance (mm)", ylabel="Radius (µm)", title="Symmetric taper with waist")

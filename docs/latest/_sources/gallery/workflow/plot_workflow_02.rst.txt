@@ -126,7 +126,7 @@ Generating the computing workflow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Configure the transverse mode solve.
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-92
+.. GENERATED FROM PYTHON SOURCE LINES 70-90
 
 .. code-block:: Python
 
@@ -150,6 +150,17 @@ Configure the transverse mode solve.
 
     modes = workflow.solve()
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 91-93
+
+.. code-block:: Python
+
     modes.plot_geometry()
 
 
@@ -170,12 +181,12 @@ Configure the transverse mode solve.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 93-95
+.. GENERATED FROM PYTHON SOURCE LINES 94-96
 
 Field computation: :math:`E_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 95-97
+.. GENERATED FROM PYTHON SOURCE LINES 96-98
 
 .. code-block:: Python
 
@@ -193,12 +204,12 @@ Field computation: :math:`E_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-100
+.. GENERATED FROM PYTHON SOURCE LINES 99-101
 
 Effective index: :math:`n^{eff}_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 100-102
+.. GENERATED FROM PYTHON SOURCE LINES 101-103
 
 .. code-block:: Python
 
@@ -216,12 +227,12 @@ Effective index: :math:`n^{eff}_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 103-105
+.. GENERATED FROM PYTHON SOURCE LINES 104-106
 
 Modal normalized coupling: :math:`C_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 105-107
+.. GENERATED FROM PYTHON SOURCE LINES 106-108
 
 .. code-block:: Python
 
@@ -239,12 +250,12 @@ Modal normalized coupling: :math:`C_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 108-110
+.. GENERATED FROM PYTHON SOURCE LINES 109-111
 
 Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 110-114
+.. GENERATED FROM PYTHON SOURCE LINES 111-115
 
 .. code-block:: Python
 
@@ -267,7 +278,7 @@ Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.421 seconds)
+   **Total running time of the script:** (0 minutes 4.604 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_workflow_02.py:

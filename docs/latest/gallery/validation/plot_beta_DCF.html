@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Effective index: DCF1300S &#8212; SuPyMode 2.8.2 documentation</title>
+    <title>Effective index: DCF1300S &#8212; SuPyMode 2.8.4 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=6098a527"></script>
+    <script src="../../_static/documentation_options.js?v=21fb90f1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.4';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.8.2" />
+  <meta name="docsearch:version" content="2.8.4" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -675,10 +675,13 @@ to download the full example code.</p>
 </div>
 <p>Plotting the field distribution</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.ModeSet" title="SuPyMode.ModeSet"><span class="n">modes</span></a><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">field</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">itr_list</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.ModeSet" title="SuPyMode.ModeSet"><span class="n">modes</span></a><span class="o">.</span><span class="n">model_parameters</span><span class="o">.</span><span class="n">itr_list</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_beta_DCF_002.png" srcset="../../_images/sphx_glr_plot_beta_DCF_002.png" alt="$LP01$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP11_b$ slice: 0  itr: 1.000, $LP31_b$ slice: 0  itr: 1.000, $LP12_b$ slice: 0  itr: 1.000, $LP01$ slice: -1  itr: 0.200, $LP21_a$ slice: -1  itr: 0.200, $LP02$ slice: -1  itr: 0.200, $LP11_b$ slice: -1  itr: 0.200, $LP31_b$ slice: -1  itr: 0.200, $LP12_b$ slice: -1  itr: 0.200" class = "sphx-glr-single-img"/><p>Computing the analytical values using FiberModes solver.</p>
+<img src="../../_images/sphx_glr_plot_beta_DCF_002.png" srcset="../../_images/sphx_glr_plot_beta_DCF_002.png" alt="$LP01$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP11_b$ slice: 0  itr: 1.000, $LP31_b$ slice: 0  itr: 1.000, $LP12_b$ slice: 0  itr: 1.000, $LP01$ slice: -1  itr: 0.200, $LP21_a$ slice: -1  itr: 0.200, $LP02$ slice: -1  itr: 0.200, $LP11_b$ slice: -1  itr: 0.200, $LP31_b$ slice: -1  itr: 0.200, $LP12_b$ slice: -1  itr: 0.200" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;Figure size 1800x600 with 12 Axes&gt;
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">itr_list</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.ModeSet" title="SuPyMode.ModeSet"><span class="n">modes</span></a><span class="o">.</span><span class="n">model_parameters</span><span class="o">.</span><span class="n">itr_list</span><span class="w">
+</span></pre></div></div>
+<p>Computing the analytical values using FiberModes solver.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">dcf_fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="n">fiber_name</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">meter</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="n">add_air_layer</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>Preparing the figure</p>
@@ -721,7 +724,7 @@ to download the full example code.</p>
 </span><span class="w">
 </span><span class="c1"># -</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_beta_DCF_003.png" srcset="../../_images/sphx_glr_plot_beta_DCF_003.png" alt="plot beta DCF" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 53.435 seconds)</p>
+<img src="../../_images/sphx_glr_plot_beta_DCF_003.png" srcset="../../_images/sphx_glr_plot_beta_DCF_003.png" alt="plot beta DCF" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 40.359 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-validation-plot-beta-dcf-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/278ed90851090b90cbe20155b6b9c0f3/plot_beta_DCF.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_beta_DCF.ipynb</span></code></a></p>

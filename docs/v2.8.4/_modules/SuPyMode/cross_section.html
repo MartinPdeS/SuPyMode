@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SuPyMode.cross_section &#8212; SuPyMode 2.8.4 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=e7c5c2f8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=21fb90f1"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/SuPyMode/cross_section';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.4';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.8.4" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          data-mpd-single-logo>
+  
+
+  
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="SuPyMode logo"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="SuPyMode logo"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../theory.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/SuPyMode" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/SuPyMode/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/SuPyMode" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../theory.html">
+    Theory
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../code.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/SuPyMode" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/SuPyMode/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/SuPyMode" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">SuPyMode.cross_section</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for SuPyMode.cross_section</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Transverse fiber geometry used by the mode solver."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">field</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">BackGround</span><span class="p">,</span> <span class="n">DomainAlignment</span><span class="p">,</span> <span class="n">Geometry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.fiber</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiberLoader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.fiber.generic_fiber</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenericFiber</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.graded_index</span><span class="w"> </span><span class="kn">import</span> <span class="n">GradedIndex</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profile</span> <span class="k">as</span> <span class="n">TransverseStructure</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.profile</span><span class="w"> </span><span class="kn">import</span> <span class="n">StructureType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigDict</span><span class="p">,</span> <span class="n">model_validator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic.dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArgsKwargs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Length</span><span class="p">,</span> <span class="n">NoUnit</span><span class="p">,</span> <span class="n">Positive</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">,</span> <span class="n">Scalar</span><span class="p">,</span> <span class="n">unit_validator</span><span class="p">,</span> <span class="n">ureg</span><span class="p">,</span> <span class="n">validate_annotation</span><span class="p">,</span> <span class="n">validate_quantity</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CrossSection"</span><span class="p">,</span> <span class="s2">"DomainAlignment"</span><span class="p">,</span> <span class="s2">"GenericFiber"</span><span class="p">,</span> <span class="s2">"GradedIndex"</span><span class="p">,</span> <span class="s2">"StructureType"</span><span class="p">,</span> <span class="s2">"TransverseStructure"</span><span class="p">]</span>
+
+<span class="n">_fiber_loader</span> <span class="o">=</span> <span class="n">FiberLoader</span><span class="p">()</span>
+<span class="n">_configuration</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span><span class="n">extra</span><span class="o">=</span><span class="s2">"forbid"</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">arbitrary_types_allowed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="CrossSection">
+<a class="viewcode-back" href="../../code.html#SuPyMode.CrossSection">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">_configuration</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">CrossSection</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Fiber structures, background, and transverse domain settings.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    fibers : list of GenericFiber, optional</span>
+<span class="sd">        Fiber structures to add in order.</span>
+<span class="sd">    cladding, capillary : TransverseStructure, optional</span>
+<span class="sd">        Outer structures drawn before the fibers.</span>
+<span class="sd">    background_index : float, optional</span>
+<span class="sd">        Refractive index of the surrounding medium.</span>
+<span class="sd">    x_bounds, y_bounds : DomainAlignment or Quantity, optional</span>
+<span class="sd">        Domain alignment or a two-element length vector on each axis.</span>
+<span class="sd">    cladding_rotation : Quantity, optional</span>
+<span class="sd">        Angular rotation of the cladding structure.</span>
+<span class="sd">    air_padding_factor : float, optional</span>
+<span class="sd">        Domain padding factor.</span>
+<span class="sd">    gaussian_filter_factor : float, optional</span>
+<span class="sd">        Gaussian smoothing factor passed to the geometry sampler.</span>
+<span class="sd">    core_position_scrambling, index_scrambling : float, optional</span>
+<span class="sd">        Random geometry and index perturbation amplitudes.</span>
+<span class="sd">    """</span>
+
+    <span class="n">fibers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">GenericFiber</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">cladding</span><span class="p">:</span> <span class="n">TransverseStructure</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">capillary</span><span class="p">:</span> <span class="n">TransverseStructure</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">background_index</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">x_bounds</span><span class="p">:</span> <span class="n">DomainAlignment</span> <span class="o">|</span> <span class="n">Quantity</span> <span class="o">=</span> <span class="n">DomainAlignment</span><span class="o">.</span><span class="n">CENTERING</span>
+    <span class="n">y_bounds</span><span class="p">:</span> <span class="n">DomainAlignment</span> <span class="o">|</span> <span class="n">Quantity</span> <span class="o">=</span> <span class="n">DomainAlignment</span><span class="o">.</span><span class="n">CENTERING</span>
+    <span class="n">cladding_rotation</span><span class="p">:</span> <span class="n">Quantity</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">air_padding_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.2</span>
+    <span class="n">gaussian_filter_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">core_position_scrambling</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">index_scrambling</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="nd">@model_validator</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"before"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_inputs</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Check quantities before numerical geometry conversion."""</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">kwargs</span> <span class="ow">or</span> <span class="p">{}</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ArgsKwargs</span><span class="p">)</span> <span class="k">else</span> <span class="n">data</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"background_index"</span><span class="p">,</span> <span class="s2">"air_padding_factor"</span><span class="p">,</span> <span class="s2">"gaussian_filter_factor"</span><span class="p">,</span> <span class="s2">"core_position_scrambling"</span><span class="p">,</span> <span class="s2">"index_scrambling"</span><span class="p">):</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">annotation</span> <span class="o">=</span> <span class="n">NoUnit</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">]</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"background_index"</span><span class="p">,</span> <span class="s2">"air_padding_factor"</span><span class="p">}</span> <span class="k">else</span> <span class="n">NoUnit</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">]</span>
+                <span class="n">validate_annotation</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">annotation</span><span class="o">=</span><span class="n">annotation</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">rotation</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"cladding_rotation"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rotation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">validate_quantity</span><span class="p">(</span><span class="n">rotation</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"radian"</span><span class="p">,</span> <span class="n">registry</span><span class="o">=</span><span class="n">ureg</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"cladding_rotation"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">())</span>
+            <span class="k">if</span> <span class="n">ureg</span><span class="o">.</span><span class="n">get_base_units</span><span class="p">(</span><span class="n">rotation</span><span class="o">.</span><span class="n">units</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">ureg</span><span class="o">.</span><span class="n">radian</span> <span class="ow">or</span> <span class="n">numpy</span><span class="o">.</span><span class="n">iscomplexobj</span><span class="p">(</span><span class="n">rotation</span><span class="o">.</span><span class="n">magnitude</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"cladding_rotation requires a real angle quantity."</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"x_bounds"</span><span class="p">,</span> <span class="s2">"y_bounds"</span><span class="p">):</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">DomainAlignment</span><span class="p">):</span>
+                <span class="n">validate_quantity</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"meter"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">registry</span><span class="o">=</span><span class="n">ureg</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,))</span>
+                <span class="k">if</span> <span class="n">numpy</span><span class="o">.</span><span class="n">iscomplexobj</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">magnitude</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must contain real coordinates."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">data</span>
+
+<div class="viewcode-block" id="CrossSection.add_fused_cladding">
+<a class="viewcode-back" href="../../code.html#SuPyMode.CrossSection.add_fused_cladding">[docs]</a>
+    <span class="nd">@unit_validator</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_fused_cladding</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">number_of_fibers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">fiber_radius</span><span class="p">:</span> <span class="n">Length</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">],</span>
+        <span class="n">fusion_degree</span><span class="p">:</span> <span class="n">NoUnit</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">],</span>
+        <span class="n">refractive_index</span><span class="p">:</span> <span class="n">NoUnit</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">],</span>
+        <span class="n">structure_type</span><span class="p">:</span> <span class="n">StructureType</span> <span class="o">=</span> <span class="n">StructureType</span><span class="o">.</span><span class="n">CIRCULAR</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create fused cladding and its core positions.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        number_of_fibers : int</span>
+<span class="sd">            Number of fiber positions.</span>
+<span class="sd">        fiber_radius : Quantity</span>
+<span class="sd">            Outer radius of each fiber as a length quantity.</span>
+<span class="sd">        fusion_degree : float</span>
+<span class="sd">            Dimensionless fusion parameter.</span>
+<span class="sd">        refractive_index : float</span>
+<span class="sd">            Refractive index of the cladding.</span>
+<span class="sd">        structure_type : StructureType, optional</span>
+<span class="sd">            Fiber arrangement.</span>
+<span class="sd">        """</span>
+        <span class="n">structure</span> <span class="o">=</span> <span class="n">TransverseStructure</span><span class="p">()</span>
+        <span class="n">structure</span><span class="o">.</span><span class="n">add_structure</span><span class="p">(</span>
+            <span class="n">structure_type</span><span class="o">=</span><span class="n">structure_type</span><span class="p">,</span>
+            <span class="n">number_of_fibers</span><span class="o">=</span><span class="n">number_of_fibers</span><span class="p">,</span>
+            <span class="n">fusion_degree</span><span class="o">=</span><span class="n">fusion_degree</span><span class="p">,</span>
+            <span class="n">fiber_radius</span><span class="o">=</span><span class="n">fiber_radius</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">structure</span><span class="o">.</span><span class="n">refractive_index</span> <span class="o">=</span> <span class="n">refractive_index</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cladding</span> <span class="o">=</span> <span class="n">structure</span></div>
+
+
+<div class="viewcode-block" id="CrossSection.add_capillary">
+<a class="viewcode-back" href="../../code.html#SuPyMode.CrossSection.add_capillary">[docs]</a>
+    <span class="nd">@unit_validator</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_capillary</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">radius</span><span class="p">:</span> <span class="n">Length</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">],</span>
+        <span class="n">refractive_index</span><span class="p">:</span> <span class="n">NoUnit</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a centered capillary region with the specified radius and index.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        radius : Quantity</span>
+<span class="sd">            Capillary radius as a length quantity.</span>
+<span class="sd">        refractive_index : float</span>
+<span class="sd">            Refractive index of the capillary region.</span>
+<span class="sd">        """</span>
+        <span class="n">structure</span> <span class="o">=</span> <span class="n">TransverseStructure</span><span class="p">()</span>
+        <span class="n">structure</span><span class="o">.</span><span class="n">add_center_fiber</span><span class="p">(</span><span class="n">fiber_radius</span><span class="o">=</span><span class="n">radius</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">))</span>
+        <span class="n">structure</span><span class="o">.</span><span class="n">refractive_index</span> <span class="o">=</span> <span class="n">refractive_index</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">capillary</span> <span class="o">=</span> <span class="n">structure</span></div>
+
+
+<div class="viewcode-block" id="CrossSection.add_fiber">
+<a class="viewcode-back" href="../../code.html#SuPyMode.CrossSection.add_fiber">[docs]</a>
+    <span class="nd">@unit_validator</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_fiber</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">clad_refractive_index</span><span class="p">:</span> <span class="n">NoUnit</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">],</span>
+        <span class="n">core</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">remove_cladding</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Add a catalog fiber at the origin or a fused-cladding core position.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str</span>
+<span class="sd">            Fiber catalog name.</span>
+<span class="sd">        clad_refractive_index : float</span>
+<span class="sd">            Refractive index used for the fiber cladding.</span>
+<span class="sd">        core : int, optional</span>
+<span class="sd">            Zero-based position in the fused cladding.</span>
+<span class="sd">        remove_cladding : bool, optional</span>
+<span class="sd">            Remove the catalog fiber's outer cladding region.</span>
+<span class="sd">        """</span>
+        <span class="n">options</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="n">core</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cladding</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">core</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">core</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cladding</span><span class="o">.</span><span class="n">cores</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Select an existing core from the fused cladding."</span><span class="p">)</span>
+            <span class="n">options</span><span class="p">[</span><span class="s2">"position"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cladding</span><span class="o">.</span><span class="n">cores</span><span class="p">[</span><span class="n">core</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fibers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="n">_fiber_loader</span><span class="o">.</span><span class="n">load_fiber</span><span class="p">(</span>
+                <span class="n">name</span><span class="p">,</span>
+                <span class="n">clad_refractive_index</span><span class="o">=</span><span class="n">clad_refractive_index</span><span class="p">,</span>
+                <span class="n">remove_cladding</span><span class="o">=</span><span class="n">remove_cladding</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">options</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="CrossSection.build_mesh">
+<a class="viewcode-back" href="../../code.html#SuPyMode.CrossSection.build_mesh">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_mesh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">resolution</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Geometry</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Sample the transverse geometry.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        resolution : int</span>
+<span class="sd">            Resolution used by the geometry sampler.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Geometry</span>
+<span class="sd">            Sampled refractive indices and coordinates in metres.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">resolution</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">resolution</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"resolution must be an integer of at least 2."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">fibers</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">cladding</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">capillary</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Add a fiber, cladding, or capillary before building a mesh."</span><span class="p">)</span>
+        <span class="n">cladding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cladding</span>
+        <span class="n">fibers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fibers</span>
+        <span class="k">if</span> <span class="n">cladding</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cladding_rotation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">core_position_scrambling</span><span class="p">):</span>
+            <span class="n">cladding</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">cladding</span><span class="p">)</span>
+            <span class="n">cladding</span><span class="o">.</span><span class="n">randomize_core_positions</span><span class="p">(</span><span class="n">random_factor</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">core_position_scrambling</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cladding_rotation</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">cladding</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cladding_rotation</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"degree"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">index_scrambling</span><span class="p">:</span>
+            <span class="n">fibers</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">fibers</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">fiber</span> <span class="ow">in</span> <span class="n">fibers</span><span class="p">:</span>
+                <span class="n">fiber</span><span class="o">.</span><span class="n">randomize_refractive_index</span><span class="p">(</span><span class="n">factor</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">index_scrambling</span><span class="p">)</span>
+        <span class="n">structures</span> <span class="o">=</span> <span class="p">[</span><span class="n">BackGround</span><span class="p">(</span><span class="n">refractive_index</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">background_index</span><span class="p">)]</span>
+        <span class="n">structures</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">structure</span> <span class="k">for</span> <span class="n">structure</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">capillary</span><span class="p">,</span> <span class="n">cladding</span><span class="p">)</span> <span class="k">if</span> <span class="n">structure</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">structures</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">fibers</span><span class="p">)</span>
+        <span class="n">geometry</span> <span class="o">=</span> <span class="n">Geometry</span><span class="p">(</span>
+            <span class="n">x_bounds</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x_bounds</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">))</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x_bounds</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">x_bounds</span><span class="p">,</span>
+            <span class="n">y_bounds</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y_bounds</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">))</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y_bounds</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">y_bounds</span><span class="p">,</span>
+            <span class="n">resolution</span><span class="o">=</span><span class="n">resolution</span><span class="p">,</span>
+            <span class="n">index_scrambling</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">index_scrambling</span><span class="p">,</span>
+            <span class="n">boundary_pad_factor</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">air_padding_factor</span><span class="p">,</span>
+            <span class="n">gaussian_filter</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">gaussian_filter_factor</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">geometry</span><span class="o">.</span><span class="n">add_structure</span><span class="p">(</span><span class="o">*</span><span class="n">structures</span><span class="p">)</span>
+        <span class="n">geometry</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">geometry</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

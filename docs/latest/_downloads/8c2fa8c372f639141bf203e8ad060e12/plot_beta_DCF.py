@@ -74,6 +74,7 @@ modes.plot_geometry()
 # Plotting the field distribution
 modes.plot("field")
 
+# %%
 itr_list = modes.model_parameters.itr_list
 
 # %%

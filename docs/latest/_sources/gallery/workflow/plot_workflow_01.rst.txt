@@ -107,7 +107,7 @@ Generating the computing workflow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Configure the transverse mode solve.
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-64
+.. GENERATED FROM PYTHON SOURCE LINES 42-62
 
 .. code-block:: Python
 
@@ -131,15 +131,8 @@ Configure the transverse mode solve.
 
     modes = workflow.solve()
 
-    _ = modes.plot(plot_type="geometry")
 
 
-
-
-.. image-sg:: /gallery/workflow/images/sphx_glr_plot_workflow_01_001.png
-   :alt: plot workflow 01
-   :srcset: /gallery/workflow/images/sphx_glr_plot_workflow_01_001.png
-   :class: sphx-glr-single-img
 
 
 .. rst-class:: sphx-glr-script-out
@@ -151,12 +144,30 @@ Configure the transverse mode solve.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-67
+.. GENERATED FROM PYTHON SOURCE LINES 63-65
+
+.. code-block:: Python
+
+    _ = modes.plot(plot_type="geometry")
+
+
+
+
+.. image-sg:: /gallery/workflow/images/sphx_glr_plot_workflow_01_001.png
+   :alt: plot workflow 01
+   :srcset: /gallery/workflow/images/sphx_glr_plot_workflow_01_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 66-68
 
 Field computation: :math:`E_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-69
+.. GENERATED FROM PYTHON SOURCE LINES 68-70
 
 .. code-block:: Python
 
@@ -174,12 +185,12 @@ Field computation: :math:`E_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-72
+.. GENERATED FROM PYTHON SOURCE LINES 71-73
 
 Effective index: :math:`n^{eff}_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 72-74
+.. GENERATED FROM PYTHON SOURCE LINES 73-75
 
 .. code-block:: Python
 
@@ -197,12 +208,12 @@ Effective index: :math:`n^{eff}_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 75-77
+.. GENERATED FROM PYTHON SOURCE LINES 76-78
 
 Modal normalized coupling: :math:`C_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 77-79
+.. GENERATED FROM PYTHON SOURCE LINES 78-80
 
 .. code-block:: Python
 
@@ -220,12 +231,12 @@ Modal normalized coupling: :math:`C_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-82
+.. GENERATED FROM PYTHON SOURCE LINES 81-83
 
 Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-85
+.. GENERATED FROM PYTHON SOURCE LINES 83-86
 
 .. code-block:: Python
 
@@ -247,7 +258,7 @@ Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.839 seconds)
+   **Total running time of the script:** (0 minutes 4.561 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_workflow_01.py:

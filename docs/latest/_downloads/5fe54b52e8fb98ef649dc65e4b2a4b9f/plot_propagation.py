@@ -99,5 +99,6 @@ propagation = modes.propagate(
     add_coupling=True, taper=profile, initial_amplitude=[1, 0, 0]
 )
 
+# %%
 propagation.plot()
 # -

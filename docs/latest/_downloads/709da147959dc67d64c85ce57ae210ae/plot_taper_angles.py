@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 from SuPyMode import ureg
 from SuPyMode import Taper
 
+# %%
 fig, ax = plt.subplots()
 for heating_length_mm in (4, 10):
     heating = heating_length_mm * ureg.millimeter

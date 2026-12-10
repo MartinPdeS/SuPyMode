@@ -143,14 +143,11 @@ Configure the transverse mode solve.
 
 Plotting the geometry
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-80
+.. GENERATED FROM PYTHON SOURCE LINES 74-77
 
 .. code-block:: Python
 
     modes.plot_geometry()
-
-
-    modes.label_supermodes("LP01", "LP21", "LP02", "LP03", "LP22", "LP41")
 
 
 
@@ -162,21 +159,38 @@ Plotting the geometry
    :class: sphx-glr-single-img
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <Figure size 500x500 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-82
+.. GENERATED FROM PYTHON SOURCE LINES 78-81
+
+.. code-block:: Python
+
+    modes.label_supermodes("LP01", "LP21", "LP02", "LP03", "LP22", "LP41")
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 82-83
 
 Plotting the field distribution
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-87
+.. GENERATED FROM PYTHON SOURCE LINES 83-85
 
 .. code-block:: Python
 
     modes.plot(plot_type="field")
-
-    itr_list = modes.model_parameters.itr_list
-
 
 
 
@@ -187,14 +201,34 @@ Plotting the field distribution
    :class: sphx-glr-single-img
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <Figure size 2100x600 with 14 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 88-89
+.. GENERATED FROM PYTHON SOURCE LINES 86-89
+
+.. code-block:: Python
+
+    itr_list = modes.model_parameters.itr_list
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 90-91
 
 Computing the analytical values using FiberModes solver.
 
-.. GENERATED FROM PYTHON SOURCE LINES 89-94
+.. GENERATED FROM PYTHON SOURCE LINES 91-96
 
 .. code-block:: Python
 
@@ -210,11 +244,11 @@ Computing the analytical values using FiberModes solver.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 95-96
+.. GENERATED FROM PYTHON SOURCE LINES 97-98
 
 Preparing the figure
 
-.. GENERATED FROM PYTHON SOURCE LINES 96-140
+.. GENERATED FROM PYTHON SOURCE LINES 98-142
 
 .. code-block:: Python
 
@@ -277,7 +311,7 @@ Preparing the figure
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 24.422 seconds)
+   **Total running time of the script:** (0 minutes 19.087 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_plot_validation.py:

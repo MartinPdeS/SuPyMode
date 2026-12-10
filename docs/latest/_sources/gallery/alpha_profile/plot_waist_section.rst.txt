@@ -24,18 +24,7 @@ Add a constant waist
 A constant section after the taper models a uniform waist. The mirror option
 produces an output transition with the same radius profile as the input.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-25
-
-
-
-.. image-sg:: /gallery/alpha_profile/images/sphx_glr_plot_waist_section_001.png
-   :alt: Symmetric taper with waist
-   :srcset: /gallery/alpha_profile/images/sphx_glr_plot_waist_section_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 8-22
 
 .. code-block:: Python
 
@@ -52,15 +41,38 @@ produces an output transition with the same radius profile as the input.
     )
     profile.add_constant_segment(length=2 * ureg.millimeter)
     profile.initialize()
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 23-27
+
+.. code-block:: Python
+
     fig, ax = plt.subplots()
     ax.plot(profile.distance * 1e3, profile.radius * 1e6)
     ax.set(xlabel="Distance (mm)", ylabel="Radius (µm)", title="Symmetric taper with waist")
     plt.show()
 
 
+
+.. image-sg:: /gallery/alpha_profile/images/sphx_glr_plot_waist_section_001.png
+   :alt: Symmetric taper with waist
+   :srcset: /gallery/alpha_profile/images/sphx_glr_plot_waist_section_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.044 seconds)
+   **Total running time of the script:** (0 minutes 0.035 seconds)
 
 
 .. _sphx_glr_download_gallery_alpha_profile_plot_waist_section.py:

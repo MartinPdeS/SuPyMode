@@ -24,18 +24,7 @@ Inspect taper angle
 The taper-angle quantity is the magnitude of the sampled radius slope, ``|dr/dz|``.
 Compare two heating lengths before choosing a profile for an optical calculation.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-30
-
-
-
-.. image-sg:: /gallery/extra/images/sphx_glr_plot_taper_angles_001.png
-   :alt: plot taper angles
-   :srcset: /gallery/extra/images/sphx_glr_plot_taper_angles_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 8-13
 
 .. code-block:: Python
 
@@ -43,6 +32,17 @@ Compare two heating lengths before choosing a profile for an optical calculation
     import matplotlib.pyplot as plt
     from SuPyMode import ureg
     from SuPyMode import Taper
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 14-31
+
+.. code-block:: Python
 
     fig, ax = plt.subplots()
     for heating_length_mm in (4, 10):
@@ -63,9 +63,20 @@ Compare two heating lengths before choosing a profile for an optical calculation
     plt.show()
 
 
+
+.. image-sg:: /gallery/extra/images/sphx_glr_plot_taper_angles_001.png
+   :alt: plot taper angles
+   :srcset: /gallery/extra/images/sphx_glr_plot_taper_angles_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.056 seconds)
+   **Total running time of the script:** (0 minutes 0.043 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_plot_taper_angles.py:

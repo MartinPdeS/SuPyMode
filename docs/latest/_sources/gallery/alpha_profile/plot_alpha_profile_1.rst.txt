@@ -65,7 +65,7 @@ Adding a first taper segment with large initial heating length (i.e. slow reduct
 
 Adding a first taper segment with small initial heating length (i.e. steep reduction)
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-46
+.. GENERATED FROM PYTHON SOURCE LINES 22-29
 
 .. code-block:: Python
 
@@ -75,6 +75,17 @@ Adding a first taper segment with small initial heating length (i.e. steep reduc
 
     profile.initialize()
 
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 30-47
+
+.. code-block:: Python
 
     figure, axes = plt.subplots(nrows=3, ncols=1, figsize=(10, 9))
 
@@ -108,7 +119,7 @@ Adding a first taper segment with small initial heating length (i.e. steep reduc
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.146 seconds)
+   **Total running time of the script:** (0 minutes 0.118 seconds)
 
 
 .. _sphx_glr_download_gallery_alpha_profile_plot_alpha_profile_1.py:

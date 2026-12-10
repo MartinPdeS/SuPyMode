@@ -168,13 +168,11 @@ Plotting the geometry
 
 Plotting the field distribution
 
-.. GENERATED FROM PYTHON SOURCE LINES 75-79
+.. GENERATED FROM PYTHON SOURCE LINES 75-77
 
 .. code-block:: Python
 
     modes.plot("field")
-
-    itr_list = modes.model_parameters.itr_list
 
 
 
@@ -185,14 +183,33 @@ Plotting the field distribution
    :class: sphx-glr-single-img
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <Figure size 1800x600 with 12 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 80-81
+.. GENERATED FROM PYTHON SOURCE LINES 78-80
+
+.. code-block:: Python
+
+    itr_list = modes.model_parameters.itr_list
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 81-82
 
 Computing the analytical values using FiberModes solver.
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-83
+.. GENERATED FROM PYTHON SOURCE LINES 82-84
 
 .. code-block:: Python
 
@@ -205,11 +222,11 @@ Computing the analytical values using FiberModes solver.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-85
+.. GENERATED FROM PYTHON SOURCE LINES 85-86
 
 Preparing the figure
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-123
+.. GENERATED FROM PYTHON SOURCE LINES 86-124
 
 .. code-block:: Python
 
@@ -266,7 +283,7 @@ Preparing the figure
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 53.435 seconds)
+   **Total running time of the script:** (0 minutes 40.359 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_plot_beta_DCF.py:

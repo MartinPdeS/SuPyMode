@@ -148,7 +148,7 @@ Configure the transverse mode solve.
 
 Adding a first taper segment with large initial heating length (i.e. slow reduction)
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-104
+.. GENERATED FROM PYTHON SOURCE LINES 92-102
 
 .. code-block:: Python
 
@@ -161,6 +161,17 @@ Adding a first taper segment with large initial heating length (i.e. slow reduct
     propagation = modes.propagate(
         add_coupling=True, taper=profile, initial_amplitude=[1, 0, 0]
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 103-105
+
+.. code-block:: Python
 
     propagation.plot()
     # -
@@ -179,7 +190,7 @@ Adding a first taper segment with large initial heating length (i.e. slow reduct
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.655 seconds)
+   **Total running time of the script:** (0 minutes 2.683 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_plot_propagation.py:
