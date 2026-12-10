@@ -53,6 +53,7 @@ normalised to its initial value.
    import matplotlib.pyplot as plt
    from SuPyMode import Taper, ureg
 
+   # %%
    fig, ax = plt.subplots()
    for heating_length_mm in (4, 8, 12):
        heating_length = heating_length_mm * ureg.millimeter
