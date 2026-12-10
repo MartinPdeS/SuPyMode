@@ -26,6 +26,7 @@ profile.add_taper_segment(
 profile.initialize()
 
 
+# %%
 figure, axes = plt.subplots(nrows=3, ncols=1, figsize=(10, 9))
 
 axes[0].plot(profile.itr_list, profile.adiabatic)

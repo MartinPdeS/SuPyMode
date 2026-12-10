@@ -47,6 +47,8 @@ solver = ModeSolver(
     n_modes=2, n_extra_candidates=3,
 )
 modes = solver.solve()
+
+# %%
 modes.plot_geometry()
 
 # %%

@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 from SuPyMode import ureg
 from SuPyMode import Taper
 
+# %%
 fig, ax = plt.subplots()
 for points in (20, 200):
     profile = Taper(

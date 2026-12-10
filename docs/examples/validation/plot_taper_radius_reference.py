@@ -28,6 +28,8 @@ reference = (1 + 2 * alpha * z / ((1 - alpha) * heating.m_as("meter"))) ** (-1 /
 error = np.abs(profile.radius - reference)
 np.testing.assert_allclose(profile.radius, reference, rtol=1e-6, atol=1e-8)
 print(f"Maximum absolute radius error: {error.max():.3g}")
+
+# %%
 fig, axes = plt.subplots(2, 1, sharex=True)
 axes[0].plot(z * 1e3, reference, label="Analytical")
 axes[0].plot(z * 1e3, profile.radius, "--", label="Interpolated")

@@ -74,6 +74,7 @@ modes = workflow.solve()
 modes.plot_geometry()
 
 
+# %%
 modes.label_supermodes("LP01", "LP21", "LP02", "LP03", "LP22", "LP41")
 
 
@@ -81,6 +82,7 @@ modes.label_supermodes("LP01", "LP21", "LP02", "LP03", "LP22", "LP41")
 # Plotting the field distribution
 modes.plot(plot_type="field")
 
+# %%
 itr_list = modes.model_parameters.itr_list
 
 

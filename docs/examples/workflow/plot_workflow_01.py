@@ -59,6 +59,7 @@ workflow = ModeSolver(
 
 modes = workflow.solve()
 
+# %%
 _ = modes.plot(plot_type="geometry")
 
 # %%
