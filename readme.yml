@@ -1,16 +1,24 @@
 introduction: |-
   Compute guided supermodes along a tapered optical component and study how a changing
-  cross-section couples them. Start by comparing taper profiles at fixed stretch before
-  solving for optical propagation.
+  cross-section couples them.
 
   See the `usage guide <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/USAGE.rst>`__ for further examples and implementation details.
   Open the `project notebook in Colab <https://colab.research.google.com/github/MartinPdeS/SuPyMode/blob/master/notebook.ipynb>`__.
-figure:
-  path: docs/images/mode_propagation.gif
-  caption: Mode propagation in a tapered photonic lantern.
 quickstart:
-  title: Compare taper heating lengths
-  source: docs/examples/alpha_profile/plot_heating_length.py
+  title: Solve a two-core fiber taper
+  description: |-
+    Follow the two lowest-order supermodes of a symmetric two-core fiber at 1550 nm.
+    The taper scales both the core radius and the core spacing down to 55% of
+    their input values. The solver computes local fields and effective indices
+    at 32 cross-sections.
+  source: docs/examples/workflow/plot_two_core_taper.py
+  figure:
+    path: docs/images/two_core_taper.png
+    caption: |-
+      The dashed circles mark the cores. Each field map shows the even-mode
+      intensity normalized to its own peak. As the cores approach each other,
+      more of the even-mode field extends across the gap and the effective-index
+      separation between the even and odd modes grows.
 sections:
 - title: Citation
   content: Cite the `SuPyMode paper in Optics Continuum <https://opg.optica.org/optcon/abstract.cfm?uri=optcon-3-2-242>`__
