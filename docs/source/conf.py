@@ -20,6 +20,7 @@ globals().update(
         author="Martin Poinsinet de Sivry-Houle",
         repository=f"MartinPdeS/{package_name}",
         logo="_static/logo.png",
+        html_theme_options={"logo": {"image_dark": "_static/logo-dark.png"}},
         favicon="_static/favicon.png",
         prefer_installed_package=True,
         docs_root=docs_source.parent,
