@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**02:42.129** total execution time for 21 files **from all galleries**:
+**04:55.173** total execution time for 21 files **from all galleries**:
 
 .. container::
 
@@ -33,65 +33,65 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_validation_plot_beta_SMF28.py` (``../examples/validation/plot_beta_SMF28.py``)
-     - 00:43.558
+     - 01:25.388
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_beta_DCF.py` (``../examples/validation/plot_beta_DCF.py``)
-     - 00:40.359
+     - 01:17.944
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_validation.py` (``../examples/validation/plot_validation.py``)
-     - 00:19.087
+     - 00:31.740
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_graded_index.py` (``../examples/extra/plot_graded_index.py``)
-     - 00:15.334
+     - 00:23.803
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_07.py` (``../examples/workflow/plot_workflow_07.py``)
-     - 00:07.897
+     - 00:13.586
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_05.py` (``../examples/workflow/plot_workflow_05.py``)
-     - 00:05.400
+     - 00:09.257
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_06.py` (``../examples/workflow/plot_workflow_06.py``)
-     - 00:05.215
-     - 0.0
-   * - :ref:`sphx_glr_gallery_workflow_plot_workflow_02.py` (``../examples/workflow/plot_workflow_02.py``)
-     - 00:04.604
+     - 00:08.831
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_01.py` (``../examples/workflow/plot_workflow_01.py``)
-     - 00:04.561
+     - 00:08.551
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_04.py` (``../examples/workflow/plot_workflow_04.py``)
-     - 00:04.383
+     - 00:07.447
+     - 0.0
+   * - :ref:`sphx_glr_gallery_workflow_plot_workflow_02.py` (``../examples/workflow/plot_workflow_02.py``)
+     - 00:07.041
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_base.py` (``../examples/workflow/plot_workflow_base.py``)
-     - 00:03.927
-     - 0.0
-   * - :ref:`sphx_glr_gallery_workflow_plot_workflow_03.py` (``../examples/workflow/plot_workflow_03.py``)
-     - 00:03.115
+     - 00:06.771
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_propagation.py` (``../examples/extra/plot_propagation.py``)
-     - 00:02.683
+     - 00:05.261
+     - 0.0
+   * - :ref:`sphx_glr_gallery_workflow_plot_workflow_03.py` (``../examples/workflow/plot_workflow_03.py``)
+     - 00:05.216
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_local_mode_theory.py` (``../examples/extra/plot_local_mode_theory.py``)
-     - 00:01.540
-     - 0.0
-   * - :ref:`sphx_glr_gallery_alpha_profile_plot_alpha_profile_1.py` (``../examples/alpha_profile/plot_alpha_profile_1.py``)
-     - 00:00.118
+     - 00:03.497
      - 0.0
    * - :ref:`sphx_glr_gallery_alpha_profile_plot_alpha_profile_0.py` (``../examples/alpha_profile/plot_alpha_profile_0.py``)
-     - 00:00.111
+     - 00:00.206
+     - 0.0
+   * - :ref:`sphx_glr_gallery_alpha_profile_plot_alpha_profile_1.py` (``../examples/alpha_profile/plot_alpha_profile_1.py``)
+     - 00:00.204
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_taper_radius_reference.py` (``../examples/validation/plot_taper_radius_reference.py``)
-     - 00:00.075
+     - 00:00.144
      - 0.0
    * - :ref:`sphx_glr_gallery_alpha_profile_plot_heating_length.py` (``../examples/alpha_profile/plot_heating_length.py``)
-     - 00:00.047
+     - 00:00.083
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_taper_angles.py` (``../examples/extra/plot_taper_angles.py``)
-     - 00:00.043
+     - 00:00.073
      - 0.0
    * - :ref:`sphx_glr_gallery_extra_plot_profile_sampling.py` (``../examples/extra/plot_profile_sampling.py``)
-     - 00:00.038
+     - 00:00.066
      - 0.0
    * - :ref:`sphx_glr_gallery_alpha_profile_plot_waist_section.py` (``../examples/alpha_profile/plot_waist_section.py``)
-     - 00:00.035
+     - 00:00.061
      - 0.0
