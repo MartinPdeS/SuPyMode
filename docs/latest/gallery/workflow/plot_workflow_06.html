@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>4x4 Coupler [linear] &#8212; SuPyMode 2.8.5 documentation</title>
+    <title>4x4 Coupler [linear] &#8212; SuPyMode 2.8.6 documentation</title>
   
   
   
@@ -35,9 +35,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=e7c5c2f8" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -45,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=88bbe497"></script>
+    <script src="../../_static/documentation_options.js?v=a80a7e7c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,11 +54,12 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.6';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.8.5" />
+  <meta name="docsearch:version" content="2.8.6" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -85,10 +85,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -163,8 +163,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="SuPyMode logo"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="SuPyMode logo"/>
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="SuPyMode logo"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="SuPyMode logo"/>
   
   
 </a></div>
@@ -335,6 +335,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -507,6 +509,7 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Standard workflow</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_two_core_taper.html">Supermodes of a two-core fiber taper</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_workflow_01.html">1x1 Coupler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_workflow_02.html">2x2 Coupler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_workflow_03.html">3x3 Coupler</a></li>
@@ -602,6 +605,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
+  
   
   
   <div class="sphx-glr-download-link-note admonition note">
@@ -715,7 +719,7 @@ to download the full example code.</p>
 </span><span class="w">
 </span><span class="c1"># -</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_workflow_06_004.png" srcset="../../_images/sphx_glr_plot_workflow_06_004.png" alt="plot workflow 06" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 8.831 seconds)</p>
+<img src="../../_images/sphx_glr_plot_workflow_06_004.png" srcset="../../_images/sphx_glr_plot_workflow_06_004.png" alt="plot workflow 06" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 8.000 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-workflow-plot-workflow-06-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/f807b2a14571c49e9bfd0fc54fd0b882/plot_workflow_06.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_workflow_06.ipynb</span></code></a></p>
@@ -731,6 +735,7 @@ to download the full example code.</p>
 </section>
 
 
+  
 
                 </article>
               

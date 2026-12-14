@@ -69,15 +69,6 @@ Here we define the cladding and fiber structure to model the problem
 
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    INFO:PyOptik.catalog:Downloading upstream database snapshot from https://github.com/polyanskiy/refractiveindex.info-database/archive/refs/heads/main.zip
-    INFO:PyOptik.catalog:Loaded 3559 material pages from /home/runner/.local/share/PyOptik/rii/catalog-nk.yml
-    INFO:PyOptik.catalog:Initialized catalog with 3559 material pages
-    INFO:PyOptik.catalog:Extracted upstream snapshot with 3559 catalog pages
-
 
 
 
@@ -134,12 +125,6 @@ Configure the transverse mode solve.
 
 
 
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    WARNING:SuPyMode._adaptive:Adaptive slice refinement left 9 intervals unchecked or above tolerance after 257 probes per boundary.
 
 
 
@@ -258,7 +243,7 @@ Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 8.551 seconds)
+   **Total running time of the script:** (0 minutes 6.775 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_workflow_01.py:

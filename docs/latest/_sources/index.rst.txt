@@ -1,12 +1,12 @@
 .. title:: SuPyMode
 
-.. image:: _static/logo.png
+.. image:: ../images/logo-light.svg
    :alt: SuPyMode — Optical supermode simulations
    :align: center
    :width: 520px
    :class: only-light
 
-.. image:: _static/logo-dark.png
+.. image:: ../images/logo-dark.svg
    :alt: SuPyMode — Optical supermode simulations
    :align: center
    :width: 520px

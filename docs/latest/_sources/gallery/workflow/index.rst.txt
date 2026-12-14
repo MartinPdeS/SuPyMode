@@ -17,6 +17,23 @@ Standard workflow
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Solve at 1550 nm as two identical silica-embedded cores shrink and move closer together. The inverse taper ratio is the transverse scale relative to the untapered fiber. Each slice gives the local modes of that cross-section.">
+
+.. only:: html
+
+  .. image:: /gallery/workflow/images/thumb/sphx_glr_plot_two_core_taper_thumb.png
+    :alt:
+
+  :doc:`/gallery/workflow/plot_two_core_taper`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Supermodes of a two-core fiber taper</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="1x1 Coupler">
 
 .. only:: html
@@ -161,6 +178,7 @@ Standard workflow
 .. toctree::
    :hidden:
 
+   /gallery/workflow/plot_two_core_taper
    /gallery/workflow/plot_workflow_01
    /gallery/workflow/plot_workflow_02
    /gallery/workflow/plot_workflow_03
