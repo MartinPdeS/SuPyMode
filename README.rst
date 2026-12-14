@@ -1,7 +1,11 @@
 SuPyMode
 ========
 
-.. image:: https://raw.githubusercontent.com/MartinPdeS/SuPyMode/HEAD/docs/source/_static/logo.png
+.. image:: https://raw.githubusercontent.com/MartinPdeS/SuPyMode/HEAD/docs/images/logo-light.svg#gh-light-mode-only
+   :alt: SuPyMode logo
+   :width: 100%
+
+.. image:: https://raw.githubusercontent.com/MartinPdeS/SuPyMode/HEAD/docs/images/logo-dark.svg#gh-dark-mode-only
    :alt: SuPyMode logo
    :width: 100%
 

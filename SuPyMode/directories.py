@@ -35,7 +35,7 @@ doc_path = root_path.parents[0].joinpath("docs")
 
 static_doc_path = doc_path.joinpath("images")
 
-logo_path = static_doc_path.joinpath("logo.png")
+logo_path = static_doc_path.joinpath("logo-light.svg")
 
 doc_css_path = doc_path.joinpath("source/_static/default.css")
 
