@@ -154,6 +154,12 @@ Configure the transverse mode solve.
 
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    WARNING:SuPyMode._adaptive:Adaptive slice refinement left 1 intervals unchecked or above tolerance after 157 probes per boundary.
+
 
 
 
@@ -278,7 +284,7 @@ Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.504 seconds)
+   **Total running time of the script:** (0 minutes 5.956 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_workflow_02.py:

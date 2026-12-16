@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SuPyMode.modes &#8212; SuPyMode 2.8.6 documentation</title>
+    <title>SuPyMode.modes &#8212; SuPyMode 2.9.0 documentation</title>
   
   
   
@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=a80a7e7c"></script>
+    <script src="../../_static/documentation_options.js?v=8da69bee"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.8.6" />
+  <meta name="docsearch:version" content="2.9.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -548,8 +548,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.taper</span><span class="w"> </span><span class="kn">import</span> <span class="n">Taper</span> <span class="k">as</span> <span class="n">BundleTaper</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_ivp</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.interpolate</span><span class="w"> </span><span class="kn">import</span> <span class="n">interp1d</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._longitudinal</span><span class="w"> </span><span class="kn">import</span> <span class="n">BundleProfile</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.model_parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelParameters</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.propagation</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModalTransfer</span><span class="p">,</span> <span class="n">ModeChannel</span><span class="p">,</span> <span class="n">Propagation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.supermode</span><span class="w"> </span><span class="kn">import</span> <span class="n">SUPERMODE</span>
@@ -610,6 +612,7 @@
     <span class="n">solve_settings</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_transmission_matrix</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">supermodes</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_weak_mode_matches</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">WeakModeMatch</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
@@ -989,17 +992,27 @@
         <span class="k">return</span> <span class="n">numpy</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">ratios</span><span class="p">),</span> <span class="n">distance</span><span class="p">)</span></div>
 
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_profile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">taper</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return a sampled profile compatible with this modal basis."""</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleTaper</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">taper</span><span class="o">.</span><span class="n">bundle</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Use the FiberBundle that supplied the solved cross-section."</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">BundleProfile</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">):</span>
+            <span class="n">taper</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">taper</span>
+
 <div class="viewcode-block" id="ModeSet.sample_coupled_mode_operator">
 <a class="viewcode-back" href="../../code.html#SuPyMode.ModeSet.sample_coupled_mode_operator">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">sample_coupled_mode_operator</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">taper</span><span class="p">:</span> <span class="n">Taper</span><span class="p">,</span> <span class="n">add_coupling</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">taper</span><span class="p">:</span> <span class="n">Taper</span> <span class="o">|</span> <span class="n">BundleTaper</span><span class="p">,</span> <span class="n">add_coupling</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the transmission matrix from the given taper.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        taper : Taper</span>
+<span class="sd">        taper : Taper or FiberFusing.taper.Taper</span>
 <span class="sd">            Z-taper of the coupler.</span>
 <span class="sd">        add_coupling : bool, optional</span>
 <span class="sd">            Whether to add coupling to the transmission matrix (default is True).</span>
@@ -1009,14 +1022,14 @@
 <span class="sd">        tuple</span>
 <span class="sd">            Tuple containing distance, ITR vector, and transmission matrix.</span>
 <span class="sd">        """</span>
-        <span class="n">taper</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+        <span class="n">taper</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_profile</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">)</span>
 
         <span class="n">grid</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_parameters</span><span class="o">.</span><span class="n">itr_list</span><span class="p">)</span>
         <span class="n">profile_itr</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">taper</span><span class="o">.</span><span class="n">itr_list</span><span class="p">)</span>
         <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">profile_itr</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">profile_itr</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">lower</span> <span class="o">&lt;</span> <span class="n">grid</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="ow">or</span> <span class="n">upper</span> <span class="o">&gt;</span> <span class="n">grid</span><span class="o">.</span><span class="n">max</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">"The entire taper taper must lie within the solved ITR range."</span>
+                <span class="s2">"The entire taper must lie within the solved ITR range."</span>
             <span class="p">)</span>
         <span class="n">interior</span> <span class="o">=</span> <span class="n">grid</span><span class="p">[(</span><span class="n">grid</span> <span class="o">&gt;</span> <span class="n">lower</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">grid</span> <span class="o">&lt;</span> <span class="n">upper</span><span class="p">)]</span>
         <span class="n">sub_itr_vector</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">lower</span><span class="p">,</span> <span class="n">interior</span><span class="p">,</span> <span class="n">upper</span><span class="p">])[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
@@ -1040,7 +1053,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">propagate</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
-        <span class="n">taper</span><span class="p">:</span> <span class="n">Taper</span><span class="p">,</span>
+        <span class="n">taper</span><span class="p">:</span> <span class="n">Taper</span> <span class="o">|</span> <span class="n">BundleTaper</span><span class="p">,</span>
         <span class="n">initial_amplitude</span><span class="p">:</span> <span class="n">NoUnit</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="n">Finite</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">launch</span><span class="p">:</span> <span class="n">SUPERMODE</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">max_step</span><span class="p">:</span> <span class="n">Length</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -1056,7 +1069,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        taper : Taper</span>
+<span class="sd">        taper : Taper or FiberFusing.taper.Taper</span>
 <span class="sd">            The z-taper of the coupler.</span>
 <span class="sd">        initial_amplitude : array_like of complex, optional</span>
 <span class="sd">            One dimensionless amplitude per mode in the current mode order.</span>
@@ -1115,6 +1128,8 @@
         <span class="n">initial_amplitude</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">initial_amplitude</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">initial_amplitude</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">supermodes</span><span class="p">),):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Provide one initial amplitude per mode (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">supermodes</span><span class="p">)</span><span class="si">}</span><span class="s2"> total)."</span><span class="p">)</span>
+        <span class="n">source_taper</span> <span class="o">=</span> <span class="n">taper</span>
+        <span class="n">taper</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_profile</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">)</span>
         <span class="n">sub_distance</span><span class="p">,</span> <span class="n">sub_itr_vector</span><span class="p">,</span> <span class="n">sub_t_matrix</span> <span class="o">=</span> <span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">sample_coupled_mode_operator</span><span class="p">(</span>
                 <span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span> <span class="n">add_coupling</span><span class="o">=</span><span class="kc">False</span>
@@ -1140,7 +1155,7 @@
         <span class="k">elif</span> <span class="n">max_step_meters</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">max_step_meters</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_parameters</span><span class="o">.</span><span class="n">wavelength</span> <span class="o">/</span> <span class="mi">200</span>
 
-        <span class="n">z_to_itr</span> <span class="o">=</span> <span class="n">interp1d</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">taper_ratio</span><span class="p">)</span>
+        <span class="n">z_to_itr</span> <span class="o">=</span> <span class="n">taper</span><span class="o">.</span><span class="n">ratio</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">)</span> <span class="k">else</span> <span class="n">interp1d</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">taper_ratio</span><span class="p">)</span>
         <span class="n">itr_to_t_matrix</span> <span class="o">=</span> <span class="n">interp1d</span><span class="p">(</span><span class="n">sub_itr_vector</span><span class="p">,</span> <span class="n">sub_t_matrix</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">add_coupling</span><span class="p">:</span>
             <span class="n">normalized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_coupling_to_t_matrix</span><span class="p">(</span>
@@ -1150,7 +1165,8 @@
             <span class="p">)</span>
             <span class="n">itr_to_coupling</span> <span class="o">=</span> <span class="n">interp1d</span><span class="p">(</span><span class="n">sub_itr_vector</span><span class="p">,</span> <span class="n">normalized</span><span class="p">)</span>
             <span class="c1"># The existing coupling convention uses positive slope on the contracting half.</span>
-            <span class="n">slope</span> <span class="o">=</span> <span class="o">-</span><span class="n">numpy</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">taper_ratio</span><span class="p">)</span> <span class="o">/</span> <span class="n">numpy</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">):</span>
+                <span class="n">slope</span> <span class="o">=</span> <span class="o">-</span><span class="n">numpy</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">taper_ratio</span><span class="p">)</span> <span class="o">/</span> <span class="n">numpy</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span>
         <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"rtol"</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">)</span>
         <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"atol"</span><span class="p">,</span> <span class="mf">1e-10</span><span class="p">)</span>
 
@@ -1158,10 +1174,12 @@
             <span class="n">itr</span> <span class="o">=</span> <span class="n">z_to_itr</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
             <span class="n">matrix</span> <span class="o">=</span> <span class="n">itr_to_t_matrix</span><span class="p">(</span><span class="n">itr</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">add_coupling</span><span class="p">:</span>
-                <span class="n">segment</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
-                    <span class="n">numpy</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">slope</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
-                <span class="p">)</span>
-                <span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span> <span class="o">+</span> <span class="n">itr_to_coupling</span><span class="p">(</span><span class="n">itr</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">slope</span><span class="p">[</span><span class="n">segment</span><span class="p">]</span> <span class="o">/</span> <span class="n">itr</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">):</span>
+                    <span class="n">contraction</span> <span class="o">=</span> <span class="o">-</span><span class="n">taper</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">segment</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">slope</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+                    <span class="n">contraction</span> <span class="o">=</span> <span class="n">slope</span><span class="p">[</span><span class="n">segment</span><span class="p">]</span>
+                <span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span> <span class="o">+</span> <span class="n">itr_to_coupling</span><span class="p">(</span><span class="n">itr</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">contraction</span> <span class="o">/</span> <span class="n">itr</span><span class="p">)</span>
             <span class="k">return</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">matrix</span> <span class="o">@</span> <span class="n">y</span>
 
         <span class="n">sol</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span>
@@ -1191,7 +1209,7 @@
             <span class="n">mode_set</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span>
             <span class="n">amplitudes</span><span class="o">=</span><span class="n">amplitudes</span><span class="p">,</span>
             <span class="n">distance</span><span class="o">=</span><span class="n">sol</span><span class="o">.</span><span class="n">t</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
-            <span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span>
+            <span class="n">taper</span><span class="o">=</span><span class="n">source_taper</span><span class="p">,</span>
             <span class="n">z_to_itr</span><span class="o">=</span><span class="n">z_to_itr</span><span class="p">,</span>
         <span class="p">)</span></div>
 
@@ -1386,7 +1404,7 @@
 <div class="viewcode-block" id="ModeSet.transfer_matrix">
 <a class="viewcode-back" href="../../code.html#SuPyMode.ModeSet.transfer_matrix">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">transfer_matrix</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">taper</span><span class="p">:</span> <span class="n">Taper</span><span class="p">,</span> <span class="n">add_coupling</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">taper</span><span class="p">:</span> <span class="n">Taper</span> <span class="o">|</span> <span class="n">BundleTaper</span><span class="p">,</span> <span class="n">add_coupling</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">max_step</span><span class="p">:</span> <span class="n">Length</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"RK45"</span><span class="p">,</span> <span class="n">rtol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-8</span><span class="p">,</span> <span class="n">atol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-10</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModalTransfer</span><span class="p">:</span>
@@ -1394,7 +1412,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        taper : Taper</span>
+<span class="sd">        taper : Taper or FiberFusing.taper.Taper</span>
 <span class="sd">            Longitudinal taper used for every launch.</span>
 <span class="sd">        add_coupling : bool, optional</span>
 <span class="sd">            Include coupling between compatible modes.</span>
@@ -1413,7 +1431,7 @@
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">supermodes</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"A modal transfer matrix requires at least one solved mode."</span><span class="p">)</span>
-        <span class="n">taper</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+        <span class="n">taper</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_profile</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">)</span>
         <span class="n">endpoint</span> <span class="o">=</span> <span class="n">ureg</span><span class="o">.</span><span class="n">Quantity</span><span class="p">([</span><span class="n">taper</span><span class="o">.</span><span class="n">distance</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="s2">"meter"</span><span class="p">)</span>
         <span class="n">basis</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span>
             <span class="n">ModeChannel</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="n">mode</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">mode_number</span><span class="o">=</span><span class="n">mode</span><span class="o">.</span><span class="n">mode_number</span><span class="p">,</span> <span class="n">solver_number</span><span class="o">=</span><span class="n">mode</span><span class="o">.</span><span class="n">solver_number</span><span class="p">)</span>

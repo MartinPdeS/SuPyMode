@@ -33,6 +33,77 @@ modal results to a physical propagation length.
 
       Read the model and its assumptions.
 
+Solve a FiberFusing bundle
+--------------------------
+
+Pass a FiberFusing 2.1 bundle directly to ``ModeSolver``. The solver uses its
+vacuum wavelength for the material indices. Preview the sampled index map
+with Plotly before computing two modes at three taper ratios. The example
+starts with cladding, pitch and cores reduced to 15% of their original
+dimensions. The taper ratios below are relative to that input section.
+
+.. code-block:: python
+
+    from FiberFusing import Fiber, FiberBundle
+    from SuPyMode import Boundaries, ModeSolver, ureg
+
+    fiber = Fiber.from_catalog(name="SMF28")
+    bundle = FiberBundle.linear(fiber=fiber, count=2, fusion_degree=0.4, scale=0.15, pitch_scale=0.15, core_scale=0.15)
+    solver = ModeSolver(
+        cross_section=bundle,
+        wavelength=1550 * ureg.nanometer,
+        resolution=41,
+        boundaries=[Boundaries()],
+        n_modes=2,
+        n_slices=3,
+        slice_algorithm="linear",
+        inverse_taper_ratio_end=0.97,
+        auto_label=False,
+    )
+    section = solver.resolved_cross_section.build_mesh(resolution=solver.resolution)
+    figure = section.plot(show=False)
+    figure.show()
+    modes = solver.solve()
+    print(modes[0].beta.data)  # Propagation constants in rad/m
+
+This small grid illustrates the workflow. Check convergence with finer grids
+and a larger surrounding domain before using the results quantitatively.
+Direct bundles use conservative sampling with zero extra padding. To add
+10 micrometres on each side, pass
+``bundle.to_supymode(wavelength=solver.wavelength, padding=10 * ureg.micrometer)``
+as the cross-section. This adapter fixes the wavelength, so recreate it when
+changing wavelength. A directly supplied bundle follows the solver wavelength
+automatically.
+
+Use the FiberFusing longitudinal profile
+----------------------------------------
+
+Continue with the same bundle and solved modes. FiberFusing sets the shape
+along the device. SuPyMode uses the local radius ratio and its logarithmic
+derivative to propagate the modal amplitudes.
+
+.. code-block:: python
+
+    taper = bundle.taper(
+        length=50 * ureg.micrometer,
+        waist_ratio=0.97,
+        profile="exponential",
+    )
+    taper.plot_longitudinal(show=False).show()
+    result = modes.propagate(taper=taper, launch=modes[0])
+    print(result.modal_power[:, -1])  # Output power per mode for unit input
+
+Use ``profile="linear"`` for a constant slope. Both transitions must lie
+inside the solved inverse taper ratio range. SuPyMode samples 513 axial
+sections from FiberFusing and interpolates their relative scales with a
+cubic spline. The same taper works with ``modes.transfer_matrix`` and
+``solver.convergence``.
+
+The modal basis assumes uniform scaling of the cross-section. Twist,
+changing fusion, independent pitch or core scaling and dopant diffusion
+are outside this model. Use the existing ``SuPyMode.Taper`` for heating
+and stretching schedules, multiple segments or a symmetric return.
+
 Sampling the taper
 ------------------
 

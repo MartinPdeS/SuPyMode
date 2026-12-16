@@ -135,19 +135,13 @@ Compare the even-mode intensity at both ends on the same transverse scale.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    WARNING:matplotlib.font_manager:findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.
-
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.995 seconds)
+   **Total running time of the script:** (0 minutes 5.758 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_two_core_taper.py:

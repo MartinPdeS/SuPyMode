@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SuPyMode.propagation &#8212; SuPyMode 2.8.6 documentation</title>
+    <title>SuPyMode.propagation &#8212; SuPyMode 2.9.0 documentation</title>
   
   
   
@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=a80a7e7c"></script>
+    <script src="../../_static/documentation_options.js?v=8da69bee"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.8.6" />
+  <meta name="docsearch:version" content="2.9.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -544,6 +544,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.taper</span><span class="w"> </span><span class="kn">import</span> <span class="n">Taper</span> <span class="k">as</span> <span class="n">BundleTaper</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.axes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span>
@@ -591,7 +592,7 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">mode_set</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
         <span class="n">distance</span><span class="p">:</span> <span class="n">Length</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="n">Finite</span><span class="p">],</span>
-        <span class="n">taper</span><span class="p">:</span> <span class="n">Taper</span><span class="p">,</span>
+        <span class="n">taper</span><span class="p">:</span> <span class="n">Taper</span> <span class="o">|</span> <span class="n">BundleTaper</span><span class="p">,</span>
         <span class="n">amplitudes</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
         <span class="n">z_to_itr</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
     <span class="p">):</span>
@@ -602,7 +603,7 @@
 <span class="sd">            Solved modes used in the propagation.</span>
 <span class="sd">        distance : Quantity</span>
 <span class="sd">            One-dimensional array of sampled positions as a length quantity.</span>
-<span class="sd">        taper : Taper</span>
+<span class="sd">        taper : Taper or FiberFusing.taper.Taper</span>
 <span class="sd">            Longitudinal taper used for the calculation.</span>
 <span class="sd">        amplitudes : numpy.ndarray</span>
 <span class="sd">            Complex modal amplitudes with shape (n_modes, n_distances).</span>

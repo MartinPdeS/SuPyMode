@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Choose a workflow &#8212; SuPyMode 2.8.6 documentation</title>
+    <title>Choose a workflow &#8212; SuPyMode 2.9.0 documentation</title>
   
   
   
@@ -35,7 +35,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
   
   <!-- So that users can add custom icons -->
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=a80a7e7c"></script>
+    <script src="_static/documentation_options.js?v=8da69bee"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.8.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.8.6" />
+  <meta name="docsearch:version" content="2.9.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -663,6 +663,70 @@ Understand the equations</div>
 </div>
 </div>
 </div>
+<section id="solve-a-fiberfusing-bundle">
+<h2>Solve a FiberFusing bundle<a class="headerlink" href="#solve-a-fiberfusing-bundle" title="Link to this heading">#</a></h2>
+<p>Pass a FiberFusing 2.1 bundle directly to <code class="docutils literal notranslate"><span class="pre">ModeSolver</span></code>. The solver uses its
+vacuum wavelength for the material indices. Preview the sampled index map
+with Plotly before computing two modes at three taper ratios. The example
+starts with cladding, pitch and cores reduced to 15% of their original
+dimensions. The taper ratios below are relative to that input section.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fiber</span><span class="p">,</span> <span class="n">FiberBundle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span><span class="p">,</span> <span class="n">ModeSolver</span><span class="p">,</span> <span class="n">ureg</span>
+
+<span class="n">fiber</span> <span class="o">=</span> <span class="n">Fiber</span><span class="o">.</span><span class="n">from_catalog</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">)</span>
+<span class="n">bundle</span> <span class="o">=</span> <span class="n">FiberBundle</span><span class="o">.</span><span class="n">linear</span><span class="p">(</span><span class="n">fiber</span><span class="o">=</span><span class="n">fiber</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fusion_degree</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">pitch_scale</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">core_scale</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span>
+<span class="n">solver</span> <span class="o">=</span> <span class="n">ModeSolver</span><span class="p">(</span>
+    <span class="n">cross_section</span><span class="o">=</span><span class="n">bundle</span><span class="p">,</span>
+    <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+    <span class="n">resolution</span><span class="o">=</span><span class="mi">41</span><span class="p">,</span>
+    <span class="n">boundaries</span><span class="o">=</span><span class="p">[</span><span class="n">Boundaries</span><span class="p">()],</span>
+    <span class="n">n_modes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">n_slices</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">slice_algorithm</span><span class="o">=</span><span class="s2">"linear"</span><span class="p">,</span>
+    <span class="n">inverse_taper_ratio_end</span><span class="o">=</span><span class="mf">0.97</span><span class="p">,</span>
+    <span class="n">auto_label</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">section</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">resolved_cross_section</span><span class="o">.</span><span class="n">build_mesh</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="n">solver</span><span class="o">.</span><span class="n">resolution</span><span class="p">)</span>
+<span class="n">figure</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">modes</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">modes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">beta</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># Propagation constants in rad/m</span>
+</pre></div>
+</div>
+<p>This small grid illustrates the workflow. Check convergence with finer grids
+and a larger surrounding domain before using the results quantitatively.
+Direct bundles use conservative sampling with zero extra padding. To add
+10 micrometres on each side, pass
+<code class="docutils literal notranslate"><span class="pre">bundle.to_supymode(wavelength=solver.wavelength,</span> <span class="pre">padding=10</span> <span class="pre">*</span> <span class="pre">ureg.micrometer)</span></code>
+as the cross-section. This adapter fixes the wavelength, so recreate it when
+changing wavelength. A directly supplied bundle follows the solver wavelength
+automatically.</p>
+</section>
+<section id="use-the-fiberfusing-longitudinal-profile">
+<h2>Use the FiberFusing longitudinal profile<a class="headerlink" href="#use-the-fiberfusing-longitudinal-profile" title="Link to this heading">#</a></h2>
+<p>Continue with the same bundle and solved modes. FiberFusing sets the shape
+along the device. SuPyMode uses the local radius ratio and its logarithmic
+derivative to propagate the modal amplitudes.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">taper</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">taper</span><span class="p">(</span>
+    <span class="n">length</span><span class="o">=</span><span class="mi">50</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span>
+    <span class="n">waist_ratio</span><span class="o">=</span><span class="mf">0.97</span><span class="p">,</span>
+    <span class="n">profile</span><span class="o">=</span><span class="s2">"exponential"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">taper</span><span class="o">.</span><span class="n">plot_longitudinal</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span> <span class="n">launch</span><span class="o">=</span><span class="n">modes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">modal_power</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># Output power per mode for unit input</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">profile=&quot;linear&quot;</span></code> for a constant slope. Both transitions must lie
+inside the solved inverse taper ratio range. SuPyMode samples 513 axial
+sections from FiberFusing and interpolates their relative scales with a
+cubic spline. The same taper works with <code class="docutils literal notranslate"><span class="pre">modes.transfer_matrix</span></code> and
+<code class="docutils literal notranslate"><span class="pre">solver.convergence</span></code>.</p>
+<p>The modal basis assumes uniform scaling of the cross-section. Twist,
+changing fusion, independent pitch or core scaling and dopant diffusion
+are outside this model. Use the existing <code class="docutils literal notranslate"><span class="pre">SuPyMode.Taper</span></code> for heating
+and stretching schedules, multiple segments or a symmetric return.</p>
+</section>
 <section id="sampling-the-taper">
 <h2>Sampling the taper<a class="headerlink" href="#sampling-the-taper" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">ModeSolver</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">slice_algorithm=&quot;adaptive&quot;</span></code>. It starts with nine
@@ -810,6 +874,8 @@ discretization error.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solve-a-fiberfusing-bundle">Solve a FiberFusing bundle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-fiberfusing-longitudinal-profile">Use the FiberFusing longitudinal profile</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sampling-the-taper">Sampling the taper</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-modal-propagation">Checking modal propagation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reuse-or-compare-solved-modes">Reuse or compare solved modes</a></li>
