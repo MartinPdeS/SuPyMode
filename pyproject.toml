@@ -41,7 +41,7 @@ dependencies = [
     "matplotlib>=3.8",
     "pydantic",
     "PyFinitDiff>=2.4.5",
-    "FiberFusing>=1.10.3",
+    "FiberFusing>=2.1.0,<3",
     "pyvista",
     "PyFiberModes<0.17",
     "pathvalidate",

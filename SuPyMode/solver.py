@@ -3,6 +3,8 @@
 from dataclasses import dataclass, field, replace
 from typing import Literal, Sequence
 import numpy
+from FiberFusing.taper import Taper as BundleTaper
+from FiberFusing import FiberBundle
 from PyFinitDiff import BoundaryValue
 from PyFinitDiff.finite_difference_2D import Boundaries
 from SuPyMode._adaptive import solve_adaptive
@@ -59,8 +61,9 @@ class ModeSolver:
 
     Parameters
     ----------
-    cross_section : CrossSection
-        Geometry to sample for each solve.
+    cross_section : CrossSection or FiberFusing.FiberBundle
+        Geometry to sample for each solve. Bundles use conservative sampling
+        at the solver wavelength with zero additional padding.
     wavelength : Quantity
         Positive vacuum wavelength as a length quantity.
     boundaries : sequence of Boundaries
@@ -96,7 +99,7 @@ class ModeSolver:
         Native solver verbosity.
     """
 
-    cross_section: CrossSection
+    cross_section: CrossSection | FiberBundle
     wavelength: Quantity
     boundaries: Sequence[Boundaries]
     resolution: int
@@ -116,8 +119,8 @@ class ModeSolver:
 
     def __post_init__(self):
         """Check quantities and discrete solver settings."""
-        if not isinstance(self.cross_section, CrossSection):
-            raise TypeError("cross_section must be a CrossSection.")
+        if not isinstance(self.cross_section, (CrossSection, FiberBundle)):
+            raise TypeError("cross_section must be a CrossSection or FiberBundle.")
         validate_quantity(
             self.wavelength,
             unit="meter",
@@ -160,9 +163,25 @@ class ModeSolver:
         if self.slice_algorithm == "adaptive" and self.adaptive_max_slices is not None and (type(self.adaptive_max_slices) is not int or self.adaptive_max_slices < self.n_slices):
             raise ValueError("adaptive_max_slices must be an integer at least as large as n_slices.")
 
+    @property
+    def resolved_cross_section(self) -> CrossSection:
+        """Return the mesh builder for the current solver wavelength.
+
+        Returns
+        -------
+        CrossSection
+            The supplied section or a FiberFusing adapter bound to the
+            vacuum wavelength. Changing the wavelength with dataclasses.replace
+            therefore resamples a directly supplied bundle at the new wavelength.
+        """
+        if isinstance(self.cross_section, FiberBundle):
+            return self.cross_section.to_supymode(wavelength=self.wavelength)
+        return self.cross_section
+
     def solve(self) -> ModeSet:
         """Solve on a fresh mesh and return the tracked modes."""
-        geometry = self.cross_section.build_mesh(resolution=self.resolution)
+        section = self.resolved_cross_section
+        geometry = section.build_mesh(resolution=self.resolution)
 
         def create_solver():
             """Set up the transverse grid for a native eigensolver."""
@@ -233,16 +252,17 @@ class ModeSolver:
                 "maximum_eigenvalue_iterations": 5000,
                 "inverse_taper_ratio_start": self.inverse_taper_ratio_start,
                 "inverse_taper_ratio_end": self.inverse_taper_ratio_end,
-                "core_position_scrambling": self.cross_section.core_position_scrambling,
-                "index_scrambling": self.cross_section.index_scrambling,
+                "core_position_scrambling": section.core_position_scrambling,
+                "index_scrambling": section.index_scrambling,
             }
         )
+        result._bundle = getattr(section, "bundle", None)
         return result
 
     def convergence(
         self,
         *,
-        taper: Taper,
+        taper: Taper | BundleTaper,
         launch_label: str,
         output_label: str,
         resolutions: Sequence[int] = (),
@@ -254,7 +274,7 @@ class ModeSolver:
 
         Parameters
         ----------
-        taper : Taper
+        taper : Taper or FiberFusing.taper.Taper
             Longitudinal taper held fixed in every solve.
         launch_label, output_label : str
             Unique labels present in every solve. Assign meaningful physical
@@ -276,7 +296,8 @@ class ModeSolver:
         }
         if not any(sweeps.values()):
             raise ValueError("Supply at least one refinement setting.")
-        if self.cross_section.core_position_scrambling or self.cross_section.index_scrambling:
+        section = self.resolved_cross_section
+        if section.core_position_scrambling or section.index_scrambling:
             raise ValueError("Disable random perturbations for a fixed-geometry convergence study.")
         validate_annotation(power_tolerance, annotation=NoUnit[Scalar, Finite, Positive], name="power_tolerance")
         for parameter, values in sweeps.items():
@@ -284,8 +305,12 @@ class ModeSolver:
             if any(type(value) is not int for value in values) or any(lower >= upper for lower, upper in zip(ordered, ordered[1:])):
                 raise ValueError(f"Refinements for {parameter} must increase from the baseline.")
 
-        taper.initialize()
-        endpoint = ureg.Quantity([taper.distance[-1]], "meter")
+        if isinstance(taper, BundleTaper):
+            length = taper.length
+        else:
+            taper.initialize()
+            length = taper.distance[-1]
+        endpoint = ureg.Quantity([length], "meter")
 
         def measure(modes):
             """Sample output power at the same physical endpoint in each solve."""

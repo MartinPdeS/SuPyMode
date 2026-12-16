@@ -7,8 +7,10 @@ from itertools import combinations, product
 from pathlib import Path
 from typing import List, Optional
 import numpy
+from FiberFusing.taper import Taper as BundleTaper
 from scipy.integrate import solve_ivp
 from scipy.interpolate import interp1d
+from SuPyMode._longitudinal import BundleProfile
 from SuPyMode.model_parameters import ModelParameters
 from SuPyMode.propagation import ModalTransfer, ModeChannel, Propagation
 from SuPyMode.supermode import SUPERMODE
@@ -67,6 +69,7 @@ class ModeSet(ModeSetPlots):
     solve_settings: dict = field(default_factory=dict)
 
     def __post_init__(self):
+        self._bundle = None
         self._transmission_matrix = None
         self.supermodes = []
         self._weak_mode_matches: list[WeakModeMatch] = []
@@ -413,15 +416,25 @@ class ModeSet(ModeSetPlots):
         distance = (ratios - ratios[0]) / (ratios[-1] - ratios[0]) * coupler_length.m_as("meter")
         return numpy.gradient(numpy.log(ratios), distance)
 
+    def _resolve_profile(self, *, taper):
+        """Return a sampled profile compatible with this modal basis."""
+        if isinstance(taper, BundleTaper):
+            if self._bundle is not None and taper.bundle != self._bundle:
+                raise ValueError("Use the FiberBundle that supplied the solved cross-section.")
+            return BundleProfile(taper=taper)
+        if not isinstance(taper, BundleProfile):
+            taper.initialize()
+        return taper
+
     def sample_coupled_mode_operator(
-        self, *, taper: Taper, add_coupling: bool = True
+        self, *, taper: Taper | BundleTaper, add_coupling: bool = True
     ) -> tuple:
         """
         Get the transmission matrix from the given taper.
 
         Parameters
         ----------
-        taper : Taper
+        taper : Taper or FiberFusing.taper.Taper
             Z-taper of the coupler.
         add_coupling : bool, optional
             Whether to add coupling to the transmission matrix (default is True).
@@ -431,14 +444,14 @@ class ModeSet(ModeSetPlots):
         tuple
             Tuple containing distance, ITR vector, and transmission matrix.
         """
-        taper.initialize()
+        taper = self._resolve_profile(taper=taper)
 
         grid = numpy.asarray(self.model_parameters.itr_list)
         profile_itr = numpy.asarray(taper.itr_list)
         lower, upper = profile_itr.min(), profile_itr.max()
         if lower < grid.min() or upper > grid.max():
             raise ValueError(
-                "The entire taper taper must lie within the solved ITR range."
+                "The entire taper must lie within the solved ITR range."
             )
         interior = grid[(grid > lower) & (grid < upper)]
         sub_itr_vector = numpy.unique(numpy.r_[lower, interior, upper])[::-1]
@@ -459,7 +472,7 @@ class ModeSet(ModeSetPlots):
     def propagate(
         self,
         *,
-        taper: Taper,
+        taper: Taper | BundleTaper,
         initial_amplitude: NoUnit[Vector, Finite] | None = None,
         launch: SUPERMODE | None = None,
         max_step: Length[Scalar, Finite, Positive] | None = None,
@@ -475,7 +488,7 @@ class ModeSet(ModeSetPlots):
 
         Parameters
         ----------
-        taper : Taper
+        taper : Taper or FiberFusing.taper.Taper
             The z-taper of the coupler.
         initial_amplitude : array_like of complex, optional
             One dimensionless amplitude per mode in the current mode order.
@@ -534,6 +547,8 @@ class ModeSet(ModeSetPlots):
         initial_amplitude = numpy.asarray(initial_amplitude, dtype=complex)
         if initial_amplitude.shape != (len(self.supermodes),):
             raise ValueError(f"Provide one initial amplitude per mode ({len(self.supermodes)} total).")
+        source_taper = taper
+        taper = self._resolve_profile(taper=taper)
         sub_distance, sub_itr_vector, sub_t_matrix = (
             self.sample_coupled_mode_operator(
                 taper=taper, add_coupling=False
@@ -559,7 +574,7 @@ class ModeSet(ModeSetPlots):
         elif max_step_meters is None:
             max_step_meters = self.model_parameters.wavelength / 200
 
-        z_to_itr = interp1d(distance, taper_ratio)
+        z_to_itr = taper.ratio if isinstance(taper, BundleProfile) else interp1d(distance, taper_ratio)
         itr_to_t_matrix = interp1d(sub_itr_vector, sub_t_matrix)
         if add_coupling:
             normalized = self.add_coupling_to_t_matrix(
@@ -569,7 +584,8 @@ class ModeSet(ModeSetPlots):
             )
             itr_to_coupling = interp1d(sub_itr_vector, normalized)
             # The existing coupling convention uses positive slope on the contracting half.
-            slope = -numpy.diff(taper_ratio) / numpy.diff(distance)
+            if not isinstance(taper, BundleProfile):
+                slope = -numpy.diff(taper_ratio) / numpy.diff(distance)
         kwargs.setdefault("rtol", 1e-8)
         kwargs.setdefault("atol", 1e-10)
 
@@ -577,10 +593,12 @@ class ModeSet(ModeSetPlots):
             itr = z_to_itr(z)
             matrix = itr_to_t_matrix(itr)
             if add_coupling:
-                segment = min(
-                    numpy.searchsorted(distance, z, side="right") - 1, len(slope) - 1
-                )
-                matrix = matrix + itr_to_coupling(itr) * (slope[segment] / itr)
+                if isinstance(taper, BundleProfile):
+                    contraction = -taper.gradient(z)
+                else:
+                    segment = min(numpy.searchsorted(distance, z, side="right") - 1, len(slope) - 1)
+                    contraction = slope[segment]
+                matrix = matrix + itr_to_coupling(itr) * (contraction / itr)
             return 1j * matrix @ y
 
         sol = solve_ivp(
@@ -610,7 +628,7 @@ class ModeSet(ModeSetPlots):
             mode_set=self,
             amplitudes=amplitudes,
             distance=sol.t * ureg.meter,
-            taper=taper,
+            taper=source_taper,
             z_to_itr=z_to_itr,
         )
 
@@ -778,7 +796,7 @@ class ModeSet(ModeSetPlots):
             raise ValueError("Malformed SuPyMode mode archive.") from error
 
     def transfer_matrix(
-        self, *, taper: Taper, add_coupling: bool = True,
+        self, *, taper: Taper | BundleTaper, add_coupling: bool = True,
         max_step: Length[Scalar, Finite, Positive] | None = None,
         method: str = "RK45", rtol: float = 1e-8, atol: float = 1e-10,
     ) -> ModalTransfer:
@@ -786,7 +804,7 @@ class ModeSet(ModeSetPlots):
 
         Parameters
         ----------
-        taper : Taper
+        taper : Taper or FiberFusing.taper.Taper
             Longitudinal taper used for every launch.
         add_coupling : bool, optional
             Include coupling between compatible modes.
@@ -805,7 +823,7 @@ class ModeSet(ModeSetPlots):
         """
         if not self.supermodes:
             raise ValueError("A modal transfer matrix requires at least one solved mode.")
-        taper.initialize()
+        taper = self._resolve_profile(taper=taper)
         endpoint = ureg.Quantity([taper.distance[-1]], "meter")
         basis = tuple(
             ModeChannel(label=mode.label, mode_number=mode.mode_number, solver_number=mode.solver_number)

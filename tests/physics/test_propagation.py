@@ -3,6 +3,7 @@
 from types import SimpleNamespace
 import numpy as np
 import pytest
+from FiberFusing import Fiber, FiberBundle
 from scipy.optimize import linear_sum_assignment
 from SuPyMode import ureg
 from SuPyMode.eigensolver import _match_modes
@@ -212,6 +213,34 @@ def test_modal_transfer_matches_analytic_two_mode_rotation():
     launch = np.array([0.6j, 0.8])
     result = group.propagate(taper=profile, initial_amplitude=launch, rtol=1e-10, atol=1e-12)
     np.testing.assert_allclose(transfer.amplitudes @ launch, result.amplitudes[:, -1], atol=2e-7)
+
+
+@pytest.mark.parametrize("profile", ["linear", "exponential"])
+def test_fiberfusing_longitudinal_coupling(profile):
+    """Check the axial scale, inverse mapping and analytic two-mode power."""
+    bundle = FiberBundle.circular(fiber=Fiber.from_catalog(name="SMF28"), count=1)
+    taper = bundle.taper(length=50 * ureg.micrometer, waist_ratio=0.5, profile=profile)
+    coupling = np.pi / (2 * np.log(2))
+    basis = modes(grid=np.linspace(1, 0.5, 9), betas=[5e6] * 2, coupling=1j * coupling)
+    distance = np.linspace(0, taper.length, 20)
+    expected = np.array([taper.at(z=z).scale for z in distance])
+    result = basis.propagate(taper=taper, initial_amplitude=[1, 0], t_eval=distance * ureg.meter)
+    np.testing.assert_allclose(result.z_to_itr(result.distance), expected, atol=1e-11)
+    np.testing.assert_allclose(result.modal_power[1], np.sin(coupling * np.log(expected)) ** 2, atol=1e-7)
+    positions, ratios, matrix = basis.sample_coupled_mode_operator(taper=taper)
+    np.testing.assert_allclose([taper.at(z=z).scale for z in positions], ratios)
+    assert np.isfinite(matrix).all()
+    transfer = basis.transfer_matrix(taper=taper)
+    np.testing.assert_allclose(abs(transfer.amplitudes[:, 0]), [0, 1], atol=1e-7)
+
+
+@pytest.mark.parametrize("options", [{"twist": 1.0}, {"pitch_ratio": 0.7}, {"fusion_degree": (0, 0.5)}])
+def test_shape_changes_require_a_new_modal_basis(options):
+    """Prevent scalar propagation from silently discarding geometry changes."""
+    bundle = FiberBundle.circular(fiber=Fiber.from_catalog(name="SMF28"), count=1)
+    basis = modes(grid=np.linspace(1, 0.5, 9), betas=[5e6] * 2)
+    with pytest.raises(ValueError, match="uniform transverse scaling"):
+        basis.sample_coupled_mode_operator(taper=bundle.taper(length=1e-3, waist_ratio=0.5, **options))
 
 
 if __name__ == "__main__":

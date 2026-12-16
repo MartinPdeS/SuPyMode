@@ -3,6 +3,7 @@
 
 from dataclasses import dataclass
 import numpy
+from FiberFusing.taper import Taper as BundleTaper
 import pyvista
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
@@ -45,7 +46,7 @@ class Propagation:
         self,
         mode_set: object,
         distance: Length[Vector, Finite],
-        taper: Taper,
+        taper: Taper | BundleTaper,
         amplitudes: numpy.ndarray,
         z_to_itr: object,
     ):
@@ -56,7 +57,7 @@ class Propagation:
             Solved modes used in the propagation.
         distance : Quantity
             One-dimensional array of sampled positions as a length quantity.
-        taper : Taper
+        taper : Taper or FiberFusing.taper.Taper
             Longitudinal taper used for the calculation.
         amplitudes : numpy.ndarray
             Complex modal amplitudes with shape (n_modes, n_distances).
