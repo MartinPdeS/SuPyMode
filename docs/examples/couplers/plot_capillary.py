@@ -1,25 +1,23 @@
 """
-4x4 Coupler [linear]
-====================
+Three fibers inside a capillary
+===============================
+
+Surround three double-clad fibers with a lower-index capillary. Check its outer boundary in the sampled geometry.
 """
 
 # %%
-# Importing the script dependencies
+import matplotlib.pyplot as plt
 from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import ModeSolver, Boundaries, DomainAlignment, TransverseStructure, StructureType, CrossSection
 from FiberFusing.fiber import FiberLoader
-
-
 from PyOptik import material
 
 fiber_loader = FiberLoader()
 wavelength = 1550 * ureg.nanometer
 
 # %%
-# Generating the fiber structure
-# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Here we define the cladding and fiber structure to model the problem
+# Set the material indices and dimensions
 clad_refractive_index = material("SiO2").compute_refractive_index(
     wavelength.m_as("meter")
 )  # Refractive index of silica at the specified wavelength
@@ -62,10 +60,8 @@ capillary_tube.add_center_fiber(
 capillary_tube.refractive_index = clad_structure.refractive_index - 15e-3
 
 # %%
-# Generating the computing workflow
-# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Configure the transverse mode solve.
-workflow = ModeSolver(
+# Configure the finite-difference grid
+solver = ModeSolver(
     cross_section=CrossSection(
         fibers=fiber_list,
         cladding=clad_structure,
@@ -78,35 +74,41 @@ workflow = ModeSolver(
     boundaries=[
         Boundaries()
     ],
+    # A short illustrative sweep. Refine both grids before using coupling values.
+    slice_algorithm="adaptive",
+    n_slices=5,
+    adaptive_max_slices=25,
+    inverse_taper_ratio_end=0.97,
     n_modes=4,
     n_extra_candidates=6,
-    debug_mode=0,
-    auto_label=True,
-    inverse_taper_ratio_end=0.1,
+    auto_label=False,
 )
 
-
-modes = workflow.solve()
-
+# %%
+# Inspect the rasterized index
+# ----------------------------
+# Check the core locations and the clearance to the outer boundary.
+# The array uses (y, x) order. The second panel masks air so the
+# smaller index differences within the glass are visible.
+mesh = solver.build_grid()
+x = mesh.x * 1e6
+y = mesh.y * 1e6
+glass = mesh.refractive_index > 1.4
+figure, axes = plt.subplots(1, 2, figsize=(9, 4), layout="constrained")
+for axis, title, lower in zip(axes, ("Full index range", "Glass detail"),
+                              (mesh.refractive_index.min(), mesh.refractive_index[glass].min()), strict=True):
+    colors = plt.get_cmap("viridis").with_extremes(under="#edf1f5")
+    image = axis.pcolormesh(x, y, mesh.refractive_index, cmap=colors, vmin=lower, shading="nearest")
+    axis.set(title=title, aspect="equal", xlabel="x (µm)", ylabel="y (µm)")
+    figure.colorbar(image, ax=axis, label="Refractive index", shrink=0.76)
+plt.show()
 
 # %%
-# Field computation: :math:`E_{i,j}`
-# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-_ = modes.plot(plot_type="field", itr_list=[1.0, 0.1])
+# Solve the local modes
+modes = solver.solve()
 
 # %%
-# Effective index: :math:`n^{eff}_{i,j}`
-# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-_ = modes.plot(plot_type="index")
-
-# %%
-# Modal normalized coupling: :math:`C_{i,j}`
-# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-_ = modes.plot(plot_type="normalized-coupling")
-
-# %%
-# Adiabatic criterion: :math:`\tilde{C}_{i,j}`
-# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-_ = modes.plot(plot_type="adiabatic")
-
-# -
+# Inspect the first and last slices of this short taper. Check mode
+# continuity before interpreting an apparent change in field shape.
+print("Weak mode matches", len(modes.weak_mode_matches))
+modes.plot_field(slice_list=[0, -1])

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import numpy
 from scipy.ndimage import distance_transform_edt, map_coordinates, maximum_filter, minimum_filter
 from FiberFusing import FiberBundle
+from SuPyMode.units import Quantity, ureg, validate_quantity
 from .base import Grid
 
 
@@ -17,6 +18,15 @@ class FiniteElement(Grid):
         Extra length on each side of a FiberBundle, default zero.
     resolution : int
         Sampling resolution of the index map and exported fields.
+    minimum_element_size : Quantity, optional
+        Target interface edge length. Geometry and field refinement can
+        require smaller edges. A physical size decouples the mesh from
+        the display resolution for a FiberBundle.
+    maximum_element_size : Quantity, optional
+        Upper bound on background triangle edge length for a FiberBundle.
+    boundary_tolerance : Quantity, optional
+        Polygon simplification tolerance for a FiberBundle, relative to
+        the supplied polygon, not an ideal curve.
     element_order : {1, 2}, optional
         Linear or quadratic FEM triangles. Resolution counts output grid points.
     refinement_levels : int, optional
@@ -33,6 +43,10 @@ class FiniteElement(Grid):
         is at most this value. This does not bound the effective-index error.
     """
 
+    resolution: int = 81
+    minimum_element_size: Quantity | None = None
+    maximum_element_size: Quantity | None = None
+    boundary_tolerance: Quantity | None = None
     element_order: int = 2
     refinement_levels: int = 0
     field_refinement_steps: int = 0
@@ -42,6 +56,13 @@ class FiniteElement(Grid):
     def __post_init__(self):
         """Check mesh order and refinement controls."""
         super().__post_init__()
+        for name in ("minimum_element_size", "maximum_element_size", "boundary_tolerance"):
+            value = getattr(self, name)
+            if value is not None:
+                validate_quantity(value, name=name, registry=ureg, unit="meter", positive=True, shape=())
+        if self.minimum_element_size is not None and self.maximum_element_size is not None:
+            if self.minimum_element_size > self.maximum_element_size:
+                raise ValueError("minimum_element_size cannot exceed maximum_element_size.")
         if type(self.element_order) is not int or self.element_order not in (1, 2):
             raise ValueError("element_order must be 1 or 2.")
         if type(self.refinement_levels) is not int or self.refinement_levels < 0:
@@ -63,6 +84,8 @@ class FiniteElement(Grid):
             from ._interfaces import fit_interfaces
 
             return fit_interfaces(bundle=section, wavelength=wavelength, grid=self)
+        if any(value is not None for value in (self.minimum_element_size, self.maximum_element_size, self.boundary_tolerance)):
+            raise ValueError("Physical mesh sizing requires a FiberBundle with material boundaries.")
         geometry = section.build_mesh(resolution=self.resolution)
         return geometry, self.triangulate(geometry=geometry)
 

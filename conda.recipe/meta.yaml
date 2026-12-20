@@ -36,6 +36,7 @@ requirements:
     - martinpdes::typedunit >=0.6.0,<0.7
     - martinpdes::pyoptik
     - matplotlib-base >=3.8
+    - plotly >=6.1.1
     - martinpdes::fiberfusing >=3,<4
     - martinpdes::pyfinitdiff >=3,<4
     - numpy >=2.0,<3  # [py<314]

@@ -164,7 +164,7 @@ Compare grids on the same core
    circle marks the physical core. The left panel shows conservative
    sampling. On the right each triangle carries one material index.
 
-Use SuPyMode 3 with FiberFusing 3. FEM requires Python 3.12 or later.
+Use SuPyMode 4 with FiberFusing 3. FEM requires Python 3.12 or later.
 Install the optional solver with
 ``python -m pip install "SuPyMode[fem]"``.
 
@@ -195,8 +195,18 @@ Install the optional solver with
 
 ``build_grid()`` previews the geometry before any field solves.
 ``modes.grid`` includes the field refinement pass. Check convergence
-with finer grids and more padding. Coupling uses the Cartesian index
-gradient. Diffused bundles require finite differences.
+with finer grids and more padding. FEM coupling uses material edges and
+normalization uses the triangle mass matrix. Diffused bundles require
+finite differences.
+
+Set ``minimum_element_size`` and ``maximum_element_size`` in physical units
+to control the fitted mesh independently of display resolution. Pass
+``auto_convergence=Convergence(effective_index=1e-5)`` to the solver and
+check ``modes.solve_settings["converged"]``. For long FEM sweeps, try
+``reduction=ReducedBasis()``. Import both classes from ``SuPyMode``.
+
+Explore the solution with Plotly using ``modes.grid.plot_interactive()``,
+``modes.plot_field_interactive()`` and ``modes.plot_tracking_interactive()``.
 
 See the `runnable grid comparison <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/examples/workflow/plot_bundle_grids.py>`__ for the core close-up.
 

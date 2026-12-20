@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 
 from dataclasses import dataclass
+from pathlib import Path
 import numpy
 from SuPyMode._longitudinal import BundleTaper
-import pyvista
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from SuPyMode.supermode import SUPERMODE
@@ -215,103 +215,117 @@ class Propagation:
         ax.legend()
         return ax
 
-    def get_field_combination(
-        self, amplitudes: numpy.ndarray, itr: int
-    ) -> numpy.ndarray:
-
-        shape = self.mode_set.supermodes[0].field.data[0].shape
-        total_field = numpy.zeros(shape).astype(complex)
-        slice_number = 0
-
-        for mode, amplitude in zip(self.mode_set.supermodes, amplitudes):
-            total_field += amplitude * mode.field.data[slice_number]
-
-        return total_field
-
-    def generate_gif(
-        self,
-        *,
-        sub_sampling: int = 5,
-        mutliplicative_factor: float = -100,
-        delta_azimuth: float = 0,
-        save_directory: str = "new_figure.gif",
-        colormap: str = "bwr",
-        **kwargs,
-    ) -> None:
-        """
-        Generates a gif video of the mode propagation.
+    def animate_3d(self, *, filename=None, frames=80, fps=20, show=False):
+        """Animate the coherent transverse intensity along the solved taper.
 
         Parameters
         ----------
-        sub_sampling : int
-            Propagation undersampling factor for the video production.
-        mutliplicative_factor : float
-            Multiplicative factor for scaling.
-        save_directory : str
-            Directory to save the generated GIF.
-        delta_azimuth : float
-            Azimuthal change per frame.
-        **kwargs : dict
-            Additional keyword arguments for solver.
+        filename : str or pathlib.Path, optional
+            Standalone HTML, GIF or MP4 destination. Movie export requires
+            the animation extra and Playwright Chromium. MP4 also needs FFmpeg.
+        frames : int
+            Maximum number of stored propagation samples to display. Use
+            uniformly spaced t_eval positions for constant apparent speed.
+        fps : int
+            Playback rate in frames per second, between 1 and 60.
+        show : bool
+            Open the interactive viewer.
 
         Returns
         -------
-        Tuple: Propagation distances, amplitudes, and ITR list.
+        plotly.graph_objects.Figure
+            The surface height and color show intensity relative to the
+            maximum over displayed frames. Coordinates cover the solved
+            transverse domain. The lower strip shows the taper scale.
         """
-        sub_amplitudes = self.amplitudes[:, ::sub_sampling]
-        initial_amplitudes = self.amplitudes[:, 0]
+        import plotly.graph_objects as go
+        from scipy.interpolate import interp1d
+        from SuPyMode._movie import write_movie
 
-        sub_distance = self.distance[::sub_sampling].m_as("meter")
-        sub_itr = self._z_to_itr(sub_distance)
+        if type(frames) is not int or frames < 2:
+            raise ValueError("frames must be an integer of at least two.")
+        if type(fps) is not int or not 1 <= fps <= 60:
+            raise ValueError("fps must be an integer between 1 and 60.")
+        path = Path(filename) if filename is not None else None
+        if path and path.suffix.lower() not in (".html", ".gif", ".mp4"):
+            raise ValueError("Choose an .html, .gif or .mp4 filename.")
+        distance = self.distance.m_as("meter")
+        if len(distance) < 2:
+            raise ValueError("Propagation animation requires at least two sampled distances.")
+        selected = numpy.linspace(0, len(distance) - 1, min(frames, len(distance))).round().astype(int)
+        ratios = numpy.asarray(self.z_to_itr(self.distance))
+        samples = self.mode_set.model_parameters.itr_list
+        if ratios.min() < samples.min() - 1e-10 or ratios.max() > samples.max() + 1e-10:
+            raise ValueError("Propagation extends beyond the solved taper ratios.")
+        scale = numpy.clip(ratios[selected], samples.min(), samples.max())
+        grid = self.mode_set.grid
+        field = numpy.zeros((len(selected), len(grid.y), len(grid.x)), dtype=complex)
+        for mode, amplitudes in zip(self.supermodes, self.amplitudes, strict=True):
+            # Interpolate mode shapes only. Interpolating optical phases
+            # between propagation samples would introduce artificial fading.
+            local = interp1d(samples, mode.field.data, axis=0)(scale)
+            field += amplitudes[selected, None, None] * local
+        intensity = numpy.abs(field) ** 2
+        peak = intensity.max()
+        if not numpy.isfinite(peak) or peak <= 0:
+            raise ValueError("Animation requires finite, nonzero field intensity.")
+        intensity /= peak
 
-        total_field = self.get_field_combination(amplitudes=initial_amplitudes, itr=1.0)
-
-        x, y = numpy.mgrid[0 : total_field.shape[0], 0 : total_field.shape[1]]
-        grid = pyvista.StructuredGrid(x, y, total_field)
-
-        plotter = pyvista.Plotter(notebook=False, off_screen=True)
-        plotter.open_gif(save_directory, fps=20)
-        plotter.view_isometric()
-        # plotter.set_background('black', top='white')
-
-        plotter.add_mesh(
-            grid,
-            scalars=total_field,
-            style="surface",
-            show_edges=True,
-            edge_color="k",
-            colormap=colormap,
-            show_scalar_bar=False,
-            clim=[-100, 100],
+        background, ink, accent = "#091527", "#e7f1ff", "#61e1dc"
+        colors = [[0, "#102642"], [0.08, "#254e88"], [0.28, "#326dd1"], [0.55, "#25c6c2"],
+                  [0.8, "#f9c45d"], [1, "#fff3c2"]]
+        positions = distance * 1e3
+        axis = dict(showbackground=False, gridcolor="#29445e", zeroline=False, nticks=5)
+        x, y = grid.x * 1e6, grid.y * 1e6
+        span = max(numpy.ptp(x), numpy.ptp(y))
+        animation = []
+        for number, (index, ratio) in enumerate(zip(selected, scale, strict=True)):
+            position = positions[index]
+            surface = go.Surface(x=x * ratio, y=y * ratio, z=intensity[number], cmin=0, cmax=1,
+                                 colorscale=colors, showscale=False, lighting=dict(ambient=0.85, specular=0.12),
+                                 hovertemplate="x %{x:.2f} µm<br>y %{y:.2f} µm<br>Intensity %{z:.1%}<extra></extra>")
+            cursor = go.Scatter(x=[position, position], y=[-ratio, ratio], mode="lines+markers",
+                                line=dict(color="#ffd475", width=3), marker_size=6, hoverinfo="skip")
+            title = dict(text=f"<b>Mode propagation</b>     ·     z = {position:.4f} mm     ·     ITR = {ratio:.3f}",
+                         x=0.5, xanchor="center", font_size=20)
+            animation.append(go.Frame(name=str(number), data=[surface, cursor], traces=[0, 1],
+                                      layout=go.Layout(title=title)))
+        profile = go.Scatter(x=numpy.r_[positions, positions[::-1]], y=numpy.r_[ratios, -ratios[::-1]],
+                             mode="lines", fill="toself", fillcolor="rgba(97,225,220,0.2)",
+                             line=dict(color=accent, width=1.5), hoverinfo="skip")
+        figure = go.Figure(data=[*animation[0].data, profile], frames=animation)
+        timing = dict(frame=dict(duration=round(1000 / fps), redraw=True), transition=dict(duration=0),
+                      mode="immediate", fromcurrent=True)
+        figure.update_layout(
+            template="none", paper_bgcolor=background, plot_bgcolor=background, showlegend=False,
+            title=animation[0].layout.title, height=750, margin=dict(t=75, b=125, l=52, r=52),
+            annotations=[dict(text="Relative intensity  ·  height and color share one peak across all frames",
+                              x=0.5, y=1.02, xref="paper", yref="paper", showarrow=False,
+                              font=dict(size=14, color=accent))],
+            font=dict(family="Arial, sans-serif", color=ink, size=13),
+            scene=dict(domain=dict(y=[0.16, 1]), uirevision="camera",
+                       camera=dict(eye=dict(x=1.05, y=-1.65, z=0.92), projection_type="orthographic"),
+                       aspectmode="manual", aspectratio=dict(x=1.35*numpy.ptp(x)/span, y=1.35*numpy.ptp(y)/span, z=0.72),
+                       xaxis=dict(axis, title="x (µm)", tickmode="array",
+                                  tickvals=numpy.linspace(x.min(), x.max(), 5)[1:-1]*scale.max(), tickformat=".3~g",
+                                  range=[x.min()*scale.max(), x.max()*scale.max()]),
+                       yaxis=dict(axis, title="y (µm)", tickmode="array",
+                                  tickvals=numpy.linspace(y.min(), y.max(), 5)[1:-1]*scale.max(), tickformat=".3~g",
+                                  range=[y.min()*scale.max(), y.max()*scale.max()]),
+                       zaxis=dict(axis, title="", range=[0, 1.02], tickformat=".0%")),
+            xaxis=dict(title="Propagation distance (mm)", range=[positions[0], positions[-1]], showgrid=False),
+            yaxis=dict(domain=[0, 0.1], visible=False, range=[-1.25*ratios.max(), 1.25*ratios.max()]),
+            updatemenus=[dict(type="buttons", direction="right", x=0, xanchor="left", y=-0.15,
+                              bgcolor="#183659", showactive=False, buttons=[
+                                  dict(label="Play", method="animate", args=[None, timing]),
+                                  dict(label="Pause", method="animate", args=[[None], dict(mode="immediate",
+                                       frame=dict(duration=0), transition=dict(duration=0))])])],
         )
-
-        pts = grid.points.copy()
-        azimuth = 0
-        for z, amplitudes, itr in zip(sub_distance, sub_amplitudes.T, sub_itr):
-            print(f"itr: {itr}")
-            plotter.camera.elevation = -20
-            plotter.camera.azimuth = azimuth
-            azimuth += delta_azimuth
-
-            structure = self.mode_set.get_slice_structure(itr=itr, add_symmetries=True)
-            total_field = (
-                structure.get_field_combination(amplitudes, Linf_normalization=True)
-                * mutliplicative_factor
-            )
-
-            pts[:, -1] = total_field.T.ravel()
-            plotter.update_coordinates(pts, render=True)
-            plotter.update_scalars(total_field.T.ravel(), render=False)
-            plotter.add_title(
-                f"ITR: {itr: .3f}\t  z: {z: .3e}",
-                font="courier",
-                color="w",
-                font_size=20,
-            )
-
-            plotter.write_frame()
-
-        plotter.close()
-
-
-# -
+        if path:
+            if path.suffix.lower() == ".html":
+                figure.write_html(path, auto_play=False)
+            else:
+                write_movie(figure=figure, path=path, fps=fps)
+        if show:
+            figure.show()
+        return figure

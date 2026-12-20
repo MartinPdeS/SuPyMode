@@ -1,6 +1,7 @@
 # #!/usr/bin/env python
 # # -*- coding: utf-8 -*-
 
+from functools import cached_property
 import numpy
 import matplotlib.pyplot as plt
 from mpl_toolkits.axes_grid1 import make_axes_locatable
@@ -40,7 +41,11 @@ class Field:
             The parent supermode from which this field is derived.
         """
         self.supermode = supermode
-        self.data = self.supermode.get_fields()
+
+    @cached_property
+    def data(self):
+        """Return Cartesian samples in inverse metres, shaped (slices, y, x)."""
+        return self.supermode.get_fields()
 
     def _get_symmetrize_vector(self, *args, **kwargs):
         """
@@ -196,9 +201,12 @@ class Field:
             itr_baseline=self.itr_list, itr_list=itr, slice_list=slice_number
         )
 
-        fields = self.supermode.get_fields()
+        from SuPyMode._fem_mode import ElementMode
 
-        fields = numpy.take(fields, slice_list, axis=0)
+        if isinstance(self.supermode, ElementMode) and "data" not in self.__dict__:
+            fields = numpy.stack([self.supermode.sample(values=self.supermode.fields[:, index]) for index in slice_list])
+        else:
+            fields = numpy.take(self.data, slice_list, axis=0)
         if add_symmetries:
             fields = self._get_symmetrized_field(fields)
 

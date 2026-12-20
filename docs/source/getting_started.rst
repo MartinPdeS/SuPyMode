@@ -9,6 +9,16 @@ Install and verify
    $ python -m pip install SuPyMode
    $ python -c "import SuPyMode; print(SuPyMode.__version__)"
 
+To run the downloadable examples, install the documentation extra.
+The optional FEM examples need OptiFEM and a FiberFusing build exposing
+``material_regions``. Movie export also uses Playwright Chromium and, for
+MP4, FFmpeg. See :doc:`/gallery/propagation/plot_mode_animation` for the
+interactive version, which runs in the browser without movie export.
+
+.. code-block:: console
+
+   $ python -m pip install "SuPyMode[documentation]"
+
 Units and validation
 --------------------
 
@@ -76,6 +86,9 @@ for learning the API.
            Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC),
        ],
    )
+   mesh = solver.build_grid()
+   mesh.plot(show_grid=True)
+
    modes = solver.solve()
    modes.plot_index()
 
@@ -96,9 +109,11 @@ The launch puts unit amplitude in ``LP01`` and zero amplitude in the other modes
 ``output_power`` is the fraction of launch power in ``LP01`` at the taper output.
 ``result.distance`` is a length quantity that can also be passed as ``t_eval``.
 
-To inspect the mesh before solving, use
-``solver.build_grid().plot()``. To inspect
-mode shapes after solving, use ``modes.plot_field()``.
+The first figure shows the simulated quadrant. Grid lines pass through
+the sample coordinates. Check that the core spans multiple samples and
+repeat with finer spacing before interpreting the coupling. See
+:doc:`/gallery/workflow/plot_rasterization` for a resolution comparison.
+Use ``modes.plot_field()`` to inspect the solved fields.
 
 For a full-domain bundle, compare the Cartesian cells and fitted triangles
 in :doc:`/gallery/workflow/plot_bundle_grids`. The fitted example requires

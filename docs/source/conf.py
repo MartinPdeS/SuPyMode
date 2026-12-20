@@ -10,7 +10,7 @@ package_name = "SuPyMode"
 docs_source = Path(__file__).resolve().parent
 sys.path.insert(0, str(docs_source))
 
-gallery_sections = ["workflow", "alpha_profile", "validation", "extra"]
+gallery_sections = ["workflow", "fibers", "couplers", "alpha_profile", "propagation", "numerics", "validation"]
 
 globals().update(
     configure(
@@ -30,6 +30,7 @@ globals().update(
         gallery_options={
             "image_scrapers": ("matplotlib", "pyvista"),
             "abort_on_example_error": True,
+            "remove_config_comments": True,
         },
         extension_additions=["pyvista.ext.plot_directive"],
         logo_text="",
@@ -41,6 +42,13 @@ globals().update(
         },
     )
 )
+
+# Ignore generated pages from removed examples in incremental checkouts.
+for page in (docs_source / "gallery").glob("*/*.rst"):
+    section = page.parent.name
+    example = docs_source.parent / "examples" / section / page.with_suffix(".py").name
+    if section not in gallery_sections or (page.stem.startswith("plot_") and not example.exists()):
+        exclude_patterns.append(page.relative_to(docs_source).as_posix())
 
 napoleon_custom_sections = [("Extra Parameters", "params_style")]
 autosectionlabel_maxdepth = 1

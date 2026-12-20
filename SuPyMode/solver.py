@@ -7,6 +7,8 @@ from SuPyMode._longitudinal import BundleTaper
 from FiberFusing import FiberBundle
 from PyFinitDiff import Boundaries, BoundaryValue
 from SuPyMode._adaptive import solve_adaptive
+from SuPyMode._reduction import ReducedBasis
+from SuPyMode._convergence import Convergence
 from SuPyMode._solver import _EigenmodeSolver
 from SuPyMode.cross_section import CrossSection
 from SuPyMode.grid import FiniteDifference, FiniteElement, Mesh
@@ -69,6 +71,12 @@ class ModeSolver:
         Boundary conditions for each independent symmetry solve.
     grid : FiniteDifference or FiniteElement
         Transverse discretization. FEM requires zero exterior boundaries.
+    auto_convergence : Convergence, optional
+        Refine the transverse grid until successive observables stabilize.
+    accelerated : bool, optional
+        Use symmetric sparse factorization ordering for FEM.
+    reduction : ReducedBasis, optional
+        Reuse FEM snapshots with a full-space residual check.
     n_modes : int, optional
         Number of retained modes per boundary solve.
     n_extra_candidates : int, optional
@@ -102,6 +110,9 @@ class ModeSolver:
     wavelength: Quantity
     boundaries: Sequence[Boundaries]
     grid: FiniteDifference | FiniteElement
+    auto_convergence: Convergence | None = None
+    accelerated: bool = True
+    reduction: ReducedBasis | None = None
     n_modes: int = 4
     n_extra_candidates: int = 4
     slice_algorithm: Literal["adaptive", "linear"] = "adaptive"
@@ -117,6 +128,15 @@ class ModeSolver:
 
     def __post_init__(self):
         """Check quantities and discrete solver settings."""
+        if self.auto_convergence is not None and not isinstance(self.auto_convergence, Convergence):
+            raise TypeError("auto_convergence must be a Convergence configuration.")
+        if type(self.accelerated) is not bool:
+            raise TypeError("accelerated must be a boolean.")
+        if self.reduction is not None:
+            if not isinstance(self.reduction, ReducedBasis) or not isinstance(self.grid, FiniteElement):
+                raise TypeError("reduction requires ReducedBasis and FiniteElement.")
+            if self.reduction.maximum_basis_size < self.n_modes + self.n_extra_candidates:
+                raise ValueError("maximum_basis_size must accommodate all mode candidates.")
         if not isinstance(self.cross_section, (CrossSection, FiberBundle)):
             raise TypeError("cross_section must be a CrossSection or FiberBundle.")
         validate_quantity(
@@ -187,12 +207,14 @@ class ModeSolver:
 
     def solve(self) -> ModeSet:
         """Solve on a fresh mesh and return tracked modes and the final grid."""
+        if self.auto_convergence is not None:
+            return self.auto_convergence.run(solver=self)
         section = self.cross_section
         geometry, linear = self.grid.prepare(section=section, wavelength=self.wavelength)
         if isinstance(self.grid, FiniteElement):
             from SuPyMode._fem import FiniteElementSolver
             solver_type = FiniteElementSolver
-            options = {"grid": self.grid, "linear": linear, "element_index": getattr(geometry, "element_index", None)}
+            options = {"reduction": self.reduction, "accelerated": self.accelerated, "grid": self.grid, "linear": linear, "element_index": getattr(geometry, "element_index", None)}
             stencil = {}
         else:
             solver_type = _EigenmodeSolver
@@ -258,8 +280,9 @@ class ModeSolver:
         result.solve_settings.update(
             {
                 "grid_type": type(self.grid).__name__,
-                **{item.name: getattr(self.grid, item.name) for item in fields(self.grid) if item.name != "padding"},
-                "padding_meter": self.grid.padding.m_as("meter"),
+                **{item.name + "_meter" if isinstance(value, Quantity) else item.name:
+                   value.m_as("meter") if isinstance(value, Quantity) else value
+                   for item in fields(self.grid) for value in [getattr(self.grid, item.name)] if value is not None},
                 "n_slices": self.n_slices,
                 "retained_slices": len(result.model_parameters.itr_list),
                 "slice_algorithm": self.slice_algorithm,
@@ -282,6 +305,14 @@ class ModeSolver:
                 eigenvalue_tolerance=1e-11, interior_nodes=len(native.interior),
                 triangle_count=len(native.space.cells),
             )
+            result.solve_settings.update(accelerated=self.accelerated, full_solves=sum(item.full_solves for item in solvers))
+            if self.reduction is not None:
+                projections = [item.projection for item in solvers]
+                result.solve_settings.update(reduced_solves=sum(item.accepted for item in projections),
+                                             rejected_projections=sum(item.rejected for item in projections),
+                                             maximum_residual=max(item.worst for item in projections),
+                                             basis_size=max(item.vectors.shape[1] for item in projections),
+                                             reduction_tolerance=self.reduction.tolerance)
             if self.grid.field_refinement_steps:
                 pilot_calls = sum(solver.pilot_calls for solver in solvers)
                 result.solve_settings.update(
@@ -329,6 +360,10 @@ class ModeSolver:
             "n_slices": tuple(slice_counts),
             "n_modes": tuple(mode_counts),
         }
+        if sweeps["resolution"] and isinstance(self.grid, FiniteElement) and (
+            self.grid.minimum_element_size is not None or self.grid.maximum_element_size is not None
+        ):
+            raise ValueError("Physical mesh sizes fix the FEM mesh. Use auto_convergence for transverse refinement.")
         if not any(sweeps.values()):
             raise ValueError("Supply at least one refinement setting.")
         section = self.cross_section

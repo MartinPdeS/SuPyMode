@@ -2,10 +2,13 @@
 
 import numpy
 from SuPyMode._solver import _EigenmodeSolver
+from SuPyMode._fem_mode import ElementBasis, ElementMode
+from SuPyMode._reduction import Projection
+from SuPyMode.modes import WeakModeMatch
 
 try:
     import OptiFEM
-    from scipy.sparse.linalg import eigsh
+    from scipy.sparse.linalg import LinearOperator, eigsh, splu
     from scipy.ndimage import map_coordinates
 except ImportError as error:
     raise ImportError("Install SuPyMode[fem] to use FiniteElement.") from error
@@ -75,11 +78,14 @@ class GradientJumps:
 class FiniteElementSolver(_EigenmodeSolver):
     """Reuse OptiFEM operators throughout a uniformly scaled taper."""
 
-    def prepare_boundary(self, *, boundaries, n_modes, n_candidates, grid, linear, element_index):
+    def prepare_boundary(self, *, boundaries, n_modes, n_candidates, grid, linear, element_index, reduction, accelerated):
         """Assemble interior operators on a zero-field rectangular domain."""
         self.count = n_candidates
         self.set_boundaries(**{face: getattr(boundaries, face).value.lower() for face in ("left", "right", "top", "bottom")})
-        # Initialize the native ModeSet exporter without building an FD stencil.
+        self.accelerated = accelerated
+        self.projection = None
+        self.full_solves = 0
+        # Initialize common boundary metadata without building an FD stencil.
         self.initialize(model_parameters=self.model_parameters, finit_matrix=numpy.empty((3, 0)), n_computed_mode=n_candidates, n_sorted_mode=n_modes)
         height, width = self.mesh.shape
         # Multiplying a rounded Cartesian step can put the last sample outside the mesh.
@@ -147,30 +153,59 @@ class FiniteElementSolver(_EigenmodeSolver):
             if element_index is not None:
                 element_index = element_index[linear.parent_cells]
 
-        self.grid_nodes = None
-        if element_index is None and not grid.refinement_levels and not self.refinement_history and len(space.points) == self.mesh.size:
-            columns, rows = numpy.rint(coordinates).astype(int).T
-            self.grid_nodes = numpy.argsort(rows * width + columns)
+        self.basis = ElementBasis(space=space, origin=numpy.array([self.model_parameters.x_vector[0],
+                                                                  self.model_parameters.y_vector[0]]),
+                                  permittivity=permittivity)
+        if reduction is not None:
+            self.projection = Projection(solver=self, settings=reduction)
 
     def _probe_slice(self, ratio, guess_index):
-        """Return mass-orthonormal columns and negative squared scaled betas."""
+        """Compute mass-orthonormal candidates on the reference mesh."""
         squared = (self.model_parameters.wavenumber * ratio) ** 2
-        # The maximum material index bounds every effective index from above.
-        values, fields = eigsh(self.stiffness - squared * self.weighted, M=self.mass, k=self.count, sigma=-squared * self.maximum, v0=self.start, tol=1e-11)
+        if self.projection is not None:
+            reduced = self.projection.solve(squared=squared)
+            if reduced is not None:
+                return reduced
+        self.full_solves += 1
+        operator = self.stiffness - squared * self.weighted
+        shift = -squared * self.maximum
+        inverse = None
+        if self.accelerated:
+            # The shifted system is positive definite with zero outer trace.
+            factor = splu((operator - shift * self.mass).tocsc(), permc_spec="MMD_AT_PLUS_A",
+                          diag_pivot_thresh=0.0, options={"SymmetricMode": True})
+            inverse = LinearOperator(operator.shape, matvec=factor.solve, dtype=float)
+        values, fields = eigsh(operator, M=self.mass, k=self.count, sigma=shift, OPinv=inverse,
+                               v0=self.start, tol=1e-11)
         if numpy.any(values >= 0):
             raise ValueError("FEM candidate has nonpositive beta squared. Reduce the candidate count or enlarge the domain.")
+        if self.projection is not None:
+            self.projection.enrich(fields=fields)
         return fields, values
 
     def _finish_adaptive(self, parameters, fields, eigenvalues, overlaps, auto_label):
-        """Sample tracked fields on the original Cartesian grid for ModeSet."""
-        sampled = []
-        for mode in fields:
-            full = numpy.zeros((len(self.space.points), mode.shape[1]))
-            full[self.interior] = mode
-            if self.grid_nodes is not None:
-                sampled.append(full[self.grid_nodes])
-            else:
-                sampled.append(numpy.column_stack([self.space.sample_grid(values=column, x=self.x, y=self.y).ravel() for column in full.T]))
-        if any(not numpy.isfinite(field).all() for field in sampled):
-            raise RuntimeError("FEM interpolation failed on the Cartesian output grid.")
-        super()._finish_adaptive(parameters, sampled, eigenvalues, overlaps, auto_label)
+        """Restore zero boundary nodes and normalize on the physical triangles."""
+        self.solved = []
+        self.matches = []
+        labels = [f"LP{azimuthal}{radial}{suffix}"
+                  for azimuthal, radial in ((0, 1), (1, 1), (2, 1), (0, 2), (3, 1), (1, 2), (4, 1),
+                                            (2, 2), (0, 3), (5, 1), (3, 2), (1, 3), (6, 1))
+                  for suffix in (("_a", "_b") if azimuthal else ("",))]
+        for rank, index in enumerate(numpy.argsort(eigenvalues[:, -1], kind="stable")):
+            full = numpy.zeros((len(self.space.points), len(parameters.itr_list)))
+            full[self.interior] = fields[index] / parameters.itr_list
+            number = self.mode_number + rank
+            mode = ElementMode(basis=self.basis, fields=full, eigenvalues=eigenvalues[index],
+                               model_parameters=parameters, boundaries=self.boundaries,
+                               solver_number=self.solver_number, mode_number=number,
+                               label=labels[rank] if auto_label and rank < len(labels) else f"mode_{number}")
+            self.solved.append(mode)
+            for step in numpy.flatnonzero(overlaps[index] < 0.5):
+                self.matches.append(WeakModeMatch(mode=mode, slice_index=int(step),
+                                                  inverse_taper_ratio=float(parameters.itr_list[step]),
+                                                  overlap=float(overlaps[index, step])))
+
+    def collect_modes(self, *, mode_set, n_modes):
+        """Attach the nodal basis and its weak assignments."""
+        mode_set.supermodes.extend(self.solved)
+        mode_set._weak_mode_matches.extend(self.matches)

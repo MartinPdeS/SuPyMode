@@ -207,6 +207,22 @@ class ModeSet(ModeSetPlots):
         """
         if not modes or len({mode.solver_number for mode in modes}) != 1:
             raise ValueError("Select modes from a single boundary solve.")
+        if hasattr(modes[0], "basis"):
+            mass = modes[0].basis.mass
+            if any(mode.basis is not modes[0].basis for mode in modes):
+                raise ValueError("Tracking requires a common finite element mesh.")
+            ratios = self.model_parameters.itr_list
+            matched = numpy.full((len(modes), len(ratios)), numpy.nan)
+            subspace = numpy.full(len(ratios), numpy.nan)
+            previous = None
+            for index, ratio in enumerate(ratios):
+                vectors = numpy.column_stack([mode.fields[:, index] for mode in modes]) * ratio
+                if previous is not None:
+                    overlaps = previous.T @ (mass @ vectors)
+                    matched[:, index] = numpy.abs(overlaps.diagonal())
+                    subspace[index] = numpy.clip(numpy.linalg.svd(overlaps, compute_uv=False)[-1], 0, 1)
+                previous = vectors
+            return matched, subspace
         fields = [
             mode.field.data.reshape(len(self.model_parameters.itr_list), -1)
             for mode in modes
@@ -256,6 +272,9 @@ class ModeSet(ModeSetPlots):
         fundamental_supermodes = [candidates[0]]
 
         def absolute_overlap(mode_0: SUPERMODE, mode_1: SUPERMODE) -> float:
+            if hasattr(mode_0, "basis"):
+                return float(abs(mode_0.fields[:, 0]) @ (mode_0.basis.mass @ abs(mode_1.fields[:, 0]))
+                             * self.model_parameters.itr_list[0]**2)
             field_0 = numpy.abs(mode_0.field.data[0])
             norm_0 = field_0.sum()
             field_0 /= numpy.sqrt(norm_0)

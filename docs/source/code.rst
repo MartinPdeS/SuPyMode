@@ -27,7 +27,13 @@ Mode calculation
 .. autoclass:: SuPyMode.ModeSolver
    :members:
 
+.. autoclass:: SuPyMode.Convergence
+   :members: targets
+
+.. autoclass:: SuPyMode.ReducedBasis
+
 .. autoclass:: SuPyMode.ModeSet
+   :inherited-members: ModeSetPlots
    :members:
 
 Taper and propagation

@@ -7,6 +7,8 @@ propagated power. Two tapers reach the same final radius over different
 lengths, so both can reuse one transverse mode solve.
 """
 
+# sphinx_gallery_thumbnail_number = 2
+
 # %%
 # Solve the local modes
 # ---------------------
@@ -27,7 +29,6 @@ from SuPyMode import (
     ureg,
 )
 
-
 def make_taper(*, length_scale: int) -> Taper:
     """Scale both draw lengths to preserve the shape as a function of z/L."""
     taper = Taper(
@@ -43,7 +44,6 @@ def make_taper(*, length_scale: int) -> Taper:
     taper.initialize()
     return taper
 
-
 short_taper = make_taper(length_scale=1)
 long_taper = make_taper(length_scale=8)
 section = CrossSection(
@@ -58,11 +58,23 @@ solver = ModeSolver(
     grid=FiniteDifference(resolution=55),
     boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC)],
     n_modes=4,
+    adaptive_max_slices=65,
     n_extra_candidates=4,
     inverse_taper_ratio_end=float(
         min(min(short_taper.itr_list), min(long_taper.itr_list))
     ),
 )
+
+# %%
+# Inspect the rasterized index
+# ----------------------------
+# The raster covers the symmetry domain. Reflected fields can extend beyond it.
+# The array uses (y, x) order. Grid lines pass through sample coordinates.
+mesh = solver.build_grid()
+mesh.plot(show_grid=True)
+
+# %%
+# Solve the local modes
 modes = solver.solve()
 ratios = modes.model_parameters.itr_list
 fundamental = modes.by_label("LP01")
@@ -112,6 +124,7 @@ for row, mode in zip(field_axes, (fundamental, radial_mode), strict=True):
 field_figure.supxlabel("Transverse x (µm)")
 field_figure.supylabel("Transverse y (µm)")
 _ = field_figure.colorbar(image, ax=field_axes, label="Field intensity / panel peak")
+plt.show()
 
 # %%
 # Read the gap and coupling on the slice grid
@@ -133,6 +146,7 @@ spectral_axes[1].set(
 spectral_axes[1].invert_xaxis()
 for axis in spectral_axes:
     axis.grid(alpha=0.2)
+plt.show()
 
 # %%
 # Propagate through a short and a long taper
@@ -178,3 +192,4 @@ power_axes[1].set(
 power_axes[1].legend(ncols=2, fontsize="small")
 for axis in power_axes:
     axis.grid(alpha=0.2)
+plt.show()

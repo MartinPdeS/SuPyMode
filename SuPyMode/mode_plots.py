@@ -18,6 +18,65 @@ if TYPE_CHECKING:
 
 class ModeSetPlots(object):
 
+    def plot_field_interactive(self, *, mode=0, show=True):
+        """Return a Plotly intensity map with a taper slider.
+
+        Parameters
+        ----------
+        mode : int
+            Zero-based mode position. The color scale spans all slices.
+        show : bool
+            Open the Plotly viewer. Coordinates are in µm.
+        """
+        import plotly.graph_objects as go
+
+        selected = self[mode]
+        intensity = numpy.abs(selected.field.data) ** 2
+        ratios = self.model_parameters.itr_list
+        peak = intensity.max()
+        frames = []
+        steps = []
+        for position, ratio in enumerate(ratios):
+            trace = go.Heatmap(x=self.grid.x * ratio * 1e6, y=self.grid.y * ratio * 1e6,
+                               z=intensity[position], zmin=0, zmax=peak,
+                               colorscale="Magma", colorbar_title="|ψ|² (m⁻²)")
+            frames.append(go.Frame(name=str(position), data=[trace]))
+            steps.append(dict(method="animate", label=f"{ratio:.6g}",
+                              args=[[str(position)], dict(mode="immediate", frame=dict(duration=0, redraw=True),
+                                                          transition=dict(duration=0))]))
+        figure = go.Figure(data=frames[0].data, frames=frames)
+        figure.update_layout(template="plotly_white", title=selected.label, xaxis_title="x (µm)",
+                             yaxis_title="y (µm)", yaxis_scaleanchor="x",
+                             sliders=[dict(currentvalue=dict(prefix="Inverse taper ratio "), steps=steps)])
+        if show:
+            figure.show()
+        return figure
+
+    def plot_tracking_interactive(self, *, solver_number=0, show=True):
+        """Return a Plotly comparison of individual and subspace overlaps.
+
+        Parameters
+        ----------
+        solver_number : int
+            Boundary sector to inspect.
+        show : bool
+            Open the Plotly viewer.
+        """
+        import plotly.graph_objects as go
+
+        modes = [mode for mode in self if mode.solver_number == solver_number]
+        matched, subspace = self.tracking_overlaps(modes=modes)
+        ratios = self.model_parameters.itr_list[1:]
+        figure = go.Figure()
+        for mode, values in zip(modes, matched, strict=True):
+            figure.add_scatter(x=ratios, y=values[1:], name=mode.label, mode="lines+markers")
+        figure.add_scatter(x=ratios, y=subspace[1:], name="Subspace", line_dash="dash", mode="lines+markers")
+        figure.update_layout(template="plotly_white", title="Mode continuity", hovermode="x unified",
+                             xaxis_title="Inverse taper ratio", yaxis_title="Adjacent overlap")
+        if show:
+            figure.show()
+        return figure
+
     @staticmethod
     def test_valid_input(
         user_input, valid_inputs: list, variable_name: str = ""
@@ -53,7 +112,7 @@ class ModeSetPlots(object):
         ValueError
             If the category or input type is unsupported.
         """
-        from SuPyMode.supermode import SUPERMODE
+        from SuPyMode._fem_mode import ElementMode
 
         if isinstance(mode_of_interest, str):
             match mode_of_interest:
@@ -68,11 +127,11 @@ class ModeSetPlots(object):
                         f"Unrecognized mode category '{mode_of_interest}'. Expected 'fundamental', 'non-fundamental', or 'all'."
                     )
 
-        if isinstance(mode_of_interest, SUPERMODE):
+        if isinstance(mode_of_interest, (SUPERMODE, ElementMode)):
             return [mode_of_interest]
 
         if isinstance(mode_of_interest, list) and all(
-            isinstance(item, SUPERMODE) for item in mode_of_interest
+            isinstance(item, (SUPERMODE, ElementMode)) for item in mode_of_interest
         ):
             return mode_of_interest
 

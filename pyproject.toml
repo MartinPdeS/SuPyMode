@@ -39,6 +39,7 @@ dependencies = [
     "numpy>=2.0.0",
     "TypedUnit>=0.6.0,<0.7",
     "matplotlib>=3.8",
+    "plotly>=6.1.1",
     "pydantic",
     "PyFinitDiff>=3,<4",
     "FiberFusing>=3,<4",
@@ -58,11 +59,13 @@ Issues = "https://github.com/MartinPdeS/SuPyMode/issues"
 Documentation = "https://martinpdes.github.io/SuPyMode/"
 
 [project.optional-dependencies]
+animation = ["playwright>=1.45", "pillow>=10"]
 fem = ["OptiFEM>=0.12.0"]
 release = ["martinpdes-maintenance"]
 testing = ["martinpdes-maintenance[testing]", "PyFiberModes>=1.2,<2"]
 documentation = [
     "MartinPdeS-docs",
+    "ipython",
     "PyFiberModes>=1.2,<2",
     "OptiFEM>=0.12.0; python_version >= '3.12'",
     "PyOptik",

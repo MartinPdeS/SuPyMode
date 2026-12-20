@@ -12,7 +12,7 @@ from SuPyMode.model_parameters import ModelParameters
 from SuPyMode.supermode import SUPERMODE
 from SuPyMode.units import ureg
 
-_FORMAT_VERSION = 2
+_FORMAT_VERSION = 3
 _BOUNDARY_SIDES = ("left", "right", "top", "bottom")
 _ARRAY_UNITS = {
     "mesh": "dimensionless",
@@ -39,6 +39,7 @@ def save_modes(*, mode_set, filename: Path | str) -> Path:
         "itr": parameters.itr_list,
     }
     if mode_set.grid.cells is not None:
+        arrays["permittivity"] = mode_set[0].basis.permittivity
         arrays["points_meter"] = mode_set.grid.points
         arrays["cells"] = mode_set.grid.cells
     if mode_set.grid.element_index is not None:
@@ -68,7 +69,7 @@ def save_modes(*, mode_set, filename: Path | str) -> Path:
         "dx_meter": parameters.dx,
         "dy_meter": parameters.dy,
         "array_units": _ARRAY_UNITS,
-        "field_axes": ["grid_point", "itr_slice"],
+        "field_axes": ["node" if mode_set.grid.cells is not None else "grid_point", "itr_slice"],
         "solve_settings": mode_set.solve_settings,
         "modes": channels,
         "weak_matches": [{"mode_index": mode_indices[id(match.mode)], "slice_index": match.slice_index, "overlap": match.overlap} for match in mode_set.weak_mode_matches if id(match.mode) in mode_indices],
@@ -117,21 +118,33 @@ def load_modes(*, mode_set_type, filename: Path | str):
             element_index=archive.get("element_index"),
             cells=archive["cells"] if triangular else None,
         )
+        if triangular:
+            import OptiFEM
+            from SuPyMode._fem_mode import ElementBasis, ElementMode
+
+            origin = numpy.array([parameters.x_vector[0], parameters.y_vector[0]])
+            space = OptiFEM.FunctionSpace(points=mode_set.grid.points - origin, cells=mode_set.grid.cells)
+            basis = ElementBasis(space=space, origin=origin, permittivity=archive["permittivity"])
         for index, channel in enumerate(metadata["modes"]):
             if type(channel["solver_number"]) is not int or channel["solver_number"] < 0:
                 raise ValueError("An archived solver number must be a nonnegative integer.")
             boundaries = Boundaries(**{side: getattr(BoundaryValue, channel["boundaries"][side]) for side in _BOUNDARY_SIDES})
-            mode = SUPERMODE._from_solution(
-                mode_number=index,
-                fields=archive[f"fields_{index}"],
-                index=archive[f"index_{index}"],
-                betas=archive[f"beta_{index}"],
-                eigenvalues=archive[f"eigenvalues_{index}"],
-                model_parameters=parameters,
-                boundaries=boundaries,
-            )
-            mode.label = channel["label"]
-            mode.solver_number = channel["solver_number"]
+            if triangular:
+                mode = ElementMode(basis=basis, model_parameters=parameters, boundaries=boundaries,
+                                   mode_number=index, solver_number=channel["solver_number"], label=channel["label"],
+                                   fields=archive[f"fields_{index}"], eigenvalues=archive[f"eigenvalues_{index}"])
+            else:
+                mode = SUPERMODE._from_solution(
+                    mode_number=index,
+                    fields=archive[f"fields_{index}"],
+                    index=archive[f"index_{index}"],
+                    betas=archive[f"beta_{index}"],
+                    eigenvalues=archive[f"eigenvalues_{index}"],
+                    model_parameters=parameters,
+                    boundaries=boundaries,
+                )
+                mode.label = channel["label"]
+                mode.solver_number = channel["solver_number"]
             mode_set.supermodes.append(mode)
         if not mode_set.supermodes:
             raise ValueError("The archive contains no modes.")

@@ -125,6 +125,47 @@ class Mesh:
         lines.extend(((self.x[0], value), (self.x[-1], value)) for value in self.y)
         return numpy.asarray(lines) * scale
 
+    def plot_interactive(self, *, show_grid=True, scale=1.0, show=True):
+        """Return a Plotly index map with optional simulation edges.
+
+        Parameters
+        ----------
+        show_grid, show : bool
+            Include grid lines and open the Plotly viewer, respectively.
+        scale : float
+            Positive inverse taper ratio. Display coordinates are in µm.
+        """
+        import plotly.graph_objects as go
+        from plotly.colors import sample_colorscale
+
+        if not numpy.isfinite(scale) or scale <= 0:
+            raise ValueError("scale must be positive and finite.")
+        figure = go.Figure()
+        factor = 1e6 * scale
+        if self.element_index is None:
+            figure.add_heatmap(x=self.x * factor, y=self.y * factor, z=self.refractive_index,
+                               colorscale="Viridis", colorbar_title="Index", zsmooth=False)
+        else:
+            materials = numpy.unique(self.element_index)
+            span = numpy.ptp(materials) or 1.0
+            for index in materials:
+                triangles = self.points[self.cells[self.element_index == index, :3]] * factor
+                paths = numpy.pad(triangles, ((0, 0), (0, 1), (0, 0)), constant_values=numpy.nan).reshape(-1, 2)
+                color = sample_colorscale("Viridis", [(index - materials[0]) / span])[0]
+                figure.add_scatter(x=paths[:, 0], y=paths[:, 1], mode="lines", fill="toself",
+                                   fillcolor=color, line=dict(width=0, color=color), name=f"n = {index:.7g}",
+                                   hoveron="fills", hoverinfo="name")
+        if show_grid:
+            edges = self.segments(scale=scale) * 1e6
+            paths = numpy.pad(edges, ((0, 0), (0, 1), (0, 0)), constant_values=numpy.nan).reshape(-1, 2)
+            figure.add_scattergl(x=paths[:, 0], y=paths[:, 1], mode="lines", name="Grid",
+                                 hoverinfo="skip", line=dict(width=0.7, color="rgba(25,30,45,0.55)"))
+        figure.update_layout(template="plotly_white", xaxis_title="x (µm)", yaxis_title="y (µm)",
+                             yaxis_scaleanchor="x", title="Refractive index")
+        if show:
+            figure.show()
+        return figure
+
     @matplotlib_plot()
     def plot(self, *, show_grid: bool = True, scale: float = 1.0) -> plt.Figure:
         """Plot the sampled index and simulation grid.

@@ -41,13 +41,29 @@ def _match(*, previous: _Sample, candidates: _Sample) -> _Match:
     else:
         # Generalized symmetric eigenvectors are already mass-orthonormal.
         overlaps = previous_fields.T @ (previous.mass @ candidate_fields)
-    indices = _match_modes(overlaps)
+    indices = numpy.asarray(_match_modes(overlaps), dtype=int)
     selected_overlaps = overlaps[numpy.arange(len(indices)), indices]
     signs = numpy.where(selected_overlaps < 0, -1.0, 1.0)
+    aligned = candidate_fields[:, indices] * signs
+    selected = candidates.eigenvalues[indices]
+    # Only rotate numerically degenerate eigenvectors. Near a resolved
+    # crossing a rotation would no longer solve the eigenproblem.
+    if previous.mass is not None:
+        remaining = set(range(len(indices)))
+        while remaining:
+            first = min(remaining)
+            group = sorted(i for i in remaining if abs(selected[i] - selected[first]) <= 64 * numpy.spacing(abs(selected[first])))
+            remaining.difference_update(group)
+            if len(group) < 2:
+                continue
+            block = overlaps[numpy.ix_(group, indices[group])]
+            left, singular, right = numpy.linalg.svd(block)
+            aligned[:, group] = candidate_fields[:, indices[group]] @ (right.T @ left.T)
+            selected_overlaps[group] = numpy.diag((left * singular) @ left.T)
     return _Match(
         _Sample(
             candidates.ratio,
-            candidate_fields[:, indices] * signs,
+            aligned,
             candidates.eigenvalues[indices],
             candidates.mass,
         ),

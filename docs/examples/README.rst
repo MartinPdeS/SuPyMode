@@ -1,6 +1,4 @@
-.. _examples_gallery:
+SuPyMode examples
+=================
 
-Examples
-========
-
-A gallery of examples and that showcase how SuPyMode can be used. Some examples demonstrate the use of the API in general and some demonstrate specific applications in tutorial form.
+Start with geometry and grids, then choose a device, a propagation study or a numerical check.

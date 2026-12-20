@@ -7,9 +7,11 @@ from .propagation import ModalTransfer, Propagation
 from .solver import Boundaries, BoundaryValue, ConvergencePoint, ConvergenceReport, ModeSolver
 from .taper import Taper
 from .units import ureg
+from ._convergence import Convergence
+from ._reduction import ReducedBasis
 
 __all__ = [
-    "Boundaries", "BoundaryValue", "ConvergencePoint", "ConvergenceReport",
+    "Convergence", "ReducedBasis", "Boundaries", "BoundaryValue", "ConvergencePoint", "ConvergenceReport",
     "CrossSection", "DomainAlignment", "ModalTransfer", "ModeSet", "ModeSolver",
     "Propagation", "StructureType", "Taper", "TransverseStructure", "__version__", "ureg",
 ]
