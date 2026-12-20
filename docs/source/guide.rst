@@ -74,7 +74,7 @@ Choose a transverse grid
    circle shows the physical boundary. Both grids have 81 output samples
    per axis. The lines show the actual grid edges on the geometry.
 
-Reproduce this view and inspect the final refined mesh in
+Compare the complete grids and inspect the field-refined mesh in
 :doc:`/gallery/workflow/plot_bundle_grids`.
 
 Solve a FiberFusing bundle

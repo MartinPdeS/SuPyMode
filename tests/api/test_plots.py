@@ -173,6 +173,10 @@ def test_superset_plot_reuses_axes_and_saves_without_showing(
             axes=axes, xlim=(0.5, 1.0), show=False, save_as=destination
         )
         assert result is fig
+        assert axes.get_autoscaley_on()
+        lower, upper = axes.get_ylim()
+        for line in axes.lines:
+            assert lower <= min(line.get_ydata()) <= max(line.get_ydata()) <= upper
         assert axes.get_xlim() == (0.5, 1.0)
         assert len(axes.lines) == len(setup_workflow.supermodes)
         assert destination.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")

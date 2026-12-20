@@ -29,21 +29,21 @@ Inspect a fitted mesh
 
 For a full-domain ``FiberBundle``, choose ``FiniteDifference`` or
 ``FiniteElement`` on the solver. The fitted grid requires the FEM extra,
-a FiberFusing checkout with ``material_regions`` and zero field on every
+FiberFusing 3 and zero field on every
 outer edge. The quadrant symmetry settings above apply to finite differences.
 
 Run the `two-core grid comparison <docs/examples/workflow/plot_bundle_grids.py>`__
-from the SuPyMode checkout with the companion FiberFusing checkout alongside it.
+from the SuPyMode checkout.
 
 .. code-block:: bash
 
    python -m pip install -e ".[fem]"
-   PYTHONPATH=../FiberFusing python docs/examples/workflow/plot_bundle_grids.py
+   python docs/examples/workflow/plot_bundle_grids.py
 
 Compare ``solver.build_grid()`` with ``modes.grid`` to see the effect of
 field refinement. ``modes.plot_geometry(show_grid=True)`` overlays the
-final grid on the material distribution. The exported fields and coupling
-calculations still use Cartesian samples.
+final grid on the material distribution. FEM coupling uses material edges. Field plots
+sample the nodal solution on the display grid.
 
 Building from source
 --------------------

@@ -8,74 +8,21 @@ introduction: |-
 quickstart:
   title: Solve a two-core fiber taper
   description: |-
-    Follow the two lowest-order supermodes of a symmetric two-core fiber at 1550 nm.
-    The taper scales both the core radius and the core spacing down to 55% of
-    their input values. The solver computes local fields and effective indices
-    at 32 cross-sections.
+    Solve two fused SMF28 fibers at 1550 nm. Start at 15% of catalog size
+    and taper to 97% of that starting size.
   source: docs/examples/workflow/plot_two_core_taper.py
   figure:
     path: docs/images/two_core_taper.png
     caption: |-
-      The dashed circles mark the cores. Each field map shows the even-mode
-      intensity normalized to its own peak. As the cores approach each other,
-      more of the even-mode field extends across the gap and the effective-index
-      separation between the even and odd modes grows.
+      Each column shows one supermode. The rows show its signed field at
+      the input and output. Red and blue indicate opposite signs.
 sections:
-- title: Compare grids on the same core
+- title: Explore the solver
   content: |
-    .. figure:: https://raw.githubusercontent.com/MartinPdeS/SuPyMode/HEAD/docs/images/bundle-grids.png
-       :alt: Cartesian samples and fitted triangles around the same circular SMF28 core.
-       :width: 100%
+    For fitted triangles, install ``SuPyMode[fem]`` on Python 3.12 or later.
+    See the `grid comparison <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/examples/workflow/plot_bundle_grids.py>`__
+    and `3D propagation example <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/examples/propagation/plot_mode_animation.py>`__.
 
-       Both grids use 81 output samples per axis at 1550 nm. The dashed
-       circle marks the physical core. The left panel shows conservative
-       sampling. On the right each triangle carries one material index.
-
-    Use SuPyMode 4 with FiberFusing 3. FEM requires Python 3.12 or later.
-    Install the optional solver with
-    ``python -m pip install "SuPyMode[fem]"``.
-
-    .. code-block:: python
-
-       from dataclasses import replace
-       from FiberFusing import Fiber, FiberBundle
-       from SuPyMode import Boundaries, ModeSolver, ureg
-       from SuPyMode.grid import FiniteDifference, FiniteElement
-
-       bundle = FiberBundle.linear(
-           fiber=Fiber.from_catalog(name="SMF28"), count=2,
-           fusion_degree=0.4, scale=0.15, pitch_scale=0.15, core_scale=0.15,
-       )
-       solver = ModeSolver(
-           cross_section=bundle, wavelength=1550 * ureg.nanometer,
-           boundaries=[Boundaries()], grid=FiniteDifference(resolution=81),
-           n_modes=2, n_extra_candidates=2, auto_label=False,
-           n_slices=3, slice_algorithm="linear", inverse_taper_ratio_end=0.97,
-       )
-       solver.build_grid().plot()
-       fitted = FiniteElement(resolution=81, refinement_levels=1, field_refinement_steps=1)
-       fem_solver = replace(solver, grid=fitted)
-       initial = fem_solver.build_grid()
-       modes = fem_solver.solve()
-       print(initial.n_elements, modes.grid.n_elements)
-       modes.plot_geometry(show_grid=True)
-
-    ``build_grid()`` previews the geometry before any field solves.
-    ``modes.grid`` includes the field refinement pass. Check convergence
-    with finer grids and more padding. FEM coupling uses material edges and
-    normalization uses the triangle mass matrix. Diffused bundles require
-    finite differences.
-
-    Set ``minimum_element_size`` and ``maximum_element_size`` in physical units
-    to control the fitted mesh independently of display resolution. Pass
-    ``auto_convergence=Convergence(effective_index=1e-5)`` to the solver and
-    check ``modes.solve_settings["converged"]``. For long FEM sweeps, try
-    ``reduction=ReducedBasis()``. Import both classes from ``SuPyMode``.
-
-    Explore the solution with Plotly using ``modes.grid.plot_interactive()``,
-    ``modes.plot_field_interactive()`` and ``modes.plot_tracking_interactive()``.
-
-    See the `runnable grid comparison <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/examples/workflow/plot_bundle_grids.py>`__ for the core close-up.
 - title: Citation
   content: Cite the `SuPyMode paper in Optics Continuum <https://opg.optica.org/optcon/abstract.cfm?uri=optcon-3-2-242>`__
     when using the solver in a publication.

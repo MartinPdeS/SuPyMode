@@ -35,10 +35,7 @@ class Index:
     @matplotlib_plot()
     def plot(self, ax: plt.Axes = None, show: bool = True) -> plt.Figure:
         """
-        Plot the propagation constant for a single mode.
-
-        This method generates a plot of the propagation constants as a function of the inverse taper ratio (ITR),
-        formatted according to the predefined plot style.
+        Plot effective index against inverse taper ratio.
 
         Parameters
         ----------
@@ -70,7 +67,6 @@ class Index:
         ax.set(
             xlabel="Inverse taper ratio",
             ylabel="Effective refractive index",
-            ylim=[1.44, 1.455],
         )
 
         return figure
