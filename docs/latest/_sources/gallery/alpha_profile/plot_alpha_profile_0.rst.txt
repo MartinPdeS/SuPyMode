@@ -21,11 +21,7 @@
 Non-symmetric coupler z-profile
 ===============================
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-8
-
-Importing the script dependencies
-
-.. GENERATED FROM PYTHON SOURCE LINES 8-16
+.. GENERATED FROM PYTHON SOURCE LINES 7-15
 
 .. code-block:: Python
 
@@ -44,11 +40,11 @@ Importing the script dependencies
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-18
+.. GENERATED FROM PYTHON SOURCE LINES 16-17
 
 Adding a first taper segment with large initial heating length (i.e. slow reduction)
 
-.. GENERATED FROM PYTHON SOURCE LINES 18-24
+.. GENERATED FROM PYTHON SOURCE LINES 17-23
 
 .. code-block:: Python
 
@@ -65,23 +61,28 @@ Adding a first taper segment with large initial heating length (i.e. slow reduct
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-42
+.. GENERATED FROM PYTHON SOURCE LINES 24-25
+
+Compare the radius and its slope on the same longitudinal scale.
+
+.. GENERATED FROM PYTHON SOURCE LINES 25-43
 
 .. code-block:: Python
+
 
     figure, axes = plt.subplots(nrows=3, ncols=1, figsize=(10, 9))
 
     axes[0].plot(profile.itr_list, profile.adiabatic)
     axes[0].set_xlabel("Inverse taper ratio")
-    axes[0].set_ylabel("Adiabatic criterion")
+    axes[0].set_ylabel("Relative taper rate (1/m)")
 
-    axes[1].plot(profile.distance, profile.radius)
-    axes[1].set_xlabel("Z-propagation")
-    axes[1].set_ylabel("Radius")
+    axes[1].plot(profile.distance * 1e3, profile.radius * 1e6)
+    axes[1].set_xlabel("Distance (mm)")
+    axes[1].set_ylabel("Radius (µm)")
 
-    axes[2].plot(profile.distance, profile.taper_angle)
-    axes[2].set_xlabel("Z-propagation")
-    axes[2].set_ylabel("Taper angle")
+    axes[2].plot(profile.distance * 1e3, profile.taper_angle)
+    axes[2].set_xlabel("Distance (mm)")
+    axes[2].set_ylabel("Radius slope |dr/dz|")
     plt.tight_layout()
     plt.show()
 
@@ -101,7 +102,7 @@ Adding a first taper segment with large initial heating length (i.e. slow reduct
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.158 seconds)
+   **Total running time of the script:** (0 minutes 0.220 seconds)
 
 
 .. _sphx_glr_download_gallery_alpha_profile_plot_alpha_profile_0.py:

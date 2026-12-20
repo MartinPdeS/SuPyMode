@@ -1,0 +1,66 @@
+:orphan:
+
+Convergence and solver accuracy
+===============================
+
+Refine the transverse grid, compare mode splitting and check a reduced solve against a full sweep.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two effective indices can move together while their small difference changes appreciably. Test both observables over a short taper.">
+
+.. only:: html
+
+  .. image:: /gallery/numerics/images/thumb/sphx_glr_plot_convergence_thumb.png
+    :alt:
+
+  :doc:`/gallery/numerics/plot_convergence`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Does the mode splitting converge?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the same 21 taper positions with and without snapshot reuse. This example requires the FEM extra and FiberFusing with material regions.">
+
+.. only:: html
+
+  .. image:: /gallery/numerics/images/thumb/sphx_glr_plot_reduced_basis_thumb.png
+    :alt:
+
+  :doc:`/gallery/numerics/plot_reduced_basis`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Check a reduced FEM sweep</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/numerics/plot_convergence
+   /gallery/numerics/plot_reduced_basis
+

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:37.596** total execution time for 4 files **from gallery/validation**:
+**00:07.583** total execution time for 4 files **from gallery/validation**:
 
 .. container::
 
@@ -32,15 +32,15 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_gallery_validation_plot_validation.py` (``plot_validation.py``)
-     - 00:24.341
-     - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_beta_DCF.py` (``plot_beta_DCF.py``)
-     - 00:07.742
+     - 00:02.744
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_validation.py` (``plot_validation.py``)
+     - 00:02.429
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_beta_SMF28.py` (``plot_beta_SMF28.py``)
-     - 00:05.406
+     - 00:02.270
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_plot_taper_radius_reference.py` (``plot_taper_radius_reference.py``)
-     - 00:00.107
+     - 00:00.140
      - 0.0

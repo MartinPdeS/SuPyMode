@@ -21,12 +21,15 @@
 Effective index: DCF1300S
 =========================
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-9
+Compare matched mode labels at 1550 nm with the PyFiberModes 1.2 reference.
+Check grid and boundary sensitivity before interpreting a discrepancy.
+
+.. GENERATED FROM PYTHON SOURCE LINES 10-12
 
 Imports
 ~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-26
+.. GENERATED FROM PYTHON SOURCE LINES 12-26
 
 .. code-block:: Python
 
@@ -35,9 +38,7 @@ Imports
     from SuPyMode import ureg
     from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, CrossSection
     from FiberFusing.fiber import FiberLoader
-
     from PyOptik import material
-
     from PyFiberModes import LP01
     from PyFiberModes.fiber import load_fiber
     import matplotlib.pyplot as plt
@@ -53,14 +54,11 @@ Imports
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 27-28
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-30
+Set the material indices and dimensions
 
-Generating the fiber structure
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Here we define the cladding and fiber structure to model the problem
-
-.. GENERATED FROM PYTHON SOURCE LINES 30-38
+.. GENERATED FROM PYTHON SOURCE LINES 28-35
 
 .. code-block:: Python
 
@@ -78,12 +76,11 @@ Here we define the cladding and fiber structure to model the problem
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 36-37
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-40
+Choose boundary conditions
 
-Defining the boundaries of the system
-
-.. GENERATED FROM PYTHON SOURCE LINES 40-45
+.. GENERATED FROM PYTHON SOURCE LINES 37-42
 
 .. code-block:: Python
 
@@ -99,17 +96,15 @@ Defining the boundaries of the system
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-49
+.. GENERATED FROM PYTHON SOURCE LINES 43-44
 
-Generating the computing workflow
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Configure the transverse mode solve.
+Configure the finite-difference grid
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-70
+.. GENERATED FROM PYTHON SOURCE LINES 44-63
 
 .. code-block:: Python
 
-    workflow = ModeSolver(
+    solver = ModeSolver(
         cross_section=CrossSection(
             fibers=fiber_list,
             x_bounds=DomainAlignment.LEFT,
@@ -121,55 +116,79 @@ Configure the transverse mode solve.
         boundaries=boundaries,
         n_modes=3,
         n_extra_candidates=4,
-        debug_mode=0,
         auto_label=True,
-        inverse_taper_ratio_end=0.2,
-        n_slices=70,
+        inverse_taper_ratio_end=0.85,
+        slice_algorithm="adaptive",
+        n_slices=9,
+        adaptive_max_slices=49,
     )
 
 
-    modes = workflow.solve()
 
 
 
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 64-69
 
+Inspect the rasterized index
+----------------------------
+The raster covers the symmetry domain. Reflected fields can extend beyond it.
+The array uses (y, x) order. The second panel masks air so the
+smaller index differences within the glass are visible.
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-72
-
-Plotting the geometry
-
-.. GENERATED FROM PYTHON SOURCE LINES 72-74
+.. GENERATED FROM PYTHON SOURCE LINES 69-82
 
 .. code-block:: Python
 
-    modes.plot_geometry()
+    mesh = solver.build_grid()
+    x = mesh.x * 1e6
+    y = mesh.y * 1e6
+    glass = mesh.refractive_index > 1.4
+    figure, axes = plt.subplots(1, 2, figsize=(9, 4), layout="constrained")
+    for axis, title, lower in zip(axes, ("Full index range", "Glass detail"),
+                                  (mesh.refractive_index.min(), mesh.refractive_index[glass].min()), strict=True):
+        colors = plt.get_cmap("viridis").with_extremes(under="#edf1f5")
+        image = axis.pcolormesh(x, y, mesh.refractive_index, cmap=colors, vmin=lower, shading="nearest")
+        axis.set(title=title, aspect="equal", xlabel="x (µm)", ylabel="y (µm)")
+        figure.colorbar(image, ax=axis, label="Refractive index", shrink=0.76)
+    plt.show()
 
 
 
 
 .. image-sg:: /gallery/validation/images/sphx_glr_plot_beta_DCF_001.png
-   :alt: plot beta DCF
+   :alt: Full index range, Glass detail
    :srcset: /gallery/validation/images/sphx_glr_plot_beta_DCF_001.png
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 500x500 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 75-76
+.. GENERATED FROM PYTHON SOURCE LINES 83-84
+
+Solve the local modes
+
+.. GENERATED FROM PYTHON SOURCE LINES 84-86
+
+.. code-block:: Python
+
+    modes = solver.solve()
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 87-88
 
 Plotting the field distribution
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-80
+.. GENERATED FROM PYTHON SOURCE LINES 88-92
 
 .. code-block:: Python
 
@@ -181,7 +200,7 @@ Plotting the field distribution
 
 
 .. image-sg:: /gallery/validation/images/sphx_glr_plot_beta_DCF_002.png
-   :alt: $LP01$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP11_b$ slice: 0  itr: 1.000, $LP31_b$ slice: 0  itr: 1.000, $LP12_b$ slice: 0  itr: 1.000, $LP01$ slice: -1  itr: 0.200, $LP21_a$ slice: -1  itr: 0.200, $LP02$ slice: -1  itr: 0.200, $LP11_b$ slice: -1  itr: 0.200, $LP31_b$ slice: -1  itr: 0.200, $LP12_b$ slice: -1  itr: 0.200
+   :alt: $LP01$ slice: 0  itr: 1.000, $LP21_a$ slice: 0  itr: 1.000, $LP02$ slice: 0  itr: 1.000, $LP11_b$ slice: 0  itr: 1.000, $LP31_b$ slice: 0  itr: 1.000, $LP12_b$ slice: 0  itr: 1.000, $LP01$ slice: -1  itr: 0.850, $LP21_a$ slice: -1  itr: 0.850, $LP02$ slice: -1  itr: 0.850, $LP11_b$ slice: -1  itr: 0.850, $LP31_b$ slice: -1  itr: 0.850, $LP12_b$ slice: -1  itr: 0.850
    :srcset: /gallery/validation/images/sphx_glr_plot_beta_DCF_002.png
    :class: sphx-glr-single-img
 
@@ -189,11 +208,11 @@ Plotting the field distribution
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-82
+.. GENERATED FROM PYTHON SOURCE LINES 93-94
 
-Computing the analytical values using FiberModes solver.
+Compute the reference at the same inverse taper ratios.
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-84
+.. GENERATED FROM PYTHON SOURCE LINES 94-96
 
 .. code-block:: Python
 
@@ -206,11 +225,11 @@ Computing the analytical values using FiberModes solver.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-86
+.. GENERATED FROM PYTHON SOURCE LINES 97-98
 
 Preparing the figure
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-124
+.. GENERATED FROM PYTHON SOURCE LINES 98-133
 
 .. code-block:: Python
 
@@ -240,18 +259,15 @@ Preparing the figure
     ax.scatter(
         itr_list,
         supymode_mode.index.data,
-        label=str(supymode_mode) + ": SuPyMode",
+        label="LP01 · SuPyMode",
         color="black",
-        s=80,
+        s=16,
         linestyle="-",
     )
 
     ax.legend()
 
     plt.show()
-
-
-    # -
 
 
 
@@ -267,7 +283,7 @@ Preparing the figure
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.742 seconds)
+   **Total running time of the script:** (0 minutes 2.744 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_plot_beta_DCF.py:

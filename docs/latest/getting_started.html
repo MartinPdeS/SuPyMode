@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting started &#8212; SuPyMode 3.0.1 documentation</title>
+    <title>Getting started &#8212; SuPyMode 4.0.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=c2738d74"></script>
+    <script src="_static/documentation_options.js?v=17614d54"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="3.0.1" />
+  <meta name="docsearch:version" content="4.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -513,39 +513,52 @@
 <li class="toctree-l1"><a class="reference internal" href="guide.html">Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/workflow/index.html">Standard workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/workflow/index.html">Geometry and grids</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_bundle_grids.html">Compare simulation grids at a core boundary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_rasterization.html">How many samples span a core?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_two_core_taper.html">Supermodes of a two-core fiber taper</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_01.html">1x1 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_02.html">2x2 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_03.html">3x3 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_04.html">4x4 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_05.html">5x5 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_06.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_07.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_base.html">1x1 Coupler – Base Workflow</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/alpha_profile/index.html">Coupler Alpha Profile</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/fibers/index.html">Single fibers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fibers/plot_graded_index.html">Resolve a graded-index core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fibers/plot_step_index.html">Step-index modes of SMF28</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/couplers/index.html">Fused couplers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_capillary.html">Three fibers inside a capillary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_custom_core.html">Combine a custom core with two catalog fibers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_detuned_core.html">Change one core in a four-fiber ring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_fourfold_symmetry.html">Four identical fibers with mirror symmetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_linear_array.html">A linear array of four dissimilar fibers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_seven_fibers.html">Seven fibers with two index profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_unequal_cores.html">Two cores with unequal radii</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/alpha_profile/index.html">Taper profiles</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_alpha_profile_0.html">Non-symmetric coupler z-profile</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_alpha_profile_1.html">Symmetric coupler z-profile</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_heating_length.html">Compare heating lengths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_profile_sampling.html">Inspect taper sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_taper_angles.html">Inspect taper angle</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_waist_section.html">Add a constant waist</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/propagation/index.html">Power and propagation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/propagation/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/propagation/plot_mode_animation.html">Animate transfer between two cores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/propagation/plot_propagation.html">Launch one mode into a three-fiber capillary</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/numerics/index.html">Convergence and solver accuracy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/numerics/plot_convergence.html">Does the mode splitting converge?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/numerics/plot_reduced_basis.html">Check a reduced FEM sweep</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Reference calculations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_beta_DCF.html">Effective index: DCF1300S</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_beta_SMF28.html">Effective index: SMF28</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_taper_radius_reference.html">Validate a taper against its radius formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_validation.html">Multimode effective-index comparison</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/extra/index.html">Extra examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_graded_index.html">1x1 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_profile_sampling.html">Inspect taper sampling</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_propagation.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_taper_angles.html">Inspect taper angle</a></li>
 </ul>
 </details></li>
 </ul>
@@ -625,6 +638,14 @@
 <span class="gp">$ </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import SuPyMode; print(SuPyMode.__version__)"</span>
 </pre></div>
 </div>
+<p>To run the downloadable examples, install the documentation extra.
+The optional FEM examples need OptiFEM and a FiberFusing build exposing
+<code class="docutils literal notranslate"><span class="pre">material_regions</span></code>. Movie export also uses Playwright Chromium and, for
+MP4, FFmpeg. See <a class="reference internal" href="gallery/propagation/plot_mode_animation.html"><span class="doc">Animate transfer between two cores</span></a> for the
+interactive version, which runs in the browser without movie export.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"SuPyMode[documentation]"</span>
+</pre></div>
+</div>
 </section>
 <section id="units-and-validation">
 <h2>Units and validation<a class="headerlink" href="#units-and-validation" title="Link to this heading">#</a></h2>
@@ -685,6 +706,9 @@ for learning the API.</p>
         <span class="n">Boundaries</span><span class="p">(</span><span class="n">right</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">SYMMETRIC</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">SYMMETRIC</span><span class="p">),</span>
     <span class="p">],</span>
 <span class="p">)</span>
+<span class="n">mesh</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">build_grid</span><span class="p">()</span>
+<span class="n">mesh</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">show_grid</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
 <span class="n">modes</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
 <span class="n">modes</span><span class="o">.</span><span class="n">plot_index</span><span class="p">()</span>
 
@@ -705,9 +729,11 @@ for learning the API.</p>
 <p>The launch puts unit amplitude in <code class="docutils literal notranslate"><span class="pre">LP01</span></code> and zero amplitude in the other modes.
 <code class="docutils literal notranslate"><span class="pre">output_power</span></code> is the fraction of launch power in <code class="docutils literal notranslate"><span class="pre">LP01</span></code> at the taper output.
 <code class="docutils literal notranslate"><span class="pre">result.distance</span></code> is a length quantity that can also be passed as <code class="docutils literal notranslate"><span class="pre">t_eval</span></code>.</p>
-<p>To inspect the mesh before solving, use
-<code class="docutils literal notranslate"><span class="pre">solver.build_grid().plot()</span></code>. To inspect
-mode shapes after solving, use <code class="docutils literal notranslate"><span class="pre">modes.plot_field()</span></code>.</p>
+<p>The first figure shows the simulated quadrant. Grid lines pass through
+the sample coordinates. Check that the core spans multiple samples and
+repeat with finer spacing before interpreting the coupling. See
+<a class="reference internal" href="gallery/workflow/plot_rasterization.html"><span class="doc">How many samples span a core?</span></a> for a resolution comparison.
+Use <code class="docutils literal notranslate"><span class="pre">modes.plot_field()</span></code> to inspect the solved fields.</p>
 <p>For a full-domain bundle, compare the Cartesian cells and fitted triangles
 in <a class="reference internal" href="gallery/workflow/plot_bundle_grids.html"><span class="doc">Compare simulation grids at a core boundary</span></a>. The fitted example requires
 Python 3.12 or later, the FEM extra and FiberFusing 3.</p>

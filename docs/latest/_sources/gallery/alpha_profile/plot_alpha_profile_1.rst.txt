@@ -21,11 +21,7 @@
 Symmetric coupler z-profile
 ===========================
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-8
-
-Importing the script dependencies
-
-.. GENERATED FROM PYTHON SOURCE LINES 8-14
+.. GENERATED FROM PYTHON SOURCE LINES 7-13
 
 .. code-block:: Python
 
@@ -42,11 +38,11 @@ Importing the script dependencies
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-16
+.. GENERATED FROM PYTHON SOURCE LINES 14-15
 
 Adding a first taper segment with large initial heating length (i.e. slow reduction)
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-20
+.. GENERATED FROM PYTHON SOURCE LINES 15-19
 
 .. code-block:: Python
 
@@ -61,11 +57,11 @@ Adding a first taper segment with large initial heating length (i.e. slow reduct
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-22
+.. GENERATED FROM PYTHON SOURCE LINES 20-21
 
 Adding a first taper segment with small initial heating length (i.e. steep reduction)
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-29
+.. GENERATED FROM PYTHON SOURCE LINES 21-27
 
 .. code-block:: Python
 
@@ -82,24 +78,29 @@ Adding a first taper segment with small initial heating length (i.e. steep reduc
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 28-29
 
-.. GENERATED FROM PYTHON SOURCE LINES 30-47
+Compare the radius and its slope on the same longitudinal scale.
+
+.. GENERATED FROM PYTHON SOURCE LINES 29-48
 
 .. code-block:: Python
+
+
 
     figure, axes = plt.subplots(nrows=3, ncols=1, figsize=(10, 9))
 
     axes[0].plot(profile.itr_list, profile.adiabatic)
     axes[0].set_xlabel("Inverse taper ratio")
-    axes[0].set_ylabel("Adiabatic criterion")
+    axes[0].set_ylabel("Relative taper rate (1/m)")
 
-    axes[1].plot(profile.distance, profile.radius)
-    axes[1].set_xlabel("Z-propagation")
-    axes[1].set_ylabel("Radius")
+    axes[1].plot(profile.distance * 1e3, profile.radius * 1e6)
+    axes[1].set_xlabel("Distance (mm)")
+    axes[1].set_ylabel("Radius (µm)")
 
-    axes[2].plot(profile.distance, profile.taper_angle)
-    axes[2].set_xlabel("Z-propagation")
-    axes[2].set_ylabel("Taper angle")
+    axes[2].plot(profile.distance * 1e3, profile.taper_angle)
+    axes[2].set_xlabel("Distance (mm)")
+    axes[2].set_ylabel("Radius slope |dr/dz|")
     plt.tight_layout()
     plt.show()
 
@@ -119,7 +120,7 @@ Adding a first taper segment with small initial heating length (i.e. steep reduc
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.154 seconds)
+   **Total running time of the script:** (0 minutes 0.222 seconds)
 
 
 .. _sphx_glr_download_gallery_alpha_profile_plot_alpha_profile_1.py:

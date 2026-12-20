@@ -1,7 +1,9 @@
 :orphan:
 
-Coupler Alpha Profile
-~~~~~~~~~~~~~~~~~~~~~
+Taper profiles
+==============
+
+Choose heating and stretching lengths, inspect the radius and slope, and sample the waist along the device.
 
 
 .. raw:: html
@@ -68,6 +70,40 @@ Coupler Alpha Profile
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare two sampling densities of the same taper. A coarse grid is useful for exploration; increase the sampling and check convergence before using a profile in a propagation calculation.">
+
+.. only:: html
+
+  .. image:: /gallery/alpha_profile/images/thumb/sphx_glr_plot_profile_sampling_thumb.png
+    :alt:
+
+  :doc:`/gallery/alpha_profile/plot_profile_sampling`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inspect taper sampling</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The taper-angle quantity is the magnitude of the sampled radius slope, |dr/dz|. Compare two heating lengths before choosing a profile for an optical calculation.">
+
+.. only:: html
+
+  .. image:: /gallery/alpha_profile/images/thumb/sphx_glr_plot_taper_angles_thumb.png
+    :alt:
+
+  :doc:`/gallery/alpha_profile/plot_taper_angles`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inspect taper angle</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A constant section after the taper models a uniform waist. The mirror option produces an output transition with the same radius profile as the input.">
 
 .. only:: html
@@ -96,5 +132,7 @@ Coupler Alpha Profile
    /gallery/alpha_profile/plot_alpha_profile_0
    /gallery/alpha_profile/plot_alpha_profile_1
    /gallery/alpha_profile/plot_heating_length
+   /gallery/alpha_profile/plot_profile_sampling
+   /gallery/alpha_profile/plot_taper_angles
    /gallery/alpha_profile/plot_waist_section
 

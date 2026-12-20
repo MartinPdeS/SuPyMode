@@ -1,7 +1,9 @@
 :orphan:
 
-Validation workflow
-~~~~~~~~~~~~~~~~~~~
+Reference calculations
+======================
+
+Check effective indices against PyFiberModes and compare a sampled taper with its analytical radius.
 
 
 .. raw:: html
@@ -17,7 +19,7 @@ Validation workflow
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Effective index: DCF1300S">
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare matched mode labels at 1550 nm with the PyFiberModes 1.2 reference. Check grid and boundary sensitivity before interpreting a discrepancy.">
 
 .. only:: html
 
@@ -34,7 +36,7 @@ Validation workflow
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Effective index: SMF28">
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare matched mode labels at 1550 nm with the PyFiberModes 1.2 reference. Check grid and boundary sensitivity before interpreting a discrepancy.">
 
 .. only:: html
 
@@ -68,7 +70,7 @@ Validation workflow
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Multimode effective-index comparison">
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare matched mode labels at 1550 nm with the PyFiberModes 1.2 reference. Check grid and boundary sensitivity before interpreting a discrepancy.">
 
 .. only:: html
 

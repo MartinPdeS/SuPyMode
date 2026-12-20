@@ -17,7 +17,7 @@ from matplotlib.collections import LineCollection
 from matplotlib.patches import Circle
 import numpy as np
 from FiberFusing import Fiber, FiberBundle
-from SuPyMode import Boundaries, ModeSolver, ureg
+from SuPyMode import Boundaries, Convergence, ModeSolver, ReducedBasis, ureg
 from SuPyMode.grid import FiniteDifference, FiniteElement
 
 bundle = FiberBundle.linear(
@@ -89,6 +89,40 @@ if fitted_available:
     modes.plot_geometry(show_grid=True)
 
 # %%
-# Repeat with a finer resolution and a larger domain. Check changes in
-# mode splitting and coupling separately. Coupling uses the sampled index
-# gradient, so a close geometric fit alone cannot establish its accuracy.
+# Choose physical spacing and check successive meshes
+# ----------------------------------------------------
+# Keep the exported map fixed. Halve the physical targets until the largest
+# change in each requested quantity passes or the refinement budget runs out.
+# This short demonstration requires one passing step. For production runs,
+# use two or more and check padding independently.
+if fitted_available:
+    physical = FiniteElement(
+        resolution=81,
+        minimum_element_size=1 * ureg.micrometer,
+        maximum_element_size=4 * ureg.micrometer,
+        boundary_tolerance=10 * ureg.nanometer,
+    )
+    targets = Convergence(effective_index=1e-5, mode_splitting=1e-6, consecutive=1, max_refinements=2)
+    sweep = replace(solver, grid=physical, n_slices=11, auto_convergence=targets, reduction=ReducedBasis())
+    result = sweep.solve()
+    settings = result.solve_settings
+    print("Targets met", settings["converged"])
+    for step in settings["convergence_history"]:
+        print(step["nodes"], step["changes"])
+    print("Full and reduced solves on the final mesh", settings["full_solves"], settings["reduced_solves"])
+
+# %%
+# If the targets are missed, inspect each change separately. The effective
+# index can stabilize while the splitting still exceeds its tolerance.
+# Increase the refinement budget before relying on that splitting.
+#
+# Explore the geometry, fields and tracking
+# -----------------------------------------
+# Call figure.show() in a notebook or figure.write_html("mesh.html") to
+# save a standalone view. Zoom into a core and toggle the grid in the legend.
+# Use the field slider to follow the first mode. A drop in individual overlap
+# with a stable subspace can indicate a rotation within a mode group.
+if fitted_available:
+    figure = result.grid.plot_interactive(show=False)
+    field = result.plot_field_interactive(mode=0, show=False)
+    tracking = result.plot_tracking_interactive(show=False)

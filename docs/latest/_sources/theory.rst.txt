@@ -10,7 +10,7 @@ can therefore describe a short taper and a long taper that pass through
 the same cross-sectional sizes.
 
 The figures on this page come from
-:ref:`sphx_glr_gallery_extra_plot_local_mode_theory.py`, a four-mode
+:ref:`sphx_glr_gallery_propagation_plot_local_mode_theory.py`, a four-mode
 calculation for a multimode fiber at 1550 nm.
 
 Cross-section scaling and local modes

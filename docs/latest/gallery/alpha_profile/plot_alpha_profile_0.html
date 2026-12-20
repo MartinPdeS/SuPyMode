@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Non-symmetric coupler z-profile &#8212; SuPyMode 3.0.1 documentation</title>
+    <title>Non-symmetric coupler z-profile &#8212; SuPyMode 4.0.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=c2738d74"></script>
+    <script src="../../_static/documentation_options.js?v=17614d54"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,11 +63,11 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Symmetric coupler z-profile" href="plot_alpha_profile_1.html" />
-    <link rel="prev" title="Coupler Alpha Profile" href="index.html" />
+    <link rel="prev" title="Taper profiles" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="3.0.1" />
+  <meta name="docsearch:version" content="4.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -503,39 +503,52 @@
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../workflow/index.html">Standard workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../workflow/index.html">Geometry and grids</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../workflow/plot_bundle_grids.html">Compare simulation grids at a core boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_rasterization.html">How many samples span a core?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../workflow/plot_two_core_taper.html">Supermodes of a two-core fiber taper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_01.html">1x1 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_02.html">2x2 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_03.html">3x3 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_04.html">4x4 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_05.html">5x5 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_06.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_07.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_base.html">1x1 Coupler – Base Workflow</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Coupler Alpha Profile</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../fibers/index.html">Single fibers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../fibers/plot_graded_index.html">Resolve a graded-index core</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fibers/plot_step_index.html">Step-index modes of SMF28</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../couplers/index.html">Fused couplers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_capillary.html">Three fibers inside a capillary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_custom_core.html">Combine a custom core with two catalog fibers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_detuned_core.html">Change one core in a four-fiber ring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_fourfold_symmetry.html">Four identical fibers with mirror symmetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_linear_array.html">A linear array of four dissimilar fibers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_seven_fibers.html">Seven fibers with two index profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_unequal_cores.html">Two cores with unequal radii</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Taper profiles</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Non-symmetric coupler z-profile</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_alpha_profile_1.html">Symmetric coupler z-profile</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_heating_length.html">Compare heating lengths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_profile_sampling.html">Inspect taper sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_taper_angles.html">Inspect taper angle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_waist_section.html">Add a constant waist</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Validation workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../propagation/index.html">Power and propagation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../propagation/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../propagation/plot_mode_animation.html">Animate transfer between two cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../propagation/plot_propagation.html">Launch one mode into a three-fiber capillary</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../numerics/index.html">Convergence and solver accuracy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../numerics/plot_convergence.html">Does the mode splitting converge?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerics/plot_reduced_basis.html">Check a reduced FEM sweep</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Reference calculations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../validation/plot_beta_DCF.html">Effective index: DCF1300S</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/plot_beta_SMF28.html">Effective index: SMF28</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/plot_taper_radius_reference.html">Validate a taper against its radius formula</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/plot_validation.html">Multimode effective-index comparison</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Extra examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_graded_index.html">1x1 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_profile_sampling.html">Inspect taper sampling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_propagation.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_taper_angles.html">Inspect taper angle</a></li>
 </ul>
 </details></li>
 </ul></div>
@@ -582,7 +595,7 @@
     <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Examples</a></li>
     
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Coupler Alpha Profile</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Taper profiles</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Non-symmetric coupler z-profile</span></li>
   </ul>
@@ -611,7 +624,6 @@ to download the full example code.</p>
 </div>
 <section class="sphx-glr-example-title" id="non-symmetric-coupler-z-profile">
 <span id="sphx-glr-gallery-alpha-profile-plot-alpha-profile-0-py"></span><h1>Non-symmetric coupler z-profile<a class="headerlink" href="#non-symmetric-coupler-z-profile" title="Link to this heading">#</a></h1>
-<p>Importing the script dependencies</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.Taper" title="SuPyMode.Taper"><span class="n">Taper</span></a><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
@@ -626,25 +638,26 @@ to download the full example code.</p>
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.Taper.initialize" title="SuPyMode.Taper.initialize"><span class="n">profile</span><span class="o">.</span><span class="n">initialize</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
+<p>Compare the radius and its slope on the same longitudinal scale.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.itr_list" title="SuPyMode.Taper.itr_list"><span class="n">profile</span><span class="o">.</span><span class="n">itr_list</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.adiabatic" title="SuPyMode.Taper.adiabatic"><span class="n">profile</span><span class="o">.</span><span class="n">adiabatic</span></a><span class="p">)</span><span class="w">
 </span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Inverse taper ratio</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Adiabatic criterion</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Relative taper rate (1/m)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.distance" title="SuPyMode.Taper.distance"><span class="n">profile</span><span class="o">.</span><span class="n">distance</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.radius" title="SuPyMode.Taper.radius"><span class="n">profile</span><span class="o">.</span><span class="n">radius</span></a><span class="p">)</span><span class="w">
-</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Z-propagation</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Radius</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.distance" title="SuPyMode.Taper.distance"><span class="n">profile</span><span class="o">.</span><span class="n">distance</span></a> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.radius" title="SuPyMode.Taper.radius"><span class="n">profile</span><span class="o">.</span><span class="n">radius</span></a> <span class="o">*</span> <span class="mf">1e6</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Distance (mm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Radius (µm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.distance" title="SuPyMode.Taper.distance"><span class="n">profile</span><span class="o">.</span><span class="n">distance</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.taper_angle" title="SuPyMode.Taper.taper_angle"><span class="n">profile</span><span class="o">.</span><span class="n">taper_angle</span></a><span class="p">)</span><span class="w">
-</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Z-propagation</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Taper angle</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.distance" title="SuPyMode.Taper.distance"><span class="n">profile</span><span class="o">.</span><span class="n">distance</span></a> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-property reference internal" href="../../code.html#SuPyMode.Taper.taper_angle" title="SuPyMode.Taper.taper_angle"><span class="n">profile</span><span class="o">.</span><span class="n">taper_angle</span></a><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Distance (mm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Radius slope |dr/dz|</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="c1"># -</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_alpha_profile_0_001.png" srcset="../../_images/sphx_glr_plot_alpha_profile_0_001.png" alt="plot alpha profile 0" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.158 seconds)</p>
+<img src="../../_images/sphx_glr_plot_alpha_profile_0_001.png" srcset="../../_images/sphx_glr_plot_alpha_profile_0_001.png" alt="plot alpha profile 0" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.220 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-alpha-profile-plot-alpha-profile-0-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/81aac6f560b264de5f5119f829ff10a3/plot_alpha_profile_0.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_alpha_profile_0.ipynb</span></code></a></p>

@@ -9,11 +9,11 @@ modal results to a physical propagation length.
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: Fiber workflows
+   .. grid-item-card:: Geometry and grids
       :link: /gallery/workflow/index
       :link-type: doc
 
-      Build a geometry and solve its supermodes.
+      Inspect a rasterized cross-section and solve its supermodes.
 
    .. grid-item-card:: Taper profiles
       :link: /gallery/alpha_profile/index
@@ -27,11 +27,25 @@ modal results to a physical propagation length.
 
       Check boundaries, mode order and convergence.
 
+   .. grid-item-card:: Power and propagation
+      :link: /gallery/propagation/index
+      :link-type: doc
+
+      Launch a superposition and animate the intensity.
+
+   .. grid-item-card:: Convergence
+      :link: /gallery/numerics/index
+      :link-type: doc
+
+      Check mode splitting and reduced solutions.
+
    .. grid-item-card:: Understand the equations
       :link: theory
       :link-type: doc
 
       Read the model and its assumptions.
+
+See :doc:`examples` for single fibers and fused couplers.
 
 Choose a transverse grid
 ------------------------
@@ -165,14 +179,69 @@ layers and inserts. Each triangle has one refractive index, stored in
 ``modes.grid.element_index``. Geometry plots color the triangles directly.
 Diffused bundles require finite differences.
 
-Resolution controls the output axes and target interface spacing.
+By default, resolution controls the output axes and target interface spacing.
 The solver can resolve a core between output samples. Check convergence
 of the interface approximation and field separately. For sampled
 ``CrossSection`` inputs, triangles use cell averages of interpolated
 squared index and can only resolve features in the input map.
-Returned fields use the usual Cartesian normalization and coupling still
-uses the sampled index gradient. Validate coupling separately before using
-propagated powers. The scalar model omits polarization and radiation loss.
+FEM modes retain nodal values in ``mode.fields`` with shape (nodes, slices).
+Normalization and overlaps use the physical mass matrix. Coupling integrates
+the jump in squared index across shared triangle edges. The outer boundary
+has zero field. Individual couplings inside an exactly degenerate group
+are undefined. Accessing ``mode.field.data`` samples the field on the output
+axes. The scalar model omits polarization and radiation loss.
+
+Choose mesh sizes and monitor accuracy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For a fitted bundle, set lengths on the untapered geometry. The minimum
+is a target along interfaces. Curvature, small gaps and field refinement
+can require shorter edges. The maximum bounds triangle edges. Boundary
+tolerance limits simplification of the supplied polygons and cannot restore
+detail lost in the source geometry. With either element size specified,
+``resolution`` sets only the output sampling.
+
+.. code-block:: python
+
+    from dataclasses import replace
+    from SuPyMode import Convergence, ReducedBasis
+    from SuPyMode.grid import FiniteElement
+
+    grid = FiniteElement(
+        resolution=81,
+        minimum_element_size=1 * ureg.micrometer,
+        maximum_element_size=4 * ureg.micrometer,
+        boundary_tolerance=10 * ureg.nanometer,
+    )
+    targets = Convergence(effective_index=1e-5, mode_splitting=1e-6, max_refinements=2)
+    modes = replace(solver, grid=grid, auto_convergence=targets, reduction=ReducedBasis()).solve()
+    print(modes.solve_settings["converged"], modes.solve_settings["convergence_history"])
+    modes.grid.plot_interactive()
+    modes.plot_field_interactive(mode=0)
+    modes.plot_tracking_interactive()
+
+Both grids support automatic transverse convergence. Each pass halves
+physical targets or doubles the number of grid intervals. Compare absolute
+changes in effective index, pairwise index splitting and optionally
+``normalized_coupling`` magnitude on the union of taper samples using linear
+interpolation. The default requires two consecutive passes. A weak assignment
+or unresolved adaptive interval prevents acceptance. At the limit the solver
+warns and returns the finest result with ``converged=False``. Check mode
+ordering across meshes, especially near crossings. Test padding, taper
+sampling and propagation separately. Refinement can multiply memory use.
+
+FEM uses symmetric ordering for the sparse shift-invert factorization.
+Use ``accelerated=False`` for a baseline. Optional ``ReducedBasis()`` projects
+onto previous full solutions. Each candidate must pass a full residual check.
+Rejected steps and periodic refreshes use the full solver. A small residual
+cannot establish that every branch was found. Compare against a full sweep
+near crossings. The tracking plot compares individual overlaps with the
+least aligned direction of the retained subspace. The solver aligns rotations
+only for numerically indistinguishable FEM eigenvalues.
+
+Run ``python development/benchmark_native.py`` for five timed sweeps per
+configuration after warm-up, including mesh construction. The script compares
+effective indices and their splitting on the same mesh.
 
 Run ``python development/benchmark_fem.py`` to compare complete solves of
 a 32-slice two-core taper. Set ``OMP_NUM_THREADS``, ``OPENBLAS_NUM_THREADS``,
@@ -384,6 +453,41 @@ amplitude normalization, so a single launch amplitude of 2 gives an initial
 total power of 4.
 
 
+Animate the propagated intensity
+--------------------------------
+
+Use a uniform distance grid for steady playback. For a SuPyMode taper
+initialized with ``taper.initialize()``, sample the complex amplitudes at
+the actual frame positions. Here 120 frames at 24 frames per second give
+five seconds of playback.
+
+.. code-block:: python
+
+    import numpy as np
+
+    distance = np.linspace(0, taper.distance[-1], 120) * ureg.meter
+    result = modes.propagate(taper=taper, launch=modes[0], t_eval=distance)
+    figure = result.animate_3d(filename="propagation.html", frames=120, fps=24)
+
+Open the standalone HTML and press Play. Drag the surface to rotate it.
+Height and color give the squared magnitude of the coherent sum, divided
+by its largest displayed value. The marker below tracks distance along the
+taper. The vertical axis measures intensity. The two horizontal coordinates
+span the solved domain in micrometres, including any symmetry restriction.
+For a two-mode basis, replace the launch argument with
+``initial_amplitude=np.array([1, 1]) / np.sqrt(2)`` to see interference.
+Use enough samples to resolve the shortest beat length of interest.
+A sparse set of distances can hide or alias power transfer.
+
+For GIF and MP4 export, install ``SuPyMode[animation]`` and run
+``python -m playwright install chromium``. MP4 also requires FFmpeg with
+H.264 support on PATH. Run the export from a Python script.
+
+.. code-block:: python
+
+    result.animate_3d(filename="propagation.mp4", frames=120, fps=24)
+    result.animate_3d(filename="propagation.gif", frames=60, fps=12)
+
 Reuse or compare solved modes
 -----------------------------
 
@@ -395,10 +499,10 @@ Save a mode set once, then load it to propagate a different taper or launch::
     restored = ModeSet.load(filename="solved-modes.npz")
     result = restored.propagate(taper=taper, launch=restored.by_label("LP01"))
 
-Version 2 archives store the final mesh, labelled modal basis,
+Version 3 archives store the final mesh, labelled modal basis,
 boundary conditions, units, solver settings, and tracking diagnostics. Loading
 reconstructs the numerical model from arrays and JSON metadata. The archive
-preserves the solved mesh for replay. Version 1 archives are unsupported.
+preserves the solved mesh for replay. FEM replay requires OptiFEM and uses the stored nodal fields and triangle permittivities. Earlier archive versions are unsupported.
 
 For a fixed taper, compute the output for every unit launch in the retained basis::
 

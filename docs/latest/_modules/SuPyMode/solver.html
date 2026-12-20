@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SuPyMode.solver &#8212; SuPyMode 3.0.1 documentation</title>
+    <title>SuPyMode.solver &#8212; SuPyMode 4.0.0 documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=c2738d74"></script>
+    <script src="../../_static/documentation_options.js?v=17614d54"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="3.0.1" />
+  <meta name="docsearch:version" content="4.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -548,6 +548,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiberBundle</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span><span class="p">,</span> <span class="n">BoundaryValue</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._adaptive</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_adaptive</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._reduction</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReducedBasis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._convergence</span><span class="w"> </span><span class="kn">import</span> <span class="n">Convergence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._solver</span><span class="w"> </span><span class="kn">import</span> <span class="n">_EigenmodeSolver</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.cross_section</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossSection</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiniteDifference</span><span class="p">,</span> <span class="n">FiniteElement</span><span class="p">,</span> <span class="n">Mesh</span>
@@ -612,6 +614,12 @@
 <span class="sd">        Boundary conditions for each independent symmetry solve.</span>
 <span class="sd">    grid : FiniteDifference or FiniteElement</span>
 <span class="sd">        Transverse discretization. FEM requires zero exterior boundaries.</span>
+<span class="sd">    auto_convergence : Convergence, optional</span>
+<span class="sd">        Refine the transverse grid until successive observables stabilize.</span>
+<span class="sd">    accelerated : bool, optional</span>
+<span class="sd">        Use symmetric sparse factorization ordering for FEM.</span>
+<span class="sd">    reduction : ReducedBasis, optional</span>
+<span class="sd">        Reuse FEM snapshots with a full-space residual check.</span>
 <span class="sd">    n_modes : int, optional</span>
 <span class="sd">        Number of retained modes per boundary solve.</span>
 <span class="sd">    n_extra_candidates : int, optional</span>
@@ -645,6 +653,9 @@
     <span class="n">wavelength</span><span class="p">:</span> <span class="n">Quantity</span>
     <span class="n">boundaries</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Boundaries</span><span class="p">]</span>
     <span class="n">grid</span><span class="p">:</span> <span class="n">FiniteDifference</span> <span class="o">|</span> <span class="n">FiniteElement</span>
+    <span class="n">auto_convergence</span><span class="p">:</span> <span class="n">Convergence</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">accelerated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">reduction</span><span class="p">:</span> <span class="n">ReducedBasis</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">n_modes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span>
     <span class="n">n_extra_candidates</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span>
     <span class="n">slice_algorithm</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"adaptive"</span><span class="p">,</span> <span class="s2">"linear"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"adaptive"</span>
@@ -660,6 +671,15 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Check quantities and discrete solver settings."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_convergence</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">auto_convergence</span><span class="p">,</span> <span class="n">Convergence</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"auto_convergence must be a Convergence configuration."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">accelerated</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"accelerated must be a boolean."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reduction</span><span class="p">,</span> <span class="n">ReducedBasis</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">FiniteElement</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"reduction requires ReducedBasis and FiniteElement."</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduction</span><span class="o">.</span><span class="n">maximum_basis_size</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_modes</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_extra_candidates</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"maximum_basis_size must accommodate all mode candidates."</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cross_section</span><span class="p">,</span> <span class="p">(</span><span class="n">CrossSection</span><span class="p">,</span> <span class="n">FiberBundle</span><span class="p">)):</span>
             <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"cross_section must be a CrossSection or FiberBundle."</span><span class="p">)</span>
         <span class="n">validate_quantity</span><span class="p">(</span>
@@ -735,12 +755,14 @@
 <a class="viewcode-back" href="../../code.html#SuPyMode.ModeSolver.solve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModeSet</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Solve on a fresh mesh and return tracked modes and the final grid."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_convergence</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_convergence</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">solver</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
         <span class="n">section</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cross_section</span>
         <span class="n">geometry</span><span class="p">,</span> <span class="n">linear</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">section</span><span class="o">=</span><span class="n">section</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelength</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">FiniteElement</span><span class="p">):</span>
             <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._fem</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiniteElementSolver</span>
             <span class="n">solver_type</span> <span class="o">=</span> <span class="n">FiniteElementSolver</span>
-            <span class="n">options</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"grid"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"linear"</span><span class="p">:</span> <span class="n">linear</span><span class="p">,</span> <span class="s2">"element_index"</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">geometry</span><span class="p">,</span> <span class="s2">"element_index"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)}</span>
+            <span class="n">options</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"reduction"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduction</span><span class="p">,</span> <span class="s2">"accelerated"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">accelerated</span><span class="p">,</span> <span class="s2">"grid"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"linear"</span><span class="p">:</span> <span class="n">linear</span><span class="p">,</span> <span class="s2">"element_index"</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">geometry</span><span class="p">,</span> <span class="s2">"element_index"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)}</span>
             <span class="n">stencil</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">solver_type</span> <span class="o">=</span> <span class="n">_EigenmodeSolver</span>
@@ -806,8 +828,9 @@
         <span class="n">result</span><span class="o">.</span><span class="n">solve_settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
             <span class="p">{</span>
                 <span class="s2">"grid_type"</span><span class="p">:</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
-                <span class="o">**</span><span class="p">{</span><span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">)</span> <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">"padding"</span><span class="p">},</span>
-                <span class="s2">"padding_meter"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">padding</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">),</span>
+                <span class="o">**</span><span class="p">{</span><span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="o">+</span> <span class="s2">"_meter"</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">)</span> <span class="k">else</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+                   <span class="n">value</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span>
+                   <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">[</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">)]</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">},</span>
                 <span class="s2">"n_slices"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_slices</span><span class="p">,</span>
                 <span class="s2">"retained_slices"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">model_parameters</span><span class="o">.</span><span class="n">itr_list</span><span class="p">),</span>
                 <span class="s2">"slice_algorithm"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">slice_algorithm</span><span class="p">,</span>
@@ -830,6 +853,14 @@
                 <span class="n">eigenvalue_tolerance</span><span class="o">=</span><span class="mf">1e-11</span><span class="p">,</span> <span class="n">interior_nodes</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">native</span><span class="o">.</span><span class="n">interior</span><span class="p">),</span>
                 <span class="n">triangle_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">native</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">cells</span><span class="p">),</span>
             <span class="p">)</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">solve_settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">accelerated</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">accelerated</span><span class="p">,</span> <span class="n">full_solves</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">full_solves</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">solvers</span><span class="p">))</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">reduction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">projections</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span><span class="o">.</span><span class="n">projection</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">solvers</span><span class="p">]</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">solve_settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">reduced_solves</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">accepted</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">projections</span><span class="p">),</span>
+                                             <span class="n">rejected_projections</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">rejected</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">projections</span><span class="p">),</span>
+                                             <span class="n">maximum_residual</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">worst</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">projections</span><span class="p">),</span>
+                                             <span class="n">basis_size</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">vectors</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">projections</span><span class="p">),</span>
+                                             <span class="n">reduction_tolerance</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">reduction</span><span class="o">.</span><span class="n">tolerance</span><span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">field_refinement_steps</span><span class="p">:</span>
                 <span class="n">pilot_calls</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">solver</span><span class="o">.</span><span class="n">pilot_calls</span> <span class="k">for</span> <span class="n">solver</span> <span class="ow">in</span> <span class="n">solvers</span><span class="p">)</span>
                 <span class="n">result</span><span class="o">.</span><span class="n">solve_settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
@@ -880,6 +911,10 @@
             <span class="s2">"n_slices"</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">slice_counts</span><span class="p">),</span>
             <span class="s2">"n_modes"</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">mode_counts</span><span class="p">),</span>
         <span class="p">}</span>
+        <span class="k">if</span> <span class="n">sweeps</span><span class="p">[</span><span class="s2">"resolution"</span><span class="p">]</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">FiniteElement</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">minimum_element_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">maximum_element_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Physical mesh sizes fix the FEM mesh. Use auto_convergence for transverse refinement."</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">sweeps</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Supply at least one refinement setting."</span><span class="p">)</span>
         <span class="n">section</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cross_section</span>

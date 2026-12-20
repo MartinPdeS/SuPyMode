@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Choose a workflow &#8212; SuPyMode 3.0.1 documentation</title>
+    <title>Choose a workflow &#8212; SuPyMode 4.0.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=c2738d74"></script>
+    <script src="_static/documentation_options.js?v=17614d54"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="3.0.1" />
+  <meta name="docsearch:version" content="4.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -514,39 +514,52 @@
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/workflow/index.html">Standard workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/workflow/index.html">Geometry and grids</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_bundle_grids.html">Compare simulation grids at a core boundary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_rasterization.html">How many samples span a core?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_two_core_taper.html">Supermodes of a two-core fiber taper</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_01.html">1x1 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_02.html">2x2 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_03.html">3x3 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_04.html">4x4 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_05.html">5x5 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_06.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_07.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_base.html">1x1 Coupler – Base Workflow</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/alpha_profile/index.html">Coupler Alpha Profile</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/fibers/index.html">Single fibers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fibers/plot_graded_index.html">Resolve a graded-index core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fibers/plot_step_index.html">Step-index modes of SMF28</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/couplers/index.html">Fused couplers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_capillary.html">Three fibers inside a capillary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_custom_core.html">Combine a custom core with two catalog fibers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_detuned_core.html">Change one core in a four-fiber ring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_fourfold_symmetry.html">Four identical fibers with mirror symmetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_linear_array.html">A linear array of four dissimilar fibers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_seven_fibers.html">Seven fibers with two index profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_unequal_cores.html">Two cores with unequal radii</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/alpha_profile/index.html">Taper profiles</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_alpha_profile_0.html">Non-symmetric coupler z-profile</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_alpha_profile_1.html">Symmetric coupler z-profile</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_heating_length.html">Compare heating lengths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_profile_sampling.html">Inspect taper sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_taper_angles.html">Inspect taper angle</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_waist_section.html">Add a constant waist</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/propagation/index.html">Power and propagation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/propagation/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/propagation/plot_mode_animation.html">Animate transfer between two cores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/propagation/plot_propagation.html">Launch one mode into a three-fiber capillary</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/numerics/index.html">Convergence and solver accuracy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/numerics/plot_convergence.html">Does the mode splitting converge?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/numerics/plot_reduced_basis.html">Check a reduced FEM sweep</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Reference calculations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_beta_DCF.html">Effective index: DCF1300S</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_beta_SMF28.html">Effective index: SMF28</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_taper_radius_reference.html">Validate a taper against its radius formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_validation.html">Multimode effective-index comparison</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/extra/index.html">Extra examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_graded_index.html">1x1 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_profile_sampling.html">Inspect taper sampling</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_propagation.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_taper_angles.html">Inspect taper angle</a></li>
 </ul>
 </details></li>
 </ul>
@@ -630,10 +643,10 @@ modal results to a physical propagation length.</p>
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-Fiber workflows</div>
-<p class="sd-card-text">Build a geometry and solve its supermodes.</p>
+Geometry and grids</div>
+<p class="sd-card-text">Inspect a rasterized cross-section and solve its supermodes.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/workflow/index.html"><span class="doc">Standard workflow</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/workflow/index.html"><span class="doc">Geometry and grids</span></a></div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
@@ -642,7 +655,7 @@ Fiber workflows</div>
 Taper profiles</div>
 <p class="sd-card-text">Define the taper used for propagation analysis.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/alpha_profile/index.html"><span class="doc">Coupler Alpha Profile</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/alpha_profile/index.html"><span class="doc">Taper profiles</span></a></div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
@@ -651,7 +664,25 @@ Taper profiles</div>
 Numerical validation</div>
 <p class="sd-card-text">Check boundaries, mode order and convergence.</p>
 </div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/validation/index.html"><span class="doc">Validation workflow</span></a></div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/validation/index.html"><span class="doc">Reference calculations</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Power and propagation</div>
+<p class="sd-card-text">Launch a superposition and animate the intensity.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/propagation/index.html"><span class="doc">Power and propagation</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Convergence</div>
+<p class="sd-card-text">Check mode splitting and reduced solutions.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="gallery/numerics/index.html"><span class="doc">Convergence and solver accuracy</span></a></div>
 </div>
 <div class="sd-col sd-d-flex-row docutils">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
@@ -664,6 +695,7 @@ Understand the equations</div>
 </div>
 </div>
 </div>
+<p>See <a class="reference internal" href="examples.html"><span class="doc">Examples</span></a> for single fibers and fused couplers.</p>
 <section id="choose-a-transverse-grid">
 <h2>Choose a transverse grid<a class="headerlink" href="#choose-a-transverse-grid" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -799,20 +831,70 @@ The fitted mesh follows polygonal approximations of the cladding, holes,
 layers and inserts. Each triangle has one refractive index, stored in
 <code class="docutils literal notranslate"><span class="pre">modes.grid.element_index</span></code>. Geometry plots color the triangles directly.
 Diffused bundles require finite differences.</p>
-<p>Resolution controls the output axes and target interface spacing.
+<p>By default, resolution controls the output axes and target interface spacing.
 The solver can resolve a core between output samples. Check convergence
 of the interface approximation and field separately. For sampled
 <code class="docutils literal notranslate"><span class="pre">CrossSection</span></code> inputs, triangles use cell averages of interpolated
 squared index and can only resolve features in the input map.
-Returned fields use the usual Cartesian normalization and coupling still
-uses the sampled index gradient. Validate coupling separately before using
-propagated powers. The scalar model omits polarization and radiation loss.</p>
+FEM modes retain nodal values in <code class="docutils literal notranslate"><span class="pre">mode.fields</span></code> with shape (nodes, slices).
+Normalization and overlaps use the physical mass matrix. Coupling integrates
+the jump in squared index across shared triangle edges. The outer boundary
+has zero field. Individual couplings inside an exactly degenerate group
+are undefined. Accessing <code class="docutils literal notranslate"><span class="pre">mode.field.data</span></code> samples the field on the output
+axes. The scalar model omits polarization and radiation loss.</p>
+<section id="choose-mesh-sizes-and-monitor-accuracy">
+<h3>Choose mesh sizes and monitor accuracy<a class="headerlink" href="#choose-mesh-sizes-and-monitor-accuracy" title="Link to this heading">#</a></h3>
+<p>For a fitted bundle, set lengths on the untapered geometry. The minimum
+is a target along interfaces. Curvature, small gaps and field refinement
+can require shorter edges. The maximum bounds triangle edges. Boundary
+tolerance limits simplification of the supplied polygons and cannot restore
+detail lost in the source geometry. With either element size specified,
+<code class="docutils literal notranslate"><span class="pre">resolution</span></code> sets only the output sampling.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="n">Convergence</span><span class="p">,</span> <span class="n">ReducedBasis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiniteElement</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">FiniteElement</span><span class="p">(</span>
+    <span class="n">resolution</span><span class="o">=</span><span class="mi">81</span><span class="p">,</span>
+    <span class="n">minimum_element_size</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span>
+    <span class="n">maximum_element_size</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span>
+    <span class="n">boundary_tolerance</span><span class="o">=</span><span class="mi">10</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">targets</span> <span class="o">=</span> <span class="n">Convergence</span><span class="p">(</span><span class="n">effective_index</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span> <span class="n">mode_splitting</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">max_refinements</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">modes</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">auto_convergence</span><span class="o">=</span><span class="n">targets</span><span class="p">,</span> <span class="n">reduction</span><span class="o">=</span><span class="n">ReducedBasis</span><span class="p">())</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">solve_settings</span><span class="p">[</span><span class="s2">"converged"</span><span class="p">],</span> <span class="n">modes</span><span class="o">.</span><span class="n">solve_settings</span><span class="p">[</span><span class="s2">"convergence_history"</span><span class="p">])</span>
+<span class="n">modes</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">plot_interactive</span><span class="p">()</span>
+<span class="n">modes</span><span class="o">.</span><span class="n">plot_field_interactive</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">modes</span><span class="o">.</span><span class="n">plot_tracking_interactive</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Both grids support automatic transverse convergence. Each pass halves
+physical targets or doubles the number of grid intervals. Compare absolute
+changes in effective index, pairwise index splitting and optionally
+<code class="docutils literal notranslate"><span class="pre">normalized_coupling</span></code> magnitude on the union of taper samples using linear
+interpolation. The default requires two consecutive passes. A weak assignment
+or unresolved adaptive interval prevents acceptance. At the limit the solver
+warns and returns the finest result with <code class="docutils literal notranslate"><span class="pre">converged=False</span></code>. Check mode
+ordering across meshes, especially near crossings. Test padding, taper
+sampling and propagation separately. Refinement can multiply memory use.</p>
+<p>FEM uses symmetric ordering for the sparse shift-invert factorization.
+Use <code class="docutils literal notranslate"><span class="pre">accelerated=False</span></code> for a baseline. Optional <code class="docutils literal notranslate"><span class="pre">ReducedBasis()</span></code> projects
+onto previous full solutions. Each candidate must pass a full residual check.
+Rejected steps and periodic refreshes use the full solver. A small residual
+cannot establish that every branch was found. Compare against a full sweep
+near crossings. The tracking plot compares individual overlaps with the
+least aligned direction of the retained subspace. The solver aligns rotations
+only for numerically indistinguishable FEM eigenvalues.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">development/benchmark_native.py</span></code> for five timed sweeps per
+configuration after warm-up, including mesh construction. The script compares
+effective indices and their splitting on the same mesh.</p>
 <p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">development/benchmark_fem.py</span></code> to compare complete solves of
 a 32-slice two-core taper. Set <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS</span></code>, <code class="docutils literal notranslate"><span class="pre">OPENBLAS_NUM_THREADS</span></code>,
 <code class="docutils literal notranslate"><span class="pre">MKL_NUM_THREADS</span></code> and <code class="docutils literal notranslate"><span class="pre">VECLIB_MAXIMUM_THREADS</span></code> to 1 before launching Python
 for a single-thread comparison. The script reports five timed runs per case
 after warm-up and differences from a finer finite-difference calculation.
 See <code class="docutils literal notranslate"><span class="pre">development/benchmark_fem.md</span></code> for measurements and limitations.</p>
+</section>
 <section id="refine-the-mesh-near-index-changes">
 <h3>Refine the mesh near index changes<a class="headerlink" href="#refine-the-mesh-near-index-changes" title="Link to this heading">#</a></h3>
 <p>To resolve core boundaries and narrow gaps, choose the index sampling
@@ -993,6 +1075,36 @@ amplitude for every mode in the current mode order. Power uses the launch
 amplitude normalization, so a single launch amplitude of 2 gives an initial
 total power of 4.</p>
 </section>
+<section id="animate-the-propagated-intensity">
+<h2>Animate the propagated intensity<a class="headerlink" href="#animate-the-propagated-intensity" title="Link to this heading">#</a></h2>
+<p>Use a uniform distance grid for steady playback. For a SuPyMode taper
+initialized with <code class="docutils literal notranslate"><span class="pre">taper.initialize()</span></code>, sample the complex amplitudes at
+the actual frame positions. Here 120 frames at 24 frames per second give
+five seconds of playback.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">taper</span><span class="o">.</span><span class="n">distance</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">120</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span> <span class="n">launch</span><span class="o">=</span><span class="n">modes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">t_eval</span><span class="o">=</span><span class="n">distance</span><span class="p">)</span>
+<span class="n">figure</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">animate_3d</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">"propagation.html"</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Open the standalone HTML and press Play. Drag the surface to rotate it.
+Height and color give the squared magnitude of the coherent sum, divided
+by its largest displayed value. The marker below tracks distance along the
+taper. The vertical axis measures intensity. The two horizontal coordinates
+span the solved domain in micrometres, including any symmetry restriction.
+For a two-mode basis, replace the launch argument with
+<code class="docutils literal notranslate"><span class="pre">initial_amplitude=np.array([1,</span> <span class="pre">1])</span> <span class="pre">/</span> <span class="pre">np.sqrt(2)</span></code> to see interference.
+Use enough samples to resolve the shortest beat length of interest.
+A sparse set of distances can hide or alias power transfer.</p>
+<p>For GIF and MP4 export, install <code class="docutils literal notranslate"><span class="pre">SuPyMode[animation]</span></code> and run
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">playwright</span> <span class="pre">install</span> <span class="pre">chromium</span></code>. MP4 also requires FFmpeg with
+H.264 support on PATH. Run the export from a Python script.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span><span class="o">.</span><span class="n">animate_3d</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">"propagation.mp4"</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
+<span class="n">result</span><span class="o">.</span><span class="n">animate_3d</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">"propagation.gif"</span><span class="p">,</span> <span class="n">frames</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
 <section id="reuse-or-compare-solved-modes">
 <h2>Reuse or compare solved modes<a class="headerlink" href="#reuse-or-compare-solved-modes" title="Link to this heading">#</a></h2>
 <p>Save a mode set once, then load it to propagate a different taper or launch:</p>
@@ -1003,10 +1115,10 @@ total power of 4.</p>
 <span class="n">result</span> <span class="o">=</span> <span class="n">restored</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span> <span class="n">launch</span><span class="o">=</span><span class="n">restored</span><span class="o">.</span><span class="n">by_label</span><span class="p">(</span><span class="s2">"LP01"</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>Version 2 archives store the final mesh, labelled modal basis,
+<p>Version 3 archives store the final mesh, labelled modal basis,
 boundary conditions, units, solver settings, and tracking diagnostics. Loading
 reconstructs the numerical model from arrays and JSON metadata. The archive
-preserves the solved mesh for replay. Version 1 archives are unsupported.</p>
+preserves the solved mesh for replay. FEM replay requires OptiFEM and uses the stored nodal fields and triangle permittivities. Earlier archive versions are unsupported.</p>
 <p>For a fixed taper, compute the output for every unit launch in the retained basis:</p>
 <div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">transfer</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">transfer_matrix</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">channel</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">channel</span> <span class="ow">in</span> <span class="n">transfer</span><span class="o">.</span><span class="n">output_modes</span><span class="p">])</span>
@@ -1070,6 +1182,7 @@ discretization error.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-transverse-grid">Choose a transverse grid</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solve-a-fiberfusing-bundle">Solve a FiberFusing bundle</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-scalar-finite-elements">Compare scalar finite elements</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-mesh-sizes-and-monitor-accuracy">Choose mesh sizes and monitor accuracy</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#refine-the-mesh-near-index-changes">Refine the mesh near index changes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#refine-from-computed-fields">Refine from computed fields</a></li>
 </ul>
@@ -1077,6 +1190,7 @@ discretization error.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-fiberfusing-longitudinal-profile">Use the FiberFusing longitudinal profile</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sampling-the-taper">Sampling the taper</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-modal-propagation">Checking modal propagation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#animate-the-propagated-intensity">Animate the propagated intensity</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reuse-or-compare-solved-modes">Reuse or compare solved modes</a></li>
 </ul>
   </nav></div>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Effective index: SMF28 &#8212; SuPyMode 3.0.1 documentation</title>
+    <title>Effective index: SMF28 &#8212; SuPyMode 4.0.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=c2738d74"></script>
+    <script src="../../_static/documentation_options.js?v=17614d54"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="3.0.1" />
+  <meta name="docsearch:version" content="4.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -507,39 +507,52 @@
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../workflow/index.html">Standard workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../workflow/index.html">Geometry and grids</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../workflow/plot_bundle_grids.html">Compare simulation grids at a core boundary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_rasterization.html">How many samples span a core?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../workflow/plot_two_core_taper.html">Supermodes of a two-core fiber taper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_01.html">1x1 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_02.html">2x2 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_03.html">3x3 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_04.html">4x4 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_05.html">5x5 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_06.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_07.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_base.html">1x1 Coupler – Base Workflow</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../alpha_profile/index.html">Coupler Alpha Profile</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../fibers/index.html">Single fibers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../fibers/plot_graded_index.html">Resolve a graded-index core</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../fibers/plot_step_index.html">Step-index modes of SMF28</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../couplers/index.html">Fused couplers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_capillary.html">Three fibers inside a capillary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_custom_core.html">Combine a custom core with two catalog fibers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_detuned_core.html">Change one core in a four-fiber ring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_fourfold_symmetry.html">Four identical fibers with mirror symmetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_linear_array.html">A linear array of four dissimilar fibers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_seven_fibers.html">Seven fibers with two index profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../couplers/plot_unequal_cores.html">Two cores with unequal radii</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../alpha_profile/index.html">Taper profiles</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../alpha_profile/plot_alpha_profile_0.html">Non-symmetric coupler z-profile</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../alpha_profile/plot_alpha_profile_1.html">Symmetric coupler z-profile</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../alpha_profile/plot_heating_length.html">Compare heating lengths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../alpha_profile/plot_profile_sampling.html">Inspect taper sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../alpha_profile/plot_taper_angles.html">Inspect taper angle</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../alpha_profile/plot_waist_section.html">Add a constant waist</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Validation workflow</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../propagation/index.html">Power and propagation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../propagation/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../propagation/plot_mode_animation.html">Animate transfer between two cores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../propagation/plot_propagation.html">Launch one mode into a three-fiber capillary</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../numerics/index.html">Convergence and solver accuracy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../numerics/plot_convergence.html">Does the mode splitting converge?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../numerics/plot_reduced_basis.html">Check a reduced FEM sweep</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Reference calculations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="plot_beta_DCF.html">Effective index: DCF1300S</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Effective index: SMF28</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_taper_radius_reference.html">Validate a taper against its radius formula</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_validation.html">Multimode effective-index comparison</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../extra/index.html">Extra examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_graded_index.html">1x1 Coupler</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_profile_sampling.html">Inspect taper sampling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_propagation.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extra/plot_taper_angles.html">Inspect taper angle</a></li>
 </ul>
 </details></li>
 </ul></div>
@@ -586,7 +599,7 @@
     <li class="breadcrumb-item"><a href="../../examples.html" class="nav-link">Examples</a></li>
     
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Validation workflow</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Reference calculations</a></li>
     
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Effective index: SMF28</span></li>
   </ul>
@@ -615,6 +628,8 @@ to download the full example code.</p>
 </div>
 <section class="sphx-glr-example-title" id="effective-index-smf28">
 <span id="sphx-glr-gallery-validation-plot-beta-smf28-py"></span><h1>Effective index: SMF28<a class="headerlink" href="#effective-index-smf28" title="Link to this heading">#</a></h1>
+<p>Compare matched mode labels at 1550 nm with the PyFiberModes 1.2 reference.
+Check grid and boundary sensitivity before interpreting a discrepancy.</p>
 <section id="imports">
 <h2>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h2>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w">
@@ -622,9 +637,7 @@ to download the full example code.</p>
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.ModeSolver" title="SuPyMode.ModeSolver"><span class="n">ModeSolver</span></a><span class="p">,</span> <span class="n">Boundaries</span><span class="p">,</span> <span class="n">BoundaryValue</span><span class="p">,</span> <span class="n">DomainAlignment</span><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.CrossSection" title="SuPyMode.CrossSection"><span class="n">CrossSection</span></a><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="nn">.</span><span class="nn">fiber</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiberLoader</span><span class="w">
-</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">PyOptik</span><span class="w"> </span><span class="kn">import</span> <span class="n">material</span><span class="w">
-</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="w"> </span><span class="kn">import</span> <span class="n">LP01</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFiberModes</span><span class="nn">.</span><span class="nn">fiber</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_fiber</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
@@ -633,10 +646,7 @@ to download the full example code.</p>
 </span><span class="n">wavelength</span> <span class="o">=</span> <span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="w">
 </span><span class="n">fiber_name</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">SMF28</span><span class="s2">&quot;</span><span class="w">
 </span></pre></div></div>
-</section>
-<section id="generating-the-fiber-structure">
-<h2>Generating the fiber structure<a class="headerlink" href="#generating-the-fiber-structure" title="Link to this heading">#</a></h2>
-<p>Here we define the cladding and fiber structure to model the problem</p>
+<p>Set the material indices and dimensions</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fiber_list</span> <span class="o">=</span> <span class="p">[</span><span class="w">
 </span>    <span class="n">fiber_loader</span><span class="o">.</span><span class="n">load_fiber</span><span class="p">(</span><span class="w">
 </span>        <span class="n">fiber_name</span><span class="p">,</span><span class="w">
@@ -644,17 +654,14 @@ to download the full example code.</p>
 </span>    <span class="p">)</span>  <span class="c1"># Refractive index of silica at the specified wavelength</span><span class="w">
 </span><span class="p">]</span><span class="w">
 </span></pre></div></div>
-<p>Defining the boundaries of the system</p>
+<p>Choose boundary conditions</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">boundaries</span> <span class="o">=</span> <span class="p">[</span><span class="w">
 </span>    <span class="n">Boundaries</span><span class="p">(</span><span class="n">right</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">SYMMETRIC</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">SYMMETRIC</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="n">Boundaries</span><span class="p">(</span><span class="n">right</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">SYMMETRIC</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ANTI_SYMMETRIC</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span><span class="p">]</span><span class="w">
 </span></pre></div></div>
-</section>
-<section id="generating-the-computing-workflow">
-<h2>Generating the computing workflow<a class="headerlink" href="#generating-the-computing-workflow" title="Link to this heading">#</a></h2>
-<p>Configure the transverse mode solve.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.ModeSolver" title="SuPyMode.ModeSolver"><span class="n">workflow</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.ModeSolver" title="SuPyMode.ModeSolver"><span class="n">ModeSolver</span></a><span class="p">(</span><span class="w">
+<p>Configure the finite-difference grid</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.ModeSolver" title="SuPyMode.ModeSolver"><span class="n">solver</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.ModeSolver" title="SuPyMode.ModeSolver"><span class="n">ModeSolver</span></a><span class="p">(</span><span class="w">
 </span>    <span class="n">cross_section</span><span class="o">=</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.CrossSection" title="SuPyMode.CrossSection"><span class="n">CrossSection</span></a><span class="p">(</span><span class="w">
 </span>        <span class="n">fibers</span><span class="o">=</span><span class="n">fiber_list</span><span class="p">,</span><span class="w">
 </span>        <span class="n">x_bounds</span><span class="o">=</span><span class="n">DomainAlignment</span><span class="o">.</span><span class="n">LEFT</span><span class="p">,</span><span class="w">
@@ -666,18 +673,37 @@ to download the full example code.</p>
 </span>    <span class="n">boundaries</span><span class="o">=</span><span class="n">boundaries</span><span class="p">,</span><span class="w">
 </span>    <span class="n">n_modes</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span><span class="w">
 </span>    <span class="n">n_extra_candidates</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
-</span>    <span class="n">debug_mode</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
 </span>    <span class="n">auto_label</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
-</span>    <span class="n">inverse_taper_ratio_end</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span><span class="w">
-</span>    <span class="n">n_slices</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span><span class="w">
+</span>    <span class="n">inverse_taper_ratio_end</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span><span class="w">
+</span>    <span class="n">slice_algorithm</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">adaptive</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">n_slices</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span><span class="w">
+</span>    <span class="n">adaptive_max_slices</span><span class="o">=</span><span class="mi">49</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.ModeSet" title="SuPyMode.ModeSet"><span class="n">modes</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.ModeSolver.solve" title="SuPyMode.ModeSolver.solve"><span class="n">workflow</span><span class="o">.</span><span class="n">solve</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<section id="inspect-the-rasterized-index">
+<h3>Inspect the rasterized index<a class="headerlink" href="#inspect-the-rasterized-index" title="Link to this heading">#</a></h3>
+<p>The raster covers the symmetry domain. Reflected fields can extend beyond it.
+The array uses (y, x) order. The second panel masks air so the
+smaller index differences within the glass are visible.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-SuPyMode-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.grid.Mesh" title="SuPyMode.grid.Mesh"><span class="n">mesh</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.ModeSolver.build_grid" title="SuPyMode.ModeSolver.build_grid"><span class="n">solver</span><span class="o">.</span><span class="n">build_grid</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">x</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.grid.Mesh" title="SuPyMode.grid.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="mf">1e6</span><span class="w">
+</span><span class="n">y</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.grid.Mesh" title="SuPyMode.grid.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">y</span> <span class="o">*</span> <span class="mf">1e6</span><span class="w">
+</span><span class="n">glass</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.grid.Mesh" title="SuPyMode.grid.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">refractive_index</span> <span class="o">&gt;</span> <span class="mf">1.4</span><span class="w">
+</span><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">lower</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">Full index range</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Glass detail</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>                              <span class="p">(</span><a class="sphx-glr-backref-module-SuPyMode-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.grid.Mesh" title="SuPyMode.grid.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">refractive_index</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.grid.Mesh" title="SuPyMode.grid.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">refractive_index</span><span class="p">[</span><span class="n">glass</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">colors</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">viridis</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">with_extremes</span><span class="p">(</span><span class="n">under</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#edf1f5</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">image</span> <span class="o">=</span> <span class="n">axis</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode-grid sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.grid.Mesh" title="SuPyMode.grid.Mesh"><span class="n">mesh</span></a><span class="o">.</span><span class="n">refractive_index</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">colors</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="n">lower</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">nearest</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">axis</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">equal</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x (µm)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y (µm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span>    <span class="n">figure</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Refractive index</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.76</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../../_images/sphx_glr_plot_beta_SMF28_001.png" srcset="../../_images/sphx_glr_plot_beta_SMF28_001.png" alt="Full index range, Glass detail" class = "sphx-glr-single-img"/><p>Solve the local modes</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.ModeSet" title="SuPyMode.ModeSet"><span class="n">modes</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.ModeSolver.solve" title="SuPyMode.ModeSolver.solve"><span class="n">solver</span><span class="o">.</span><span class="n">solve</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="n">itr_list</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.ModeSet" title="SuPyMode.ModeSet"><span class="n">modes</span></a><span class="o">.</span><span class="n">model_parameters</span><span class="o">.</span><span class="n">itr_list</span><span class="w">
 </span></pre></div></div>
-<p>Computing the analytical values using FiberModes solver.</p>
+<p>Compute the reference at the same inverse taper ratios.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">dcf_fiber</span> <span class="o">=</span> <span class="n">load_fiber</span><span class="p">(</span><span class="n">fiber_name</span><span class="o">=</span><span class="n">fiber_name</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="p">,</span> <span class="n">add_air_layer</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>Preparing the figure</p>
@@ -686,7 +712,6 @@ to download the full example code.</p>
 </span>    <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Inverse taper ratio</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
 </span>    <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Effective index</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="w">
 </span><span class="w">
 </span><span class="n">pyfibermodes_mode</span> <span class="o">=</span> <span class="n">LP01</span><span class="w">
 </span><span class="n">supymode_mode</span> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-method reference internal" href="../../code.html#SuPyMode.ModeSet.by_label" title="SuPyMode.ModeSet.by_label"><span class="n">modes</span><span class="o">.</span><span class="n">by_label</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">LP01</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
@@ -708,18 +733,16 @@ to download the full example code.</p>
 </span><span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="w">
 </span>    <span class="n">itr_list</span><span class="p">,</span><span class="w">
 </span>    <span class="n">supymode_mode</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">data</span><span class="p">,</span><span class="w">
-</span>    <span class="n">label</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">supymode_mode</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="s2">: SuPyMode</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">LP01 · SuPyMode</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
 </span>    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">black</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
 </span>    <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
-</span>    <span class="n">s</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span><span class="w">
+</span>    <span class="n">s</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="w">
-</span><span class="c1"># -</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_beta_SMF28_001.png" srcset="../../_images/sphx_glr_plot_beta_SMF28_001.png" alt="plot beta SMF28" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 5.406 seconds)</p>
+<img src="../../_images/sphx_glr_plot_beta_SMF28_002.png" srcset="../../_images/sphx_glr_plot_beta_SMF28_002.png" alt="plot beta SMF28" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.270 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-validation-plot-beta-smf28-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/24e9c7742f3834fdb4623bee0a721a1a/plot_beta_SMF28.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_beta_SMF28.ipynb</span></code></a></p>
@@ -731,6 +754,7 @@ to download the full example code.</p>
 <p><a class="reference download internal" download="" href="../../_downloads/fe52707f50e5806ab48aea887c1c54ea/plot_beta_SMF28.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_beta_SMF28.zip</span></code></a></p>
 </div>
 </div>
+</section>
 </section>
 </section>
 
@@ -759,9 +783,10 @@ to download the full example code.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">Imports</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-the-fiber-structure">Generating the fiber structure</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-the-computing-workflow">Generating the computing workflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">Imports</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-the-rasterized-index">Inspect the rasterized index</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

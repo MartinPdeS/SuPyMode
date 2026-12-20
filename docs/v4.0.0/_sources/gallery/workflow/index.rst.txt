@@ -1,0 +1,84 @@
+:orphan:
+
+Geometry and grids
+==================
+
+Start with a two-core fiber. See how a Cartesian grid samples the index and how triangles follow a material boundary.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A core can span just a few Cartesian samples. Use the same two-fiber bundle, vacuum wavelength and output resolution for both grids. The fitted example needs Python 3.12 or later, the SuPyMode FEM extra and FiberFusing 3.">
+
+.. only:: html
+
+  .. image:: /gallery/workflow/images/thumb/sphx_glr_plot_bundle_grids_thumb.png
+    :alt:
+
+  :doc:`/gallery/workflow/plot_bundle_grids`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare simulation grids at a core boundary</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Rasterization assigns a refractive index to each location on a Cartesian grid. Keep the physical domain fixed and change only the spacing. The dashed circles below show the specified core radius at 1550 nm.">
+
+.. only:: html
+
+  .. image:: /gallery/workflow/images/thumb/sphx_glr_plot_rasterization_thumb.png
+    :alt:
+
+  :doc:`/gallery/workflow/plot_rasterization`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How many samples span a core?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Solve at 1550 nm as two identical silica-embedded cores shrink and move closer together. The inverse taper ratio is the transverse scale relative to the untapered fiber. Each slice gives the local modes of that cross-section.">
+
+.. only:: html
+
+  .. image:: /gallery/workflow/images/thumb/sphx_glr_plot_two_core_taper_thumb.png
+    :alt:
+
+  :doc:`/gallery/workflow/plot_two_core_taper`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Supermodes of a two-core fiber taper</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/workflow/plot_bundle_grids
+   /gallery/workflow/plot_rasterization
+   /gallery/workflow/plot_two_core_taper
+

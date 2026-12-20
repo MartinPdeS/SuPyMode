@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API reference &#8212; SuPyMode 3.0.1 documentation</title>
+    <title>API reference &#8212; SuPyMode 4.0.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=c2738d74"></script>
+    <script src="_static/documentation_options.js?v=17614d54"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,11 +63,11 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Resources" href="resources.html" />
-    <link rel="prev" title="Inspect taper angle" href="gallery/extra/plot_taper_angles.html" />
+    <link rel="prev" title="Multimode effective-index comparison" href="gallery/validation/plot_validation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="3.0.1" />
+  <meta name="docsearch:version" content="4.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -513,39 +513,52 @@
 <li class="toctree-l1"><a class="reference internal" href="guide.html">Guide</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/workflow/index.html">Standard workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/workflow/index.html">Geometry and grids</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_bundle_grids.html">Compare simulation grids at a core boundary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_rasterization.html">How many samples span a core?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_two_core_taper.html">Supermodes of a two-core fiber taper</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_01.html">1x1 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_02.html">2x2 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_03.html">3x3 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_04.html">4x4 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_05.html">5x5 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_06.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_07.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_base.html">1x1 Coupler – Base Workflow</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/alpha_profile/index.html">Coupler Alpha Profile</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/fibers/index.html">Single fibers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fibers/plot_graded_index.html">Resolve a graded-index core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/fibers/plot_step_index.html">Step-index modes of SMF28</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/couplers/index.html">Fused couplers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_capillary.html">Three fibers inside a capillary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_custom_core.html">Combine a custom core with two catalog fibers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_detuned_core.html">Change one core in a four-fiber ring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_fourfold_symmetry.html">Four identical fibers with mirror symmetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_linear_array.html">A linear array of four dissimilar fibers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_seven_fibers.html">Seven fibers with two index profiles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/couplers/plot_unequal_cores.html">Two cores with unequal radii</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/alpha_profile/index.html">Taper profiles</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_alpha_profile_0.html">Non-symmetric coupler z-profile</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_alpha_profile_1.html">Symmetric coupler z-profile</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_heating_length.html">Compare heating lengths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_profile_sampling.html">Inspect taper sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_taper_angles.html">Inspect taper angle</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/alpha_profile/plot_waist_section.html">Add a constant waist</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/propagation/index.html">Power and propagation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/propagation/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/propagation/plot_mode_animation.html">Animate transfer between two cores</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/propagation/plot_propagation.html">Launch one mode into a three-fiber capillary</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/numerics/index.html">Convergence and solver accuracy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/numerics/plot_convergence.html">Does the mode splitting converge?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/numerics/plot_reduced_basis.html">Check a reduced FEM sweep</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Reference calculations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_beta_DCF.html">Effective index: DCF1300S</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_beta_SMF28.html">Effective index: SMF28</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_taper_radius_reference.html">Validate a taper against its radius formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/validation/plot_validation.html">Multimode effective-index comparison</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/extra/index.html">Extra examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_graded_index.html">1x1 Coupler</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_local_mode_theory.html">Local modes and power transfer in a taper</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_profile_sampling.html">Inspect taper sampling</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_propagation.html">4x4 Coupler [linear]</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extra/plot_taper_angles.html">Inspect taper angle</a></li>
 </ul>
 </details></li>
 </ul>
@@ -570,6 +583,10 @@
     <li class="nav-item"><a class="nav-link" href="#SuPyMode.grid.Mesh">Mesh</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#SuPyMode.ModeSolver">ModeSolver</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#SuPyMode.Convergence">Convergence</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#SuPyMode.ReducedBasis">ReducedBasis</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#SuPyMode.ModeSet">ModeSet</a></li>
     
@@ -917,7 +934,7 @@
 
 <dl class="py class">
 <dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FiniteElement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refinement_levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_refinement_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_refinement_fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_refinement_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/finite_element.html#FiniteElement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.FiniteElement" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FiniteElement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">81</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum_element_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_element_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refinement_levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_refinement_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_refinement_fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_refinement_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/finite_element.html#FiniteElement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.FiniteElement" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Grid</span></code></p>
 <p>Specify triangular elements and optional transverse mesh refinement.</p>
 <dl class="field-list">
@@ -935,22 +952,34 @@
 <tr class="row-odd"><td><p><strong>resolution</strong> (<em>int</em>)</p></td>
 <td><p>Sampling resolution of the index map and exported fields.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>element_order</strong> (<em>{1</em><em>, </em><em>2}</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>minimum_element_size</strong> (<em>Quantity</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Target interface edge length. Geometry and field refinement can
+require smaller edges. A physical size decouples the mesh from
+the display resolution for a FiberBundle.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>maximum_element_size</strong> (<em>Quantity</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Upper bound on background triangle edge length for a FiberBundle.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>boundary_tolerance</strong> (<em>Quantity</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Polygon simplification tolerance for a FiberBundle, relative to
+the supplied polygon, not an ideal curve.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>element_order</strong> (<em>{1</em><em>, </em><em>2}</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Linear or quadratic FEM triangles. Resolution counts output grid points.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>refinement_levels</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>refinement_levels</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>FEM only. Zero keeps uniform background spacing. Each level doubles the target
 spacing away from index changes while preserving fine sampling near
 interfaces. The same mesh is used for every taper slice.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>field_refinement_steps</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-odd"><td><p><strong>field_refinement_steps</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Maximum field-driven triangle bisection passes, default zero. Each
 pass samples the leading modes at the two endpoint ratios and midpoint.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>field_refinement_fraction</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>field_refinement_fraction</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Fraction in (0, 1] of squared gradient jumps to mark per pass.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>field_refinement_tolerance</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-odd"><td><p><strong>field_refinement_tolerance</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Stop before splitting when the dimensionless relative jump indicator
 is at most this value. This does not bound the effective-index error.</p></td>
 </tr>
@@ -959,6 +988,26 @@ is at most this value. This does not bound the effective-index error.</p></td>
 </div>
 </dd>
 </dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.resolution">
+<span class="sig-name descname"><span class="pre">resolution</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">81</span></span><a class="headerlink" href="#SuPyMode.grid.FiniteElement.resolution" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.minimum_element_size">
+<span class="sig-name descname"><span class="pre">minimum_element_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Quantity</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#SuPyMode.grid.FiniteElement.minimum_element_size" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.maximum_element_size">
+<span class="sig-name descname"><span class="pre">maximum_element_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Quantity</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#SuPyMode.grid.FiniteElement.maximum_element_size" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.boundary_tolerance">
+<span class="sig-name descname"><span class="pre">boundary_tolerance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Quantity</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#SuPyMode.grid.FiniteElement.boundary_tolerance" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.element_order">
 <span class="sig-name descname"><span class="pre">element_order</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#SuPyMode.grid.FiniteElement.element_order" title="Link to this definition">#</a></dt>
@@ -1119,6 +1168,35 @@ triangles store the three corners before their edge midpoints.</p></td>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.plot_interactive">
+<span class="sig-name descname"><span class="pre">plot_interactive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/base.html#Mesh.plot_interactive"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.Mesh.plot_interactive" title="Link to this definition">#</a></dt>
+<dd><p>Return a Plotly index map with optional simulation edges.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>show_grid</strong> (<em>bool</em>)</p></td>
+<td><p>Include grid lines and open the Plotly viewer, respectively.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>show</strong> (<em>bool</em>)</p></td>
+<td><p>Include grid lines and open the Plotly viewer, respectively.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>scale</strong> (<em>float</em>)</p></td>
+<td><p>Positive inverse taper ratio. Display coordinates are in µm.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="SuPyMode.grid.Mesh.plot">
 <span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/base.html#Mesh.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.Mesh.plot" title="Link to this definition">#</a></dt>
 <dd><p>Plot the sampled index and simulation grid.</p>
@@ -1168,7 +1246,7 @@ triangles store the three corners before their edge midpoints.</p></td>
 <h2>Mode calculation<a class="headerlink" href="#mode-calculation" title="Link to this heading">#</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="SuPyMode.ModeSolver">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ModeSolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cross_section</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_modes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_extra_candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'adaptive'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_beta_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_min_overlap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_max_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extrapolation_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ModeSolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cross_section</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_convergence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accelerated</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reduction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_modes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_extra_candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'adaptive'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_beta_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_min_overlap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_max_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extrapolation_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Configure a transverse mode solve at a single vacuum wavelength.</p>
 <dl class="field-list">
@@ -1192,45 +1270,54 @@ triangles store the three corners before their edge midpoints.</p></td>
 <tr class="row-odd"><td><p><strong>grid</strong> (<a class="reference internal" href="#SuPyMode.grid.FiniteDifference" title="SuPyMode.grid.FiniteDifference"><em>FiniteDifference</em></a><em> or </em><a class="reference internal" href="#SuPyMode.grid.FiniteElement" title="SuPyMode.grid.FiniteElement"><em>FiniteElement</em></a>)</p></td>
 <td><p>Transverse discretization. FEM requires zero exterior boundaries.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>n_modes</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>auto_convergence</strong> (<a class="reference internal" href="#SuPyMode.Convergence" title="SuPyMode.Convergence"><em>Convergence</em></a><em>, </em><em>optional</em>)</p></td>
+<td><p>Refine the transverse grid until successive observables stabilize.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>accelerated</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Use symmetric sparse factorization ordering for FEM.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>reduction</strong> (<a class="reference internal" href="#SuPyMode.ReducedBasis" title="SuPyMode.ReducedBasis"><em>ReducedBasis</em></a><em>, </em><em>optional</em>)</p></td>
+<td><p>Reuse FEM snapshots with a full-space residual check.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>n_modes</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Number of retained modes per boundary solve.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>n_extra_candidates</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>n_extra_candidates</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Additional eigenvectors available for tracking at each slice.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>slice_algorithm</strong> (<em>{&quot;adaptive&quot;</em><em>, </em><em>&quot;linear&quot;}</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-odd"><td><p><strong>slice_algorithm</strong> (<em>{&quot;adaptive&quot;</em><em>, </em><em>&quot;linear&quot;}</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Refine intervals with large midpoint errors or weak mode continuity.
 Use “linear” for a uniform inverse taper ratio grid.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>n_slices</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>n_slices</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Initial slice count for adaptive sampling, or exact slice count for
 linear sampling. Defaults to 9 for adaptive and 500 for linear.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>adaptive_beta_tolerance</strong> (<em>Quantity</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-odd"><td><p><strong>adaptive_beta_tolerance</strong> (<em>Quantity</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Maximum midpoint interpolation error in propagation constants and
 same-sector propagation constant gaps. Defaults to 50 inverse metres.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>adaptive_min_overlap</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>adaptive_min_overlap</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Minimum field or near-degenerate subspace overlap, default 0.99.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>adaptive_max_slices</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-odd"><td><p><strong>adaptive_max_slices</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Maximum distinct coordinates evaluated per boundary, including discarded
 midpoint probes. Defaults to at least 257, with enough probes to check
 each initial interval once.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>inverse_taper_ratio_start</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>inverse_taper_ratio_start</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Distinct positive inverse taper ratios defining the sweep.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>inverse_taper_ratio_end</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-odd"><td><p><strong>inverse_taper_ratio_end</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Distinct positive inverse taper ratios defining the sweep.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>extrapolation_order</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>extrapolation_order</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Eigenvalue extrapolation order for finite differences.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>auto_label</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-odd"><td><p><strong>auto_label</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Assign physical mode labels based on boundary symmetry and ordering.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>debug_mode</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>debug_mode</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Native solver verbosity.</p></td>
 </tr>
 </tbody>
@@ -1256,6 +1343,21 @@ each initial interval once.</p></td>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="SuPyMode.ModeSolver.grid">
 <span class="sig-name descname"><span class="pre">grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#SuPyMode.grid.FiniteDifference" title="SuPyMode.grid.finite_difference.FiniteDifference"><span class="pre">FiniteDifference</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#SuPyMode.grid.FiniteElement" title="SuPyMode.grid.finite_element.FiniteElement"><span class="pre">FiniteElement</span></a></span><a class="headerlink" href="#SuPyMode.ModeSolver.grid" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.ModeSolver.auto_convergence">
+<span class="sig-name descname"><span class="pre">auto_convergence</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#SuPyMode.Convergence" title="SuPyMode._convergence.Convergence"><span class="pre">Convergence</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#SuPyMode.ModeSolver.auto_convergence" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.ModeSolver.accelerated">
+<span class="sig-name descname"><span class="pre">accelerated</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#SuPyMode.ModeSolver.accelerated" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.ModeSolver.reduction">
+<span class="sig-name descname"><span class="pre">reduction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#SuPyMode.ReducedBasis" title="SuPyMode._reduction.ReducedBasis"><span class="pre">ReducedBasis</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#SuPyMode.ModeSolver.reduction" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -1392,6 +1494,132 @@ labels before comparing results across discretizations.</p></td>
 </dd>
 </dl>
 </dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="SuPyMode.Convergence">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Convergence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">effective_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode_splitting</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalized_coupling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_refinements</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">consecutive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/_convergence.html#Convergence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.Convergence" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Absolute dimensionless tolerances on successive transverse solves.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>effective_index</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Maximum changes over all modes or pairs and the union of retained
+taper samples. Coupling compares magnitudes to remove arbitrary signs.
+None disables that observable. Splitting means effective-index gap.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>mode_splitting</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Maximum changes over all modes or pairs and the union of retained
+taper samples. Coupling compares magnitudes to remove arbitrary signs.
+None disables that observable. Splitting means effective-index gap.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>normalized_coupling</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Maximum changes over all modes or pairs and the union of retained
+taper samples. Coupling compares magnitudes to remove arbitrary signs.
+None disables that observable. Splitting means effective-index gap.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>max_refinements</strong> (<em>int</em>)</p></td>
+<td><p>Maximum number of additional meshes after the first solve.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>consecutive</strong> (<em>int</em>)</p></td>
+<td><p>Number of successive passing changes required. This measures mesh
+sensitivity at fixed padding, not the error of the physical model.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.Convergence.effective_index">
+<span class="sig-name descname"><span class="pre">effective_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#SuPyMode.Convergence.effective_index" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.Convergence.mode_splitting">
+<span class="sig-name descname"><span class="pre">mode_splitting</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#SuPyMode.Convergence.mode_splitting" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.Convergence.normalized_coupling">
+<span class="sig-name descname"><span class="pre">normalized_coupling</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#SuPyMode.Convergence.normalized_coupling" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.Convergence.max_refinements">
+<span class="sig-name descname"><span class="pre">max_refinements</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></span><a class="headerlink" href="#SuPyMode.Convergence.max_refinements" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.Convergence.consecutive">
+<span class="sig-name descname"><span class="pre">consecutive</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#SuPyMode.Convergence.consecutive" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="SuPyMode.Convergence.targets">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">targets</span></span><a class="headerlink" href="#SuPyMode.Convergence.targets" title="Link to this definition">#</a></dt>
+<dd><p>Return the requested absolute tolerances.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.Convergence.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">solver</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/_convergence.html#Convergence.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.Convergence.run" title="Link to this definition">#</a></dt>
+<dd><p>Return the finest solve with the refinement history in solve_settings.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="SuPyMode.ReducedBasis">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ReducedBasis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_basis_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/_reduction.html#ReducedBasis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ReducedBasis" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Control snapshot reuse across taper slices.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>tolerance</strong> (<em>float</em>)</p></td>
+<td><p>Upper bound on the relative algebraic residual of each candidate.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>maximum_basis_size</strong> (<em>int</em>)</p></td>
+<td><p>Maximum number of mass-orthogonal snapshot vectors.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>check_interval</strong> (<em>int</em>)</p></td>
+<td><p>Force a full solve at least this often to refresh the candidate set.
+A small residual alone cannot detect an omitted eigenbranch.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.ReducedBasis.tolerance">
+<span class="sig-name descname"><span class="pre">tolerance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1e-08</span></span><a class="headerlink" href="#SuPyMode.ReducedBasis.tolerance" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.ReducedBasis.maximum_basis_size">
+<span class="sig-name descname"><span class="pre">maximum_basis_size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">64</span></span><a class="headerlink" href="#SuPyMode.ReducedBasis.maximum_basis_size" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.ReducedBasis.check_interval">
+<span class="sig-name descname"><span class="pre">check_interval</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">16</span></span><a class="headerlink" href="#SuPyMode.ReducedBasis.check_interval" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 
@@ -2555,41 +2783,43 @@ then computes:
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="SuPyMode.Propagation.get_field_combination">
-<span class="sig-name descname"><span class="pre">get_field_combination</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amplitudes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">itr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/propagation.html#Propagation.get_field_combination"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.Propagation.get_field_combination" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
+<dt class="sig sig-object py" id="SuPyMode.Propagation.animate_3d">
+<span class="sig-name descname"><span class="pre">animate_3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frames</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">80</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/propagation.html#Propagation.animate_3d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.Propagation.animate_3d" title="Link to this definition">#</a></dt>
+<dd><p>Animate the coherent transverse intensity along the solved taper.</p>
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>amplitudes</strong> (<em>ndarray</em>)</p></li>
-<li><p><strong>itr</strong> (<em>int</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="SuPyMode.Propagation.generate_gif">
-<span class="sig-name descname"><span class="pre">generate_gif</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">sub_sampling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mutliplicative_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_azimuth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_directory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'new_figure.gif'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colormap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'bwr'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/propagation.html#Propagation.generate_gif"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.Propagation.generate_gif" title="Link to this definition">#</a></dt>
-<dd><p>Generates a gif video of the mode propagation.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>sub_sampling</strong> (<em>int</em>) – Propagation undersampling factor for the video production.</p></li>
-<li><p><strong>mutliplicative_factor</strong> (<em>float</em>) – Multiplicative factor for scaling.</p></li>
-<li><p><strong>save_directory</strong> (<em>str</em>) – Directory to save the generated GIF.</p></li>
-<li><p><strong>delta_azimuth</strong> (<em>float</em>) – Azimuthal change per frame.</p></li>
-<li><p><strong>**kwargs</strong> (<em>dict</em>) – Additional keyword arguments for solver.</p></li>
-<li><p><strong>colormap</strong> (<em>str</em>)</p></li>
-</ul>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>filename</strong> (<em>str</em><em> or </em><em>pathlib.Path</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Standalone HTML, GIF or MP4 destination. Movie export requires
+the animation extra and Playwright Chromium. MP4 also needs FFmpeg.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>frames</strong> (<em>int</em>)</p></td>
+<td><p>Maximum number of stored propagation samples to display. Use
+uniformly spaced t_eval positions for constant apparent speed.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>fps</strong> (<em>int</em>)</p></td>
+<td><p>Playback rate in frames per second, between 1 and 60.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>show</strong> (<em>bool</em>)</p></td>
+<td><p>Open the interactive viewer.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>Tuple</strong></p>
+<dd class="field-even"><p>The surface height and color show intensity relative to the
+maximum over displayed frames. Coordinates cover the solved
+transverse domain. The lower strip shows the taper scale.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Propagation distances, <a class="reference internal" href="#SuPyMode.ModalTransfer.amplitudes" title="SuPyMode.ModalTransfer.amplitudes">amplitudes</a>, and ITR list.</p>
+<dd class="field-odd"><p>plotly.graph_objects.Figure</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2692,6 +2922,10 @@ by that vector to obtain the output amplitudes in the row order.</p>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement"><code class="docutils literal notranslate"><span class="pre">FiniteElement</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.resolution"><code class="docutils literal notranslate"><span class="pre">FiniteElement.resolution</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.minimum_element_size"><code class="docutils literal notranslate"><span class="pre">FiniteElement.minimum_element_size</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.maximum_element_size"><code class="docutils literal notranslate"><span class="pre">FiniteElement.maximum_element_size</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.boundary_tolerance"><code class="docutils literal notranslate"><span class="pre">FiniteElement.boundary_tolerance</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.element_order"><code class="docutils literal notranslate"><span class="pre">FiniteElement.element_order</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.refinement_levels"><code class="docutils literal notranslate"><span class="pre">FiniteElement.refinement_levels</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.field_refinement_steps"><code class="docutils literal notranslate"><span class="pre">FiniteElement.field_refinement_steps</span></code></a></li>
@@ -2713,6 +2947,7 @@ by that vector to obtain the output amplitudes in the row order.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.n_nodes"><code class="docutils literal notranslate"><span class="pre">Mesh.n_nodes</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.n_elements"><code class="docutils literal notranslate"><span class="pre">Mesh.n_elements</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.segments"><code class="docutils literal notranslate"><span class="pre">Mesh.segments()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.plot_interactive"><code class="docutils literal notranslate"><span class="pre">Mesh.plot_interactive()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.plot"><code class="docutils literal notranslate"><span class="pre">Mesh.plot()</span></code></a></li>
 </ul>
 </li>
@@ -2724,6 +2959,9 @@ by that vector to obtain the output amplitudes in the row order.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.wavelength"><code class="docutils literal notranslate"><span class="pre">ModeSolver.wavelength</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.boundaries"><code class="docutils literal notranslate"><span class="pre">ModeSolver.boundaries</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.grid"><code class="docutils literal notranslate"><span class="pre">ModeSolver.grid</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.auto_convergence"><code class="docutils literal notranslate"><span class="pre">ModeSolver.auto_convergence</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.accelerated"><code class="docutils literal notranslate"><span class="pre">ModeSolver.accelerated</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.reduction"><code class="docutils literal notranslate"><span class="pre">ModeSolver.reduction</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.n_modes"><code class="docutils literal notranslate"><span class="pre">ModeSolver.n_modes</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.n_extra_candidates"><code class="docutils literal notranslate"><span class="pre">ModeSolver.n_extra_candidates</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.slice_algorithm"><code class="docutils literal notranslate"><span class="pre">ModeSolver.slice_algorithm</span></code></a></li>
@@ -2739,6 +2977,22 @@ by that vector to obtain the output amplitudes in the row order.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.build_grid"><code class="docutils literal notranslate"><span class="pre">ModeSolver.build_grid()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.solve"><code class="docutils literal notranslate"><span class="pre">ModeSolver.solve()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.convergence"><code class="docutils literal notranslate"><span class="pre">ModeSolver.convergence()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Convergence"><code class="docutils literal notranslate"><span class="pre">Convergence</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Convergence.effective_index"><code class="docutils literal notranslate"><span class="pre">Convergence.effective_index</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Convergence.mode_splitting"><code class="docutils literal notranslate"><span class="pre">Convergence.mode_splitting</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Convergence.normalized_coupling"><code class="docutils literal notranslate"><span class="pre">Convergence.normalized_coupling</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Convergence.max_refinements"><code class="docutils literal notranslate"><span class="pre">Convergence.max_refinements</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Convergence.consecutive"><code class="docutils literal notranslate"><span class="pre">Convergence.consecutive</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Convergence.targets"><code class="docutils literal notranslate"><span class="pre">Convergence.targets</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Convergence.run"><code class="docutils literal notranslate"><span class="pre">Convergence.run()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ReducedBasis"><code class="docutils literal notranslate"><span class="pre">ReducedBasis</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ReducedBasis.tolerance"><code class="docutils literal notranslate"><span class="pre">ReducedBasis.tolerance</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ReducedBasis.maximum_basis_size"><code class="docutils literal notranslate"><span class="pre">ReducedBasis.maximum_basis_size</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ReducedBasis.check_interval"><code class="docutils literal notranslate"><span class="pre">ReducedBasis.check_interval</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet"><code class="docutils literal notranslate"><span class="pre">ModeSet</span></code></a><ul class="nav section-nav flex-column">
@@ -2808,8 +3062,7 @@ by that vector to obtain the output amplitudes in the row order.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Propagation.power_for"><code class="docutils literal notranslate"><span class="pre">Propagation.power_for()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Propagation.plot_power"><code class="docutils literal notranslate"><span class="pre">Propagation.plot_power()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Propagation.plot"><code class="docutils literal notranslate"><span class="pre">Propagation.plot()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Propagation.get_field_combination"><code class="docutils literal notranslate"><span class="pre">Propagation.get_field_combination()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Propagation.generate_gif"><code class="docutils literal notranslate"><span class="pre">Propagation.generate_gif()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.Propagation.animate_3d"><code class="docutils literal notranslate"><span class="pre">Propagation.animate_3d()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModalTransfer"><code class="docutils literal notranslate"><span class="pre">ModalTransfer</span></code></a><ul class="nav section-nav flex-column">
