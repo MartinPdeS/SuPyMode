@@ -9,6 +9,18 @@ Transverse geometry
 .. autoclass:: SuPyMode.CrossSection
    :members:
 
+Transverse grids
+----------------
+
+.. autoclass:: SuPyMode.grid.FiniteDifference
+   :members:
+
+.. autoclass:: SuPyMode.grid.FiniteElement
+   :members:
+
+.. autoclass:: SuPyMode.grid.Mesh
+   :members:
+
 Mode calculation
 ----------------
 

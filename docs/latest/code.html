@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API reference &#8212; SuPyMode 2.9.0 documentation</title>
+    <title>API reference &#8212; SuPyMode 3.0.1 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=8da69bee"></script>
+    <script src="_static/documentation_options.js?v=c2738d74"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.9.0" />
+  <meta name="docsearch:version" content="3.0.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -514,6 +514,7 @@
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/workflow/index.html">Standard workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_bundle_grids.html">Compare simulation grids at a core boundary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_two_core_taper.html">Supermodes of a two-core fiber taper</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_01.html">1x1 Coupler</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_02.html">2x2 Coupler</a></li>
@@ -561,6 +562,12 @@
   <ul class="nav flex-column compact-api-links">
     
     <li class="nav-item"><a class="nav-link" href="#SuPyMode.CrossSection">CrossSection</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#SuPyMode.grid.FiniteDifference">FiniteDifference</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#SuPyMode.grid.FiniteElement">FiniteElement</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#SuPyMode.grid.Mesh">Mesh</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#SuPyMode.ModeSolver">ModeSolver</a></li>
     
@@ -865,11 +872,303 @@
 </dd></dl>
 
 </section>
+<section id="transverse-grids">
+<h2>Transverse grids<a class="headerlink" href="#transverse-grids" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteDifference">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FiniteDifference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/finite_difference.html#FiniteDifference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.FiniteDifference" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Grid</span></code></p>
+<p>Specify Cartesian sampling and a centered difference stencil.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>padding</strong> (<em>Quantity</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Extra length on each side of a FiberBundle, default zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>resolution</strong> (<em>int</em>)</p></td>
+<td><p>Transverse sampling resolution.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>accuracy</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Positive even stencil accuracy, default 2.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteDifference.accuracy">
+<span class="sig-name descname"><span class="pre">accuracy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#SuPyMode.grid.FiniteDifference.accuracy" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteDifference.prepare">
+<span class="sig-name descname"><span class="pre">prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">section</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/finite_difference.html#FiniteDifference.prepare"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.FiniteDifference.prepare" title="Link to this definition">#</a></dt>
+<dd><p>Return Cartesian samples at the vacuum wavelength and no triangle mesh.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FiniteElement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refinement_levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_refinement_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_refinement_fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field_refinement_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/finite_element.html#FiniteElement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.FiniteElement" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Grid</span></code></p>
+<p>Specify triangular elements and optional transverse mesh refinement.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>padding</strong> (<em>Quantity</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Extra length on each side of a FiberBundle, default zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>resolution</strong> (<em>int</em>)</p></td>
+<td><p>Sampling resolution of the index map and exported fields.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>element_order</strong> (<em>{1</em><em>, </em><em>2}</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Linear or quadratic FEM triangles. Resolution counts output grid points.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>refinement_levels</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>FEM only. Zero keeps uniform background spacing. Each level doubles the target
+spacing away from index changes while preserving fine sampling near
+interfaces. The same mesh is used for every taper slice.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>field_refinement_steps</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Maximum field-driven triangle bisection passes, default zero. Each
+pass samples the leading modes at the two endpoint ratios and midpoint.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>field_refinement_fraction</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Fraction in (0, 1] of squared gradient jumps to mark per pass.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>field_refinement_tolerance</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Stop before splitting when the dimensionless relative jump indicator
+is at most this value. This does not bound the effective-index error.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.element_order">
+<span class="sig-name descname"><span class="pre">element_order</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#SuPyMode.grid.FiniteElement.element_order" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.refinement_levels">
+<span class="sig-name descname"><span class="pre">refinement_levels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#SuPyMode.grid.FiniteElement.refinement_levels" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.field_refinement_steps">
+<span class="sig-name descname"><span class="pre">field_refinement_steps</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#SuPyMode.grid.FiniteElement.field_refinement_steps" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.field_refinement_fraction">
+<span class="sig-name descname"><span class="pre">field_refinement_fraction</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.5</span></span><a class="headerlink" href="#SuPyMode.grid.FiniteElement.field_refinement_fraction" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.field_refinement_tolerance">
+<span class="sig-name descname"><span class="pre">field_refinement_tolerance</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#SuPyMode.grid.FiniteElement.field_refinement_tolerance" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.prepare">
+<span class="sig-name descname"><span class="pre">prepare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">section</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/finite_element.html#FiniteElement.prepare"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.FiniteElement.prepare" title="Link to this definition">#</a></dt>
+<dd><p>Return output samples and a linear OptiFEM mesh at the vacuum wavelength.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.triangulate">
+<span class="sig-name descname"><span class="pre">triangulate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/finite_element.html#FiniteElement.triangulate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.FiniteElement.triangulate" title="Link to this definition">#</a></dt>
+<dd><p>Build the linear triangle mesh before enrichment and field solves.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>geometry</strong> (<em>object</em>) – Sampled index geometry with Cartesian axes in metres.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Linear mesh in metres relative to the lower left corner.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>OptiFEM.FunctionSpace</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.grid.FiniteElement.function_space">
+<span class="sig-name descname"><span class="pre">function_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">linear</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/finite_element.html#FiniteElement.function_space"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.FiniteElement.function_space" title="Link to this definition">#</a></dt>
+<dd><p>Apply the requested element order to an OptiFEM linear mesh.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refractive_index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/base.html#Mesh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.Mesh" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Sampled refractive index and optional triangular connectivity.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>x</strong> (<em>numpy.ndarray</em>)</p></td>
+<td><p>Cartesian sample coordinates in metres, of lengths nx and ny.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>y</strong> (<em>numpy.ndarray</em>)</p></td>
+<td><p>Cartesian sample coordinates in metres, of lengths nx and ny.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>refractive_index</strong> (<em>numpy.ndarray</em>)</p></td>
+<td><p>Dimensionless index map of shape (ny, nx).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>points</strong> (<em>numpy.ndarray</em><em>, </em><em>optional</em>)</p></td>
+<td><p>FEM nodes in metres, shape (n_nodes, 2), including boundary nodes.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>cells</strong> (<em>numpy.ndarray</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Triangle node indices, shape (n_elements, 3 or 6). Quadratic
+triangles store the three corners before their edge midpoints.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>element_index</strong> (<em>numpy.ndarray</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Dimensionless index for each fitted triangle, shape (n_elements,).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.x">
+<span class="sig-name descname"><span class="pre">x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#SuPyMode.grid.Mesh.x" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.y">
+<span class="sig-name descname"><span class="pre">y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#SuPyMode.grid.Mesh.y" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.refractive_index">
+<span class="sig-name descname"><span class="pre">refractive_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#SuPyMode.grid.Mesh.refractive_index" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.points">
+<span class="sig-name descname"><span class="pre">points</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#SuPyMode.grid.Mesh.points" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.cells">
+<span class="sig-name descname"><span class="pre">cells</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#SuPyMode.grid.Mesh.cells" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.element_index">
+<span class="sig-name descname"><span class="pre">element_index</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#SuPyMode.grid.Mesh.element_index" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.from_geometry">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">space</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">element_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/base.html#Mesh.from_geometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.Mesh.from_geometry" title="Link to this definition">#</a></dt>
+<dd><p>Combine sampled geometry with an optional origin-relative OptiFEM space.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.n_nodes">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n_nodes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#SuPyMode.grid.Mesh.n_nodes" title="Link to this definition">#</a></dt>
+<dd><p>Number of nodes, including the boundary.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.n_elements">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n_elements</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#SuPyMode.grid.Mesh.n_elements" title="Link to this definition">#</a></dt>
+<dd><p>Number of rectangular intervals or triangles.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.segments">
+<span class="sig-name descname"><span class="pre">segments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/base.html#Mesh.segments"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.Mesh.segments" title="Link to this definition">#</a></dt>
+<dd><p>Return the simulation grid as line segments.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>scale</strong> (<em>float</em><em>, </em><em>optional</em>) – Positive inverse taper ratio, defaulting to the original dimensions.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Segment endpoints in metres with shape (n_lines, 2, 2).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.grid.Mesh.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/grid/base.html#Mesh.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.grid.Mesh.plot" title="Link to this definition">#</a></dt>
+<dd><p>Plot the sampled index and simulation grid.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>show_grid</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Draw rectangular lines or triangle edges.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>scale</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Positive inverse taper ratio applied to both axes.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Index map on the solved domain, with coordinates in metres.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>matplotlib.figure.Figure</p>
+</dd>
+<dt class="field-even">Extra Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>show</strong> (<em>bool, optional</em>) – Display the figure after drawing it.</p></li>
+<li><p><strong>save_as</strong> (<em>path-like, optional</em>) – Save the figure at 300 dpi.</p></li>
+<li><p><strong>figure_size</strong> (<em>tuple of float, optional</em>) – Width and height in inches.</p></li>
+<li><p><strong>tight_layout</strong> (<em>bool, optional</em>) – Adjust the layout before saving or displaying the figure.</p></li>
+<li><p><strong>xscale, yscale</strong> (<em>str, optional</em>) – Matplotlib axis scales.</p></li>
+<li><p><strong>xlim, ylim</strong> (<em>tuple of float, optional</em>) – Matplotlib axis limits.</p></li>
+<li><p><strong>style</strong> (<em>str, dict, or list, optional</em>) – Matplotlib style to apply while drawing. The active style is used by default.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
 <section id="mode-calculation">
 <h2>Mode calculation<a class="headerlink" href="#mode-calculation" title="Link to this heading">#</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="SuPyMode.ModeSolver">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ModeSolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cross_section</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolution</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_modes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_extra_candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'adaptive'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_beta_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_min_overlap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_max_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extrapolation_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ModeSolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cross_section</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_modes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_extra_candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'adaptive'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_beta_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_min_overlap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_max_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extrapolation_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Configure a transverse mode solve at a single vacuum wavelength.</p>
 <dl class="field-list">
@@ -882,8 +1181,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>cross_section</strong> (<a class="reference internal" href="#SuPyMode.CrossSection" title="SuPyMode.CrossSection"><em>CrossSection</em></a><em> or </em><em>FiberFusing.FiberBundle</em>)</p></td>
-<td><p>Geometry to sample for each solve. Bundles use conservative sampling
-at the solver wavelength with zero additional padding.</p></td>
+<td><p>Geometry evaluated at the solver wavelength using the selected grid.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>wavelength</strong> (<em>Quantity</em>)</p></td>
 <td><p>Positive vacuum wavelength as a length quantity.</p></td>
@@ -891,8 +1189,8 @@ at the solver wavelength with zero additional padding.</p></td>
 <tr class="row-even"><td><p><strong>boundaries</strong> (<em>sequence</em><em> of </em><em>Boundaries</em>)</p></td>
 <td><p>Boundary conditions for each independent symmetry solve.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>resolution</strong> (<em>int</em>)</p></td>
-<td><p>Transverse mesh resolution.</p></td>
+<tr class="row-odd"><td><p><strong>grid</strong> (<a class="reference internal" href="#SuPyMode.grid.FiniteDifference" title="SuPyMode.grid.FiniteDifference"><em>FiniteDifference</em></a><em> or </em><a class="reference internal" href="#SuPyMode.grid.FiniteElement" title="SuPyMode.grid.FiniteElement"><em>FiniteElement</em></a>)</p></td>
+<td><p>Transverse discretization. FEM requires zero exterior boundaries.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>n_modes</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Number of retained modes per boundary solve.</p></td>
@@ -926,16 +1224,13 @@ each initial interval once.</p></td>
 <tr class="row-even"><td><p><strong>inverse_taper_ratio_end</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Distinct positive inverse taper ratios defining the sweep.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>accuracy</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Finite difference stencil accuracy and eigenvalue extrapolation order.</p></td>
+<tr class="row-odd"><td><p><strong>extrapolation_order</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Eigenvalue extrapolation order for finite differences.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>extrapolation_order</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Finite difference stencil accuracy and eigenvalue extrapolation order.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>auto_label</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>auto_label</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Assign physical mode labels based on boundary symmetry and ordering.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>debug_mode</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-odd"><td><p><strong>debug_mode</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Native solver verbosity.</p></td>
 </tr>
 </tbody>
@@ -959,8 +1254,8 @@ each initial interval once.</p></td>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="SuPyMode.ModeSolver.resolution">
-<span class="sig-name descname"><span class="pre">resolution</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#SuPyMode.ModeSolver.resolution" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="SuPyMode.ModeSolver.grid">
+<span class="sig-name descname"><span class="pre">grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#SuPyMode.grid.FiniteDifference" title="SuPyMode.grid.finite_difference.FiniteDifference"><span class="pre">FiniteDifference</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#SuPyMode.grid.FiniteElement" title="SuPyMode.grid.finite_element.FiniteElement"><span class="pre">FiniteElement</span></a></span><a class="headerlink" href="#SuPyMode.ModeSolver.grid" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -1009,11 +1304,6 @@ each initial interval once.</p></td>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="SuPyMode.ModeSolver.accuracy">
-<span class="sig-name descname"><span class="pre">accuracy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#SuPyMode.ModeSolver.accuracy" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="SuPyMode.ModeSolver.extrapolation_order">
 <span class="sig-name descname"><span class="pre">extrapolation_order</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#SuPyMode.ModeSolver.extrapolation_order" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
@@ -1028,18 +1318,17 @@ each initial interval once.</p></td>
 <span class="sig-name descname"><span class="pre">debug_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#SuPyMode.ModeSolver.debug_mode" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<dl class="py property">
-<dt class="sig sig-object py" id="SuPyMode.ModeSolver.resolved_cross_section">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">resolved_cross_section</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#SuPyMode.CrossSection" title="SuPyMode.cross_section.CrossSection"><span class="pre">CrossSection</span></a></span><a class="headerlink" href="#SuPyMode.ModeSolver.resolved_cross_section" title="Link to this definition">#</a></dt>
-<dd><p>Return the mesh builder for the current solver wavelength.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.ModeSolver.build_grid">
+<span class="sig-name descname"><span class="pre">build_grid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver.build_grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver.build_grid" title="Link to this definition">#</a></dt>
+<dd><p>Construct the initial grid without solving any modes.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The supplied section or a FiberFusing adapter bound to the
-vacuum wavelength. Changing the wavelength with dataclasses.replace
-therefore resamples a directly supplied bundle at the new wavelength.</p>
+<dd class="field-odd"><p>Grid before field refinement. A subsequent solve samples the
+geometry again, so random perturbations can produce a new grid.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="#SuPyMode.CrossSection" title="SuPyMode.CrossSection">CrossSection</a></p>
+<dd class="field-even"><p><a class="reference internal" href="#SuPyMode.grid.Mesh" title="SuPyMode.grid.Mesh">Mesh</a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1047,7 +1336,7 @@ therefore resamples a directly supplied bundle at the new wavelength.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="SuPyMode.ModeSolver.solve">
 <span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver.solve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver.solve" title="Link to this definition">#</a></dt>
-<dd><p>Solve on a fresh mesh and return the tracked modes.</p>
+<dd><p>Solve on a fresh mesh and return tracked modes and the final grid.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#SuPyMode.ModeSet" title="SuPyMode.modes.ModeSet"><em>ModeSet</em></a></p>
@@ -1120,6 +1409,9 @@ related to fiber optics simulations.</p>
 <li><p><strong>solve_settings</strong> (<em>dict</em>)</p></li>
 </ul>
 </dd>
+<dt class="field-even">Variables<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>grid</strong> (<a class="reference internal" href="#SuPyMode.grid.Mesh" title="SuPyMode.grid.Mesh"><em>Mesh</em></a>) – Final transverse mesh after all requested refinement passes.</p>
+</dd>
 </dl>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="SuPyMode.ModeSet.model_parameters">
@@ -1129,6 +1421,11 @@ related to fiber optics simulations.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="SuPyMode.ModeSet.solve_settings">
 <span class="sig-name descname"><span class="pre">solve_settings</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#SuPyMode.ModeSet.solve_settings" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="SuPyMode.ModeSet.grid">
+<span class="sig-name descname"><span class="pre">grid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#SuPyMode.grid.Mesh" title="SuPyMode.grid.base.Mesh"><span class="pre">Mesh</span></a></span><a class="headerlink" href="#SuPyMode.ModeSet.grid" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -2153,7 +2450,7 @@ then computes:
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>mode_set</strong> (<em>object</em>)</p></li>
 <li><p><strong>distance</strong> (<em>Annotated</em><em>[</em><em>Length</em><em>, </em><em>Vector</em><em>, </em><em>Finite</em><em>]</em>)</p></li>
-<li><p><strong>taper</strong> (<a class="reference internal" href="#SuPyMode.Taper" title="SuPyMode.taper.Taper"><em>Taper</em></a><em> | </em><em>Taper</em>)</p></li>
+<li><p><strong>taper</strong> (<a class="reference internal" href="#SuPyMode.Taper" title="SuPyMode.taper.Taper"><em>Taper</em></a><em> | </em><em>Taper</em><em> | </em><em>TaperSequence</em>)</p></li>
 <li><p><strong>amplitudes</strong> (<em>ndarray</em>)</p></li>
 <li><p><strong>z_to_itr</strong> (<em>object</em>)</p></li>
 </ul>
@@ -2388,12 +2685,45 @@ by that vector to obtain the output amplitudes in the row order.</p>
 </li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transverse-grids">Transverse grids</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteDifference"><code class="docutils literal notranslate"><span class="pre">FiniteDifference</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteDifference.accuracy"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.accuracy</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteDifference.prepare"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.prepare()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement"><code class="docutils literal notranslate"><span class="pre">FiniteElement</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.element_order"><code class="docutils literal notranslate"><span class="pre">FiniteElement.element_order</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.refinement_levels"><code class="docutils literal notranslate"><span class="pre">FiniteElement.refinement_levels</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.field_refinement_steps"><code class="docutils literal notranslate"><span class="pre">FiniteElement.field_refinement_steps</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.field_refinement_fraction"><code class="docutils literal notranslate"><span class="pre">FiniteElement.field_refinement_fraction</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.field_refinement_tolerance"><code class="docutils literal notranslate"><span class="pre">FiniteElement.field_refinement_tolerance</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.prepare"><code class="docutils literal notranslate"><span class="pre">FiniteElement.prepare()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.triangulate"><code class="docutils literal notranslate"><span class="pre">FiniteElement.triangulate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.FiniteElement.function_space"><code class="docutils literal notranslate"><span class="pre">FiniteElement.function_space()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh"><code class="docutils literal notranslate"><span class="pre">Mesh</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.x"><code class="docutils literal notranslate"><span class="pre">Mesh.x</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.y"><code class="docutils literal notranslate"><span class="pre">Mesh.y</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.refractive_index"><code class="docutils literal notranslate"><span class="pre">Mesh.refractive_index</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.points"><code class="docutils literal notranslate"><span class="pre">Mesh.points</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.cells"><code class="docutils literal notranslate"><span class="pre">Mesh.cells</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.element_index"><code class="docutils literal notranslate"><span class="pre">Mesh.element_index</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.from_geometry"><code class="docutils literal notranslate"><span class="pre">Mesh.from_geometry()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.n_nodes"><code class="docutils literal notranslate"><span class="pre">Mesh.n_nodes</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.n_elements"><code class="docutils literal notranslate"><span class="pre">Mesh.n_elements</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.segments"><code class="docutils literal notranslate"><span class="pre">Mesh.segments()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.grid.Mesh.plot"><code class="docutils literal notranslate"><span class="pre">Mesh.plot()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mode-calculation">Mode calculation</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver"><code class="docutils literal notranslate"><span class="pre">ModeSolver</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.cross_section"><code class="docutils literal notranslate"><span class="pre">ModeSolver.cross_section</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.wavelength"><code class="docutils literal notranslate"><span class="pre">ModeSolver.wavelength</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.boundaries"><code class="docutils literal notranslate"><span class="pre">ModeSolver.boundaries</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.resolution"><code class="docutils literal notranslate"><span class="pre">ModeSolver.resolution</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.grid"><code class="docutils literal notranslate"><span class="pre">ModeSolver.grid</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.n_modes"><code class="docutils literal notranslate"><span class="pre">ModeSolver.n_modes</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.n_extra_candidates"><code class="docutils literal notranslate"><span class="pre">ModeSolver.n_extra_candidates</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.slice_algorithm"><code class="docutils literal notranslate"><span class="pre">ModeSolver.slice_algorithm</span></code></a></li>
@@ -2403,11 +2733,10 @@ by that vector to obtain the output amplitudes in the row order.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.adaptive_max_slices"><code class="docutils literal notranslate"><span class="pre">ModeSolver.adaptive_max_slices</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.inverse_taper_ratio_start"><code class="docutils literal notranslate"><span class="pre">ModeSolver.inverse_taper_ratio_start</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.inverse_taper_ratio_end"><code class="docutils literal notranslate"><span class="pre">ModeSolver.inverse_taper_ratio_end</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.accuracy"><code class="docutils literal notranslate"><span class="pre">ModeSolver.accuracy</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.extrapolation_order"><code class="docutils literal notranslate"><span class="pre">ModeSolver.extrapolation_order</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.auto_label"><code class="docutils literal notranslate"><span class="pre">ModeSolver.auto_label</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.debug_mode"><code class="docutils literal notranslate"><span class="pre">ModeSolver.debug_mode</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.resolved_cross_section"><code class="docutils literal notranslate"><span class="pre">ModeSolver.resolved_cross_section</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.build_grid"><code class="docutils literal notranslate"><span class="pre">ModeSolver.build_grid()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.solve"><code class="docutils literal notranslate"><span class="pre">ModeSolver.solve()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSolver.convergence"><code class="docutils literal notranslate"><span class="pre">ModeSolver.convergence()</span></code></a></li>
 </ul>
@@ -2415,6 +2744,7 @@ by that vector to obtain the output amplitudes in the row order.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet"><code class="docutils literal notranslate"><span class="pre">ModeSet</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.model_parameters"><code class="docutils literal notranslate"><span class="pre">ModeSet.model_parameters</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.solve_settings"><code class="docutils literal notranslate"><span class="pre">ModeSet.solve_settings</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.grid"><code class="docutils literal notranslate"><span class="pre">ModeSet.grid</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.by_label"><code class="docutils literal notranslate"><span class="pre">ModeSet.by_label()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.fundamental_supermodes"><code class="docutils literal notranslate"><span class="pre">ModeSet.fundamental_supermodes</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.non_fundamental_supermodes"><code class="docutils literal notranslate"><span class="pre">ModeSet.non_fundamental_supermodes</span></code></a></li>

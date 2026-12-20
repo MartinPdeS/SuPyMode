@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Choose a workflow &#8212; SuPyMode 2.9.0 documentation</title>
+    <title>Choose a workflow &#8212; SuPyMode 3.0.1 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=8da69bee"></script>
+    <script src="_static/documentation_options.js?v=c2738d74"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.9.0" />
+  <meta name="docsearch:version" content="3.0.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -515,6 +515,7 @@
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Theory</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/workflow/index.html">Standard workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_bundle_grids.html">Compare simulation grids at a core boundary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_two_core_taper.html">Supermodes of a two-core fiber taper</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_01.html">1x1 Coupler</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/workflow/plot_workflow_02.html">2x2 Coupler</a></li>
@@ -663,22 +664,64 @@ Understand the equations</div>
 </div>
 </div>
 </div>
+<section id="choose-a-transverse-grid">
+<h2>Choose a transverse grid<a class="headerlink" href="#choose-a-transverse-grid" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 34.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Input and grid</p></th>
+<th class="head"><p>Material representation</p></th>
+<th class="head"><p>What to check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FiberBundle</span></code> with <code class="docutils literal notranslate"><span class="pre">FiniteDifference</span></code></p></td>
+<td><p>Conservative cell averages of relative permittivity, including diffused profiles.</p></td>
+<td><p>Samples across each core and gap, then padding around the bundle.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FiberBundle</span></code> with <code class="docutils literal notranslate"><span class="pre">FiniteElement</span></code></p></td>
+<td><p>Triangles fitted to the ordered material boundaries. Each triangle has one index.</p></td>
+<td><p>Boundary fit, field refinement and zero-field outer boundaries.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CrossSection</span></code> with <code class="docutils literal notranslate"><span class="pre">FiniteElement</span></code></p></td>
+<td><p>Triangle coefficients interpolated from a sampled index map.</p></td>
+<td><p>Resolve all layers on the input map before refining the triangles.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-default" id="id1">
+<img alt="The fitted triangular edges trace the circular core while Cartesian samples average over it." src="_images/bundle-grids.png" />
+<figcaption>
+<p><span class="caption-text">Left core of a scaled two-fiber SMF28 bundle at 1550 nm. The dashed
+circle shows the physical boundary. Both grids have 81 output samples
+per axis. The lines show the actual grid edges on the geometry.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Reproduce this view and inspect the final refined mesh in
+<a class="reference internal" href="gallery/workflow/plot_bundle_grids.html"><span class="doc">Compare simulation grids at a core boundary</span></a>.</p>
+</section>
 <section id="solve-a-fiberfusing-bundle">
 <h2>Solve a FiberFusing bundle<a class="headerlink" href="#solve-a-fiberfusing-bundle" title="Link to this heading">#</a></h2>
-<p>Pass a FiberFusing 2.1 bundle directly to <code class="docutils literal notranslate"><span class="pre">ModeSolver</span></code>. The solver uses its
+<p>Pass a FiberFusing bundle directly to <code class="docutils literal notranslate"><span class="pre">ModeSolver</span></code>. The solver uses its
 vacuum wavelength for the material indices. Preview the sampled index map
-with Plotly before computing two modes at three taper ratios. The example
+before computing two modes at three taper ratios. The example
 starts with cladding, pitch and cores reduced to 15% of their original
 dimensions. The taper ratios below are relative to that input section.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fiber</span><span class="p">,</span> <span class="n">FiberBundle</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span><span class="p">,</span> <span class="n">ModeSolver</span><span class="p">,</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiniteDifference</span>
 
 <span class="n">fiber</span> <span class="o">=</span> <span class="n">Fiber</span><span class="o">.</span><span class="n">from_catalog</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"SMF28"</span><span class="p">)</span>
 <span class="n">bundle</span> <span class="o">=</span> <span class="n">FiberBundle</span><span class="o">.</span><span class="n">linear</span><span class="p">(</span><span class="n">fiber</span><span class="o">=</span><span class="n">fiber</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fusion_degree</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">pitch_scale</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">core_scale</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span>
 <span class="n">solver</span> <span class="o">=</span> <span class="n">ModeSolver</span><span class="p">(</span>
     <span class="n">cross_section</span><span class="o">=</span><span class="n">bundle</span><span class="p">,</span>
     <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
-    <span class="n">resolution</span><span class="o">=</span><span class="mi">41</span><span class="p">,</span>
+    <span class="n">grid</span><span class="o">=</span><span class="n">FiniteDifference</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="mi">41</span><span class="p">),</span>
     <span class="n">boundaries</span><span class="o">=</span><span class="p">[</span><span class="n">Boundaries</span><span class="p">()],</span>
     <span class="n">n_modes</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
     <span class="n">n_slices</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
@@ -686,21 +729,160 @@ dimensions. The taper ratios below are relative to that input section.</p>
     <span class="n">inverse_taper_ratio_end</span><span class="o">=</span><span class="mf">0.97</span><span class="p">,</span>
     <span class="n">auto_label</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">section</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">resolved_cross_section</span><span class="o">.</span><span class="n">build_mesh</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="n">solver</span><span class="o">.</span><span class="n">resolution</span><span class="p">)</span>
-<span class="n">figure</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">initial</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">build_grid</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">initial</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">,</span> <span class="n">initial</span><span class="o">.</span><span class="n">n_elements</span><span class="p">)</span>
+<span class="n">initial</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 <span class="n">modes</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">modes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">beta</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># Propagation constants in rad/m</span>
 </pre></div>
 </div>
 <p>This small grid illustrates the workflow. Check convergence with finer grids
 and a larger surrounding domain before using the results quantitatively.
-Direct bundles use conservative sampling with zero extra padding. To add
-10 micrometres on each side, pass
-<code class="docutils literal notranslate"><span class="pre">bundle.to_supymode(wavelength=solver.wavelength,</span> <span class="pre">padding=10</span> <span class="pre">*</span> <span class="pre">ureg.micrometer)</span></code>
-as the cross-section. This adapter fixes the wavelength, so recreate it when
-changing wavelength. A directly supplied bundle follows the solver wavelength
-automatically.</p>
+Finite differences use conservative sampling. Both grid types accept
+<code class="docutils literal notranslate"><span class="pre">padding=10</span> <span class="pre">*</span> <span class="pre">ureg.micrometer</span></code> to add a margin on each side of a bundle.
+The default margin is zero. Changing the solver wavelength reevaluates
+the material indices.</p>
+</section>
+<section id="compare-scalar-finite-elements">
+<h2>Compare scalar finite elements<a class="headerlink" href="#compare-scalar-finite-elements" title="Link to this heading">#</a></h2>
+<p>On Python 3.12 or later, install the optional dependencies with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[fem]&quot;</span></code>
+from the checkout. Check that the active FiberFusing package exposes
+<code class="docutils literal notranslate"><span class="pre">FiberBundle.material_regions</span></code>. When working with sibling checkouts,
+you can run the gallery example directly from the SuPyMode repository:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">PYTHONPATH</span><span class="o">=../</span><span class="n">FiberFusing</span> <span class="n">python</span> <span class="n">docs</span><span class="o">/</span><span class="n">examples</span><span class="o">/</span><span class="n">workflow</span><span class="o">/</span><span class="n">plot_bundle_grids</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>Reuse the full-domain solver above to compare effective
+indices at the same taper ratios:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiniteElement</span>
+
+<span class="n">grid</span> <span class="o">=</span> <span class="n">FiniteElement</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="mi">41</span><span class="p">,</span> <span class="n">element_order</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">fem_solver</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
+<span class="n">fem_modes</span> <span class="o">=</span> <span class="n">fem_solver</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fem_modes</span><span class="o">.</span><span class="n">solve_settings</span><span class="p">[</span><span class="s2">"interior_nodes"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">fem_modes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">data</span> <span class="o">-</span> <span class="n">modes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">data</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>Inspect the rectangular finite-difference grid or triangular finite-element
+mesh on the refractive-index map. The mode plots stay clear:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">modes</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<span class="n">fem_modes</span><span class="o">.</span><span class="n">plot_geometry</span><span class="p">(</span><span class="n">show_grid</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">slice_number</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">fem_modes</span><span class="o">.</span><span class="n">plot_field</span><span class="p">(</span><span class="n">slice_list</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Without a slice number the geometry uses the original dimensions.
+The overlay covers the solved domain. Finite-difference lines pass through
+the sample coordinates. FEM lines trace the actual triangle edges. Quadratic edge midpoints stay on the same edges.
+Use <code class="docutils literal notranslate"><span class="pre">fem_modes.grid.segments(scale=fem_modes.model_parameters.itr_list[-1])</span></code>
+to retrieve line endpoints in metres at the final taper slice.</p>
+<p>The grid configuration on <code class="docutils literal notranslate"><span class="pre">solver.grid</span></code> is immutable. Use
+<code class="docutils literal notranslate"><span class="pre">replace(solver.grid,</span> <span class="pre">resolution=81)</span></code> to change only the resolution.
+<code class="docutils literal notranslate"><span class="pre">solver.build_grid()</span></code> samples the geometry and applies interface refinement
+without an eigensolve. Each solve samples the geometry afresh, so previews
+can differ when random perturbations are enabled. Inspect <code class="docutils literal notranslate"><span class="pre">modes.grid</span></code>
+for the actual final mesh. Node counts include the boundary. Element counts
+refer to rectangular cells for finite differences and triangles for FEM.</p>
+<p><code class="docutils literal notranslate"><span class="pre">FiniteDifference</span></code> uses a Cartesian stencil. The experimental
+<code class="docutils literal notranslate"><span class="pre">FiniteElement</span></code> configuration supports linear and adaptive taper sampling with zero
+field on all four edges. Use the full cross section without reflection
+boundaries. Increase the domain until the field tails and mode splitting
+are insensitive to its extent.</p>
+<p>OptiFEM assembles stiffness, mass and index-squared weighted mass matrices
+once on a fixed triangular mesh. SciPy solves the generalized eigenproblem
+at each scaled wavenumber. Tracking uses mass-weighted overlaps. Choose
+<code class="docutils literal notranslate"><span class="pre">element_order=1</span></code> for linear triangles or <code class="docutils literal notranslate"><span class="pre">2</span></code> for quadratic triangles.
+For bundles, FiberFusing 3 exposes the material boundaries through <code class="docutils literal notranslate"><span class="pre">material_regions</span></code>.
+The fitted mesh follows polygonal approximations of the cladding, holes,
+layers and inserts. Each triangle has one refractive index, stored in
+<code class="docutils literal notranslate"><span class="pre">modes.grid.element_index</span></code>. Geometry plots color the triangles directly.
+Diffused bundles require finite differences.</p>
+<p>Resolution controls the output axes and target interface spacing.
+The solver can resolve a core between output samples. Check convergence
+of the interface approximation and field separately. For sampled
+<code class="docutils literal notranslate"><span class="pre">CrossSection</span></code> inputs, triangles use cell averages of interpolated
+squared index and can only resolve features in the input map.
+Returned fields use the usual Cartesian normalization and coupling still
+uses the sampled index gradient. Validate coupling separately before using
+propagated powers. The scalar model omits polarization and radiation loss.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">development/benchmark_fem.py</span></code> to compare complete solves of
+a 32-slice two-core taper. Set <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS</span></code>, <code class="docutils literal notranslate"><span class="pre">OPENBLAS_NUM_THREADS</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MKL_NUM_THREADS</span></code> and <code class="docutils literal notranslate"><span class="pre">VECLIB_MAXIMUM_THREADS</span></code> to 1 before launching Python
+for a single-thread comparison. The script reports five timed runs per case
+after warm-up and differences from a finer finite-difference calculation.
+See <code class="docutils literal notranslate"><span class="pre">development/benchmark_fem.md</span></code> for measurements and limitations.</p>
+<section id="refine-the-mesh-near-index-changes">
+<h3>Refine the mesh near index changes<a class="headerlink" href="#refine-the-mesh-near-index-changes" title="Link to this heading">#</a></h3>
+<p>To resolve core boundaries and narrow gaps, choose the index sampling
+resolution first. Then allow larger triangles in uniform material:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">FiniteElement</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="mi">161</span><span class="p">,</span> <span class="n">element_order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">refinement_levels</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">refined</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+<span class="n">refined</span><span class="o">.</span><span class="n">plot_geometry</span><span class="p">(</span><span class="n">show_grid</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">refined</span><span class="o">.</span><span class="n">solve_settings</span><span class="p">[</span><span class="s2">"triangle_count"</span><span class="p">],</span> <span class="n">refined</span><span class="o">.</span><span class="n">solve_settings</span><span class="p">[</span><span class="s2">"interior_nodes"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Each level doubles the target background spacing. For bundles the solver
+keeps the interface points and adds points in and around small cores.
+For sampled cross sections the solver detects changes in the sampled
+index map, starts from a coarser rectangle mesh and bisects nearby triangles
+twice per level. A buffer around each interface shrinks with each level.
+OptiFEM also splits neighboring triangles to keep shared edges aligned.
+The solver adds quadratic nodes after refinement and reuses the mesh at
+every taper ratio. Archives include node coordinates in metres and triangle connectivity.</p>
+<p>Refining a sampled cross section cannot recover an interface absent
+from the sampled map or detect field variation in homogeneous material.
+A constant index keeps the uniform mesh. A graded profile can trigger
+refinement throughout the domain. Compare splitting and coupling with
+<code class="docutils literal notranslate"><span class="pre">refinement_levels=0</span></code> and increase <code class="docutils literal notranslate"><span class="pre">resolution</span></code> to check convergence.
+Longitudinal sampling remains controlled by <code class="docutils literal notranslate"><span class="pre">slice_algorithm</span></code>.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">development/benchmark_refinement.py</span></code> to compare uniform and
+locally refined meshes against a uniform 161 × 161 quadratic FEM solve.</p>
+</section>
+<section id="refine-from-computed-fields">
+<h3>Refine from computed fields<a class="headerlink" href="#refine-from-computed-fields" title="Link to this heading">#</a></h3>
+<p>Use field refinement when the optical mode extends through material with
+little index variation. Start with one or two passes and check the quantity
+of interest against a finer calculation. For example, reuse the full-domain
+solver above:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">FiniteElement</span><span class="p">(</span>
+    <span class="n">resolution</span><span class="o">=</span><span class="mi">81</span><span class="p">,</span>
+    <span class="n">element_order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">refinement_levels</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">field_refinement_steps</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">field_refinement_fraction</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">adaptive</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">adaptive</span><span class="o">.</span><span class="n">solve_settings</span><span class="p">[</span><span class="s2">"field_refinement_history"</span><span class="p">])</span>
+<span class="n">adaptive</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The two controls for mesh density act in sequence. <code class="docutils literal notranslate"><span class="pre">refinement_levels</span></code>
+sets the initial spacing away from interfaces. <code class="docutils literal notranslate"><span class="pre">field_refinement_steps</span></code>
+limits additional passes and defaults to zero. Set the first to zero to
+start from a uniform mesh. Each field pass solves at the start, midpoint
+and end of the inverse taper ratio interval. It uses the leading
+<code class="docutils literal notranslate"><span class="pre">n_modes</span></code> at each position. These pilot modes are selected independently
+and can miss a branch near a crossing. The final sweep tracks modes on
+one fixed mesh, including when using adaptive longitudinal sampling.</p>
+<p>For each pilot field the solver integrates the squared jump in its normal
+derivative across each interior edge, multiplies by edge length and shares
+the contribution equally between the two triangles. It divides by the
+integrated squared transverse gradient of that field and averages across
+modes and positions. The square root of the total is <code class="docutils literal notranslate"><span class="pre">relative_jump</span></code>.
+If it is at most <code class="docutils literal notranslate"><span class="pre">field_refinement_tolerance</span></code> (default zero), refinement
+stops before splitting. Otherwise the highest scoring triangles accounting
+for <code class="docutils literal notranslate"><span class="pre">field_refinement_fraction</span></code> of the total are bisected, including ties.
+Neighbors may also split to keep the mesh conforming.</p>
+<p>Each history entry reports the pre-split triangle count, relative jump and
+number marked. A zero marked count means the threshold was met. Exhausting
+the pass budget gives no final indicator check. <code class="docutils literal notranslate"><span class="pre">field_refinement_calls</span></code>
+counts pilot solves and is included in <code class="docutils literal notranslate"><span class="pre">eigensolver_calls</span></code>. The jump
+indicator does not bound the error in splitting or coupling. Refinement
+can change the cell averages of the interpolated squared index, but cannot
+add material detail beyond the original sampling resolution.</p>
+</section>
 </section>
 <section id="use-the-fiberfusing-longitudinal-profile">
 <h2>Use the FiberFusing longitudinal profile<a class="headerlink" href="#use-the-fiberfusing-longitudinal-profile" title="Link to this heading">#</a></h2>
@@ -717,15 +899,26 @@ derivative to propagate the modal amplitudes.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">modal_power</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>  <span class="c1"># Output power per mode for unit input</span>
 </pre></div>
 </div>
-<p>Use <code class="docutils literal notranslate"><span class="pre">profile=&quot;linear&quot;</span></code> for a constant slope. Both transitions must lie
-inside the solved inverse taper ratio range. SuPyMode samples 513 axial
-sections from FiberFusing and interpolates their relative scales with a
-cubic spline. The same taper works with <code class="docutils literal notranslate"><span class="pre">modes.transfer_matrix</span></code> and
-<code class="docutils literal notranslate"><span class="pre">solver.convergence</span></code>.</p>
-<p>The modal basis assumes uniform scaling of the cross-section. Twist,
-changing fusion, independent pitch or core scaling and dopant diffusion
-are outside this model. Use the existing <code class="docutils literal notranslate"><span class="pre">SuPyMode.Taper</span></code> for heating
-and stretching schedules, multiple segments or a symmetric return.</p>
+<p>With the new FiberFusing profile API, SuPyMode reads the analytical
+radius ratio and its derivative at each integration position. The physical radius ratio must stay
+inside the solved range throughout the device.</p>
+<p>A symmetric pull with a constant heated length gives two shoulders
+and a straight waist. The following example contracts to about 0.9802
+and returns to one. The solved interval above extends down to 0.97.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">device</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">pull</span><span class="p">(</span><span class="n">heating_length</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span> <span class="n">stretching_length</span><span class="o">=</span><span class="mf">40e-6</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">launch</span><span class="o">=</span><span class="n">modes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">device</span><span class="o">.</span><span class="n">breaks</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">)</span>   <span class="c1"># Axial segment boundaries in mm</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">total_power</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>For a custom assembly of built-in profiles, create
+<code class="docutils literal notranslate"><span class="pre">FiberFusing.Taper(bundle=bundle)</span></code> and append transitions before solving.
+The same assembly can be used in <code class="docutils literal notranslate"><span class="pre">modes.transfer_matrix</span></code> and
+<code class="docutils literal notranslate"><span class="pre">solver.convergence</span></code>. Multiple positions can share one radius ratio.
+At the waist the coupling slope vanishes. On the return its sign reverses.</p>
+<p>The modal basis assumes uniform transverse scaling. Twist, changing fusion,
+independent pitch or core scaling and dopant diffusion require a different
+basis. Use <code class="docutils literal notranslate"><span class="pre">SuPyMode.Taper</span></code> for heating and stretching schedules.</p>
 </section>
 <section id="sampling-the-taper">
 <h2>Sampling the taper<a class="headerlink" href="#sampling-the-taper" title="Link to this heading">#</a></h2>
@@ -810,10 +1003,10 @@ total power of 4.</p>
 <span class="n">result</span> <span class="o">=</span> <span class="n">restored</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span> <span class="n">launch</span><span class="o">=</span><span class="n">restored</span><span class="o">.</span><span class="n">by_label</span><span class="p">(</span><span class="s2">"LP01"</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>The archive stores the sampled refractive-index mesh, labelled modal basis,
+<p>Version 2 archives store the final mesh, labelled modal basis,
 boundary conditions, units, solver settings, and tracking diagnostics. Loading
 reconstructs the numerical model from arrays and JSON metadata. The archive
-preserves the solved mesh, so replay does not regenerate the transverse geometry.</p>
+preserves the solved mesh for replay. Version 1 archives are unsupported.</p>
 <p>For a fixed taper, compute the output for every unit launch in the retained basis:</p>
 <div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">transfer</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">transfer_matrix</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">channel</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">channel</span> <span class="ow">in</span> <span class="n">transfer</span><span class="o">.</span><span class="n">output_modes</span><span class="p">])</span>
@@ -874,7 +1067,13 @@ discretization error.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-a-transverse-grid">Choose a transverse grid</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solve-a-fiberfusing-bundle">Solve a FiberFusing bundle</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-scalar-finite-elements">Compare scalar finite elements</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#refine-the-mesh-near-index-changes">Refine the mesh near index changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#refine-from-computed-fields">Refine from computed fields</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-fiberfusing-longitudinal-profile">Use the FiberFusing longitudinal profile</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sampling-the-taper">Sampling the taper</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-modal-propagation">Checking modal propagation</a></li>

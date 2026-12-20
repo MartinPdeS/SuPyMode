@@ -25,10 +25,11 @@
 
 Importing the script dependencies
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-19
+.. GENERATED FROM PYTHON SOURCE LINES 8-20
 
 .. code-block:: Python
 
+    from SuPyMode.grid import FiniteDifference
     from SuPyMode import ureg
     from SuPyMode import Taper, ModeSolver, Boundaries, DomainAlignment, TransverseStructure, StructureType, CrossSection
     from FiberFusing.fiber import FiberLoader
@@ -47,13 +48,13 @@ Importing the script dependencies
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 20-23
+.. GENERATED FROM PYTHON SOURCE LINES 21-24
 
 Generating the fiber structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Here we define the cladding and fiber structure to model the problem
 
-.. GENERATED FROM PYTHON SOURCE LINES 23-61
+.. GENERATED FROM PYTHON SOURCE LINES 24-62
 
 .. code-block:: Python
 
@@ -102,13 +103,13 @@ Here we define the cladding and fiber structure to model the problem
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-65
+.. GENERATED FROM PYTHON SOURCE LINES 63-66
 
 Generating the computing workflow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Configure the transverse mode solve.
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-90
+.. GENERATED FROM PYTHON SOURCE LINES 66-91
 
 .. code-block:: Python
 
@@ -121,7 +122,7 @@ Configure the transverse mode solve.
             y_bounds=DomainAlignment.CENTERING,
         ),
         wavelength=wavelength,
-        resolution=30,
+        grid=FiniteDifference(resolution=30),
         boundaries=[
             Boundaries()
         ],
@@ -144,11 +145,11 @@ Configure the transverse mode solve.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-92
+.. GENERATED FROM PYTHON SOURCE LINES 92-93
 
 Adding a first taper segment with large initial heating length (i.e. slow reduction)
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-102
+.. GENERATED FROM PYTHON SOURCE LINES 93-105
 
 .. code-block:: Python
 
@@ -161,17 +162,6 @@ Adding a first taper segment with large initial heating length (i.e. slow reduct
     propagation = modes.propagate(
         add_coupling=True, taper=profile, initial_amplitude=[1, 0, 0]
     )
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 103-105
-
-.. code-block:: Python
 
     propagation.plot()
     # -
@@ -190,7 +180,7 @@ Adding a first taper segment with large initial heating length (i.e. slow reduct
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.759 seconds)
+   **Total running time of the script:** (0 minutes 3.752 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_plot_propagation.py:

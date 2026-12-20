@@ -1,6 +1,6 @@
 """
 Supermodes of a two-core fiber taper
-===================================
+====================================
 
 Solve at 1550 nm as two identical silica-embedded cores shrink and move
 closer together. The inverse taper ratio is the transverse scale relative
@@ -10,6 +10,7 @@ to the untapered fiber. Each slice gives the local modes of that cross-section.
 # %%
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import Boundaries, CrossSection, ModeSolver, ureg
 from SuPyMode.cross_section import GenericFiber
 
@@ -31,7 +32,7 @@ modes = ModeSolver(
     ),
     wavelength=1550 * ureg.nanometer,
     boundaries=[Boundaries()],
-    resolution=111,
+    grid=FiniteDifference(resolution=111),
     n_modes=2,
     auto_label=False,
     slice_algorithm="linear",

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SuPyMode.solver &#8212; SuPyMode 2.9.0 documentation</title>
+    <title>SuPyMode.solver &#8212; SuPyMode 3.0.1 documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=8da69bee"></script>
+    <script src="../../_static/documentation_options.js?v=c2738d74"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.9.0" />
+  <meta name="docsearch:version" content="3.0.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -541,16 +541,16 @@
   <h1>Source code for SuPyMode.solver</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Public mode solver and one-parameter refinement studies."""</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">replace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">fields</span><span class="p">,</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">replace</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.taper</span><span class="w"> </span><span class="kn">import</span> <span class="n">Taper</span> <span class="k">as</span> <span class="n">BundleTaper</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._longitudinal</span><span class="w"> </span><span class="kn">import</span> <span class="n">BundleTaper</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiberBundle</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundaryValue</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff.finite_difference_2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span><span class="p">,</span> <span class="n">BoundaryValue</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._adaptive</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_adaptive</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._solver</span><span class="w"> </span><span class="kn">import</span> <span class="n">_EigenmodeSolver</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.cross_section</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossSection</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiniteDifference</span><span class="p">,</span> <span class="n">FiniteElement</span><span class="p">,</span> <span class="n">Mesh</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.modes</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModeSet</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.taper</span><span class="w"> </span><span class="kn">import</span> <span class="n">Taper</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">NoUnit</span><span class="p">,</span> <span class="n">Positive</span><span class="p">,</span> <span class="n">Quantity</span><span class="p">,</span> <span class="n">Scalar</span><span class="p">,</span> <span class="n">ureg</span><span class="p">,</span> <span class="n">validate_annotation</span><span class="p">,</span> <span class="n">validate_quantity</span>
@@ -605,14 +605,13 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    cross_section : CrossSection or FiberFusing.FiberBundle</span>
-<span class="sd">        Geometry to sample for each solve. Bundles use conservative sampling</span>
-<span class="sd">        at the solver wavelength with zero additional padding.</span>
+<span class="sd">        Geometry evaluated at the solver wavelength using the selected grid.</span>
 <span class="sd">    wavelength : Quantity</span>
 <span class="sd">        Positive vacuum wavelength as a length quantity.</span>
 <span class="sd">    boundaries : sequence of Boundaries</span>
 <span class="sd">        Boundary conditions for each independent symmetry solve.</span>
-<span class="sd">    resolution : int</span>
-<span class="sd">        Transverse mesh resolution.</span>
+<span class="sd">    grid : FiniteDifference or FiniteElement</span>
+<span class="sd">        Transverse discretization. FEM requires zero exterior boundaries.</span>
 <span class="sd">    n_modes : int, optional</span>
 <span class="sd">        Number of retained modes per boundary solve.</span>
 <span class="sd">    n_extra_candidates : int, optional</span>
@@ -634,8 +633,8 @@
 <span class="sd">        each initial interval once.</span>
 <span class="sd">    inverse_taper_ratio_start, inverse_taper_ratio_end : float, optional</span>
 <span class="sd">        Distinct positive inverse taper ratios defining the sweep.</span>
-<span class="sd">    accuracy, extrapolation_order : int, optional</span>
-<span class="sd">        Finite difference stencil accuracy and eigenvalue extrapolation order.</span>
+<span class="sd">    extrapolation_order : int, optional</span>
+<span class="sd">        Eigenvalue extrapolation order for finite differences.</span>
 <span class="sd">    auto_label : bool, optional</span>
 <span class="sd">        Assign physical mode labels based on boundary symmetry and ordering.</span>
 <span class="sd">    debug_mode : int, optional</span>
@@ -645,7 +644,7 @@
     <span class="n">cross_section</span><span class="p">:</span> <span class="n">CrossSection</span> <span class="o">|</span> <span class="n">FiberBundle</span>
     <span class="n">wavelength</span><span class="p">:</span> <span class="n">Quantity</span>
     <span class="n">boundaries</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Boundaries</span><span class="p">]</span>
-    <span class="n">resolution</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">grid</span><span class="p">:</span> <span class="n">FiniteDifference</span> <span class="o">|</span> <span class="n">FiniteElement</span>
     <span class="n">n_modes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span>
     <span class="n">n_extra_candidates</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span>
     <span class="n">slice_algorithm</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"adaptive"</span><span class="p">,</span> <span class="s2">"linear"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"adaptive"</span>
@@ -655,7 +654,6 @@
     <span class="n">adaptive_max_slices</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">inverse_taper_ratio_start</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
     <span class="n">inverse_taper_ratio_end</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.05</span>
-    <span class="n">accuracy</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span>
     <span class="n">extrapolation_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span>
     <span class="n">auto_label</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">debug_mode</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
@@ -683,6 +681,18 @@
         <span class="n">boundaries</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">boundaries</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">boundaries</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">boundary</span><span class="p">,</span> <span class="n">Boundaries</span><span class="p">)</span> <span class="k">for</span> <span class="n">boundary</span> <span class="ow">in</span> <span class="n">boundaries</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Supply at least one valid boundary condition."</span><span class="p">)</span>
+        <span class="n">supported</span> <span class="o">=</span> <span class="p">(</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ZERO</span><span class="p">,</span> <span class="n">BoundaryValue</span><span class="o">.</span><span class="n">SYMMETRIC</span><span class="p">,</span> <span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ANTI_SYMMETRIC</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">boundary</span> <span class="ow">in</span> <span class="n">boundaries</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">face</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">supported</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">boundary</span><span class="o">.</span><span class="n">pairs</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="n">pair</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The mode solver requires zero exterior or reflection boundaries."</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">boundary</span><span class="o">.</span><span class="n">pairs</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">!=</span> <span class="p">(</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ZERO</span><span class="p">,</span> <span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ZERO</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The transverse mode solver has no longitudinal boundary faces."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="p">(</span><span class="n">FiniteDifference</span><span class="p">,</span> <span class="n">FiniteElement</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"grid must be a FiniteDifference or FiniteElement configuration."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cross_section</span><span class="p">,</span> <span class="n">CrossSection</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">padding</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Grid padding is only supported for FiberBundle."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">FiniteElement</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">any</span><span class="p">(</span><span class="n">face</span> <span class="o">!=</span> <span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ZERO</span> <span class="k">for</span> <span class="n">boundary</span> <span class="ow">in</span> <span class="n">boundaries</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">boundary</span><span class="o">.</span><span class="n">pairs</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="n">pair</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"FEM requires zero boundaries on all four faces."</span><span class="p">)</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"boundaries"</span><span class="p">,</span> <span class="n">boundaries</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">slice_algorithm</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"adaptive"</span><span class="p">,</span> <span class="s2">"linear"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"slice_algorithm must be 'linear' or 'adaptive'."</span><span class="p">)</span>
@@ -694,7 +704,6 @@
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">adaptive_min_overlap</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"adaptive_min_overlap must be at most one."</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">minimum</span> <span class="ow">in</span> <span class="p">(</span>
-            <span class="p">(</span><span class="s2">"resolution"</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
             <span class="p">(</span><span class="s2">"n_slices"</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
             <span class="p">(</span><span class="s2">"n_modes"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
             <span class="p">(</span><span class="s2">"n_extra_candidates"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
@@ -706,37 +715,47 @@
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">slice_algorithm</span> <span class="o">==</span> <span class="s2">"adaptive"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">adaptive_max_slices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">adaptive_max_slices</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">adaptive_max_slices</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_slices</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"adaptive_max_slices must be an integer at least as large as n_slices."</span><span class="p">)</span>
 
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">resolved_cross_section</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CrossSection</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Return the mesh builder for the current solver wavelength.</span>
+<div class="viewcode-block" id="ModeSolver.build_grid">
+<a class="viewcode-back" href="../../code.html#SuPyMode.ModeSolver.build_grid">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_grid</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mesh</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Construct the initial grid without solving any modes.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        CrossSection</span>
-<span class="sd">            The supplied section or a FiberFusing adapter bound to the</span>
-<span class="sd">            vacuum wavelength. Changing the wavelength with dataclasses.replace</span>
-<span class="sd">            therefore resamples a directly supplied bundle at the new wavelength.</span>
+<span class="sd">        Mesh</span>
+<span class="sd">            Grid before field refinement. A subsequent solve samples the</span>
+<span class="sd">            geometry again, so random perturbations can produce a new grid.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cross_section</span><span class="p">,</span> <span class="n">FiberBundle</span><span class="p">):</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cross_section</span><span class="o">.</span><span class="n">to_supymode</span><span class="p">(</span><span class="n">wavelength</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelength</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cross_section</span>
+        <span class="n">geometry</span><span class="p">,</span> <span class="n">linear</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">section</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">cross_section</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelength</span><span class="p">)</span>
+        <span class="n">space</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">function_space</span><span class="p">(</span><span class="n">linear</span><span class="o">=</span><span class="n">linear</span><span class="p">)</span> <span class="k">if</span> <span class="n">linear</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="n">Mesh</span><span class="o">.</span><span class="n">from_geometry</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="n">space</span><span class="p">,</span> <span class="n">element_index</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">geometry</span><span class="p">,</span> <span class="s2">"element_index"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span></div>
+
 
 <div class="viewcode-block" id="ModeSolver.solve">
 <a class="viewcode-back" href="../../code.html#SuPyMode.ModeSolver.solve">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModeSet</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Solve on a fresh mesh and return the tracked modes."""</span>
-        <span class="n">section</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolved_cross_section</span>
-        <span class="n">geometry</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">build_mesh</span><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Solve on a fresh mesh and return tracked modes and the final grid."""</span>
+        <span class="n">section</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cross_section</span>
+        <span class="n">geometry</span><span class="p">,</span> <span class="n">linear</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="n">section</span><span class="o">=</span><span class="n">section</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelength</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">FiniteElement</span><span class="p">):</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._fem</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiniteElementSolver</span>
+            <span class="n">solver_type</span> <span class="o">=</span> <span class="n">FiniteElementSolver</span>
+            <span class="n">options</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"grid"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"linear"</span><span class="p">:</span> <span class="n">linear</span><span class="p">,</span> <span class="s2">"element_index"</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">geometry</span><span class="p">,</span> <span class="s2">"element_index"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)}</span>
+            <span class="n">stencil</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">solver_type</span> <span class="o">=</span> <span class="n">_EigenmodeSolver</span>
+            <span class="n">options</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="n">stencil</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"accuracy"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">accuracy</span><span class="p">}</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">create_solver</span><span class="p">():</span>
 <span class="w">            </span><span class="sd">"""Set up the transverse grid for a native eigensolver."""</span>
-            <span class="n">native</span> <span class="o">=</span> <span class="n">_EigenmodeSolver</span><span class="p">(</span>
+            <span class="n">native</span> <span class="o">=</span> <span class="n">solver_type</span><span class="p">(</span>
                 <span class="n">mesh</span><span class="o">=</span><span class="n">geometry</span><span class="o">.</span><span class="n">mesh</span><span class="p">,</span>
                 <span class="n">x</span><span class="o">=</span><span class="n">geometry</span><span class="o">.</span><span class="n">coordinate_system</span><span class="o">.</span><span class="n">x_vector</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
                 <span class="n">y</span><span class="o">=</span><span class="n">geometry</span><span class="o">.</span><span class="n">coordinate_system</span><span class="o">.</span><span class="n">y_vector</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
                 <span class="n">tolerance</span><span class="o">=</span><span class="mf">1e-20</span><span class="p">,</span>
                 <span class="n">max_iteration</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span>
-                <span class="n">accuracy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">accuracy</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">stencil</span><span class="p">,</span>
                 <span class="n">debug_mode</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">debug_mode</span><span class="p">,</span>
                 <span class="n">extrapolation_order</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">extrapolation_order</span><span class="p">,</span>
             <span class="p">)</span>
@@ -748,7 +767,7 @@
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">native</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">slice_algorithm</span> <span class="o">==</span> <span class="s2">"linear"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">slice_algorithm</span> <span class="o">==</span> <span class="s2">"linear"</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">FiniteDifference</span><span class="p">):</span>
             <span class="n">native</span> <span class="o">=</span> <span class="n">create_solver</span><span class="p">()</span>
             <span class="k">for</span> <span class="n">boundary</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">boundaries</span><span class="p">:</span>
                 <span class="n">native</span><span class="o">.</span><span class="n">add_modes</span><span class="p">(</span>
@@ -764,11 +783,12 @@
             <span class="n">grid</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">inverse_taper_ratio_start</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">inverse_taper_ratio_end</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_slices</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">boundary</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">boundaries</span><span class="p">:</span>
                 <span class="n">native</span> <span class="o">=</span> <span class="n">create_solver</span><span class="p">()</span>
-                <span class="n">native</span><span class="o">.</span><span class="n">prepare_boundary</span><span class="p">(</span><span class="n">boundaries</span><span class="o">=</span><span class="n">boundary</span><span class="p">,</span> <span class="n">n_modes</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_modes</span><span class="p">,</span> <span class="n">n_candidates</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_modes</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_extra_candidates</span><span class="p">)</span>
+                <span class="n">native</span><span class="o">.</span><span class="n">prepare_boundary</span><span class="p">(</span><span class="n">boundaries</span><span class="o">=</span><span class="n">boundary</span><span class="p">,</span> <span class="n">n_modes</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_modes</span><span class="p">,</span> <span class="n">n_candidates</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_modes</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_extra_candidates</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
                 <span class="n">solvers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">native</span><span class="p">)</span>
             <span class="n">max_slices</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">adaptive_max_slices</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">adaptive_max_slices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">max</span><span class="p">(</span><span class="mi">257</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_slices</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
             <span class="n">result</span> <span class="o">=</span> <span class="n">solve_adaptive</span><span class="p">(</span>
                 <span class="n">solvers</span><span class="o">=</span><span class="n">solvers</span><span class="p">,</span>
+                <span class="n">adaptive</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">slice_algorithm</span> <span class="o">==</span> <span class="s2">"adaptive"</span><span class="p">,</span>
                 <span class="n">wavelength</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">wavelength</span><span class="p">,</span>
                 <span class="n">seed_grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span>
                 <span class="n">n_modes</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_modes</span><span class="p">,</span>
@@ -777,31 +797,49 @@
                 <span class="n">max_slices</span><span class="o">=</span><span class="n">max_slices</span><span class="p">,</span>
                 <span class="n">auto_label</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">auto_label</span><span class="p">,</span>
             <span class="p">)</span>
-            <span class="n">result</span><span class="o">.</span><span class="n">solve_settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
-                <span class="n">adaptive_beta_tolerance_per_meter</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">adaptive_beta_tolerance</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"1 / meter"</span><span class="p">),</span>
-                <span class="n">adaptive_min_overlap</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">adaptive_min_overlap</span><span class="p">,</span>
-                <span class="n">adaptive_max_slices</span><span class="o">=</span><span class="n">max_slices</span><span class="p">,</span>
-            <span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">slice_algorithm</span> <span class="o">==</span> <span class="s2">"adaptive"</span><span class="p">:</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">solve_settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+                    <span class="n">adaptive_beta_tolerance_per_meter</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">adaptive_beta_tolerance</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"1 / meter"</span><span class="p">),</span>
+                    <span class="n">adaptive_min_overlap</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">adaptive_min_overlap</span><span class="p">,</span>
+                    <span class="n">adaptive_max_slices</span><span class="o">=</span><span class="n">max_slices</span><span class="p">,</span>
+                <span class="p">)</span>
         <span class="n">result</span><span class="o">.</span><span class="n">solve_settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
             <span class="p">{</span>
-                <span class="s2">"resolution"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolution</span><span class="p">,</span>
+                <span class="s2">"grid_type"</span><span class="p">:</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+                <span class="o">**</span><span class="p">{</span><span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">)</span> <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">"padding"</span><span class="p">},</span>
+                <span class="s2">"padding_meter"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">padding</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">"meter"</span><span class="p">),</span>
                 <span class="s2">"n_slices"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_slices</span><span class="p">,</span>
                 <span class="s2">"retained_slices"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">model_parameters</span><span class="o">.</span><span class="n">itr_list</span><span class="p">),</span>
                 <span class="s2">"slice_algorithm"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">slice_algorithm</span><span class="p">,</span>
                 <span class="s2">"n_modes"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_modes</span><span class="p">,</span>
                 <span class="s2">"n_extra_candidates"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_extra_candidates</span><span class="p">,</span>
-                <span class="s2">"accuracy"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">accuracy</span><span class="p">,</span>
-                <span class="s2">"extrapolation_order"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">extrapolation_order</span><span class="p">,</span>
                 <span class="s2">"auto_label"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">auto_label</span><span class="p">,</span>
-                <span class="s2">"eigenvalue_tolerance"</span><span class="p">:</span> <span class="mf">1e-20</span><span class="p">,</span>
-                <span class="s2">"maximum_eigenvalue_iterations"</span><span class="p">:</span> <span class="mi">5000</span><span class="p">,</span>
                 <span class="s2">"inverse_taper_ratio_start"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">inverse_taper_ratio_start</span><span class="p">,</span>
                 <span class="s2">"inverse_taper_ratio_end"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">inverse_taper_ratio_end</span><span class="p">,</span>
-                <span class="s2">"core_position_scrambling"</span><span class="p">:</span> <span class="n">section</span><span class="o">.</span><span class="n">core_position_scrambling</span><span class="p">,</span>
-                <span class="s2">"index_scrambling"</span><span class="p">:</span> <span class="n">section</span><span class="o">.</span><span class="n">index_scrambling</span><span class="p">,</span>
+                <span class="s2">"core_position_scrambling"</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="s2">"core_position_scrambling"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+                <span class="s2">"index_scrambling"</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="s2">"index_scrambling"</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
             <span class="p">}</span>
         <span class="p">)</span>
-        <span class="n">result</span><span class="o">.</span><span class="n">_bundle</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="s2">"bundle"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">FiniteDifference</span><span class="p">):</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">solve_settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+                <span class="n">extrapolation_order</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">extrapolation_order</span><span class="p">,</span>
+                <span class="n">eigenvalue_tolerance</span><span class="o">=</span><span class="mf">1e-20</span><span class="p">,</span> <span class="n">maximum_eigenvalue_iterations</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">solve_settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+                <span class="n">eigenvalue_tolerance</span><span class="o">=</span><span class="mf">1e-11</span><span class="p">,</span> <span class="n">interior_nodes</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">native</span><span class="o">.</span><span class="n">interior</span><span class="p">),</span>
+                <span class="n">triangle_count</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">native</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">cells</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">field_refinement_steps</span><span class="p">:</span>
+                <span class="n">pilot_calls</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">solver</span><span class="o">.</span><span class="n">pilot_calls</span> <span class="k">for</span> <span class="n">solver</span> <span class="ow">in</span> <span class="n">solvers</span><span class="p">)</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">solve_settings</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+                    <span class="n">field_refinement_history</span><span class="o">=</span><span class="n">native</span><span class="o">.</span><span class="n">refinement_history</span><span class="p">,</span>
+                    <span class="n">field_refinement_calls</span><span class="o">=</span><span class="n">pilot_calls</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">result</span><span class="o">.</span><span class="n">solve_settings</span><span class="p">[</span><span class="s2">"eigensolver_calls"</span><span class="p">]</span> <span class="o">+=</span> <span class="n">pilot_calls</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">grid</span> <span class="o">=</span> <span class="n">Mesh</span><span class="o">.</span><span class="n">from_geometry</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="n">geometry</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="n">native</span><span class="o">.</span><span class="n">space</span> <span class="k">if</span> <span class="n">linear</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                                         <span class="n">element_index</span><span class="o">=</span><span class="n">native</span><span class="o">.</span><span class="n">element_index</span> <span class="k">if</span> <span class="n">linear</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">_bundle</span> <span class="o">=</span> <span class="n">section</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="n">FiberBundle</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="n">result</span></div>
 
 
@@ -844,12 +882,12 @@
         <span class="p">}</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">sweeps</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Supply at least one refinement setting."</span><span class="p">)</span>
-        <span class="n">section</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolved_cross_section</span>
-        <span class="k">if</span> <span class="n">section</span><span class="o">.</span><span class="n">core_position_scrambling</span> <span class="ow">or</span> <span class="n">section</span><span class="o">.</span><span class="n">index_scrambling</span><span class="p">:</span>
+        <span class="n">section</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cross_section</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">section</span><span class="p">,</span> <span class="n">CrossSection</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">core_position_scrambling</span> <span class="ow">or</span> <span class="n">section</span><span class="o">.</span><span class="n">index_scrambling</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Disable random perturbations for a fixed-geometry convergence study."</span><span class="p">)</span>
         <span class="n">validate_annotation</span><span class="p">(</span><span class="n">power_tolerance</span><span class="p">,</span> <span class="n">annotation</span><span class="o">=</span><span class="n">NoUnit</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"power_tolerance"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">parameter</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">sweeps</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="n">ordered</span> <span class="o">=</span> <span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parameter</span><span class="p">),</span> <span class="o">*</span><span class="n">values</span><span class="p">)</span>
+            <span class="n">ordered</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">resolution</span> <span class="k">if</span> <span class="n">parameter</span> <span class="o">==</span> <span class="s2">"resolution"</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parameter</span><span class="p">),</span> <span class="o">*</span><span class="n">values</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">lower</span> <span class="o">&gt;=</span> <span class="n">upper</span> <span class="k">for</span> <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ordered</span><span class="p">,</span> <span class="n">ordered</span><span class="p">[</span><span class="mi">1</span><span class="p">:])):</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Refinements for </span><span class="si">{</span><span class="n">parameter</span><span class="si">}</span><span class="s2"> must increase from the baseline."</span><span class="p">)</span>
 
@@ -872,7 +910,8 @@
         <span class="k">for</span> <span class="n">parameter</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">sweeps</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">previous</span> <span class="o">=</span> <span class="n">baseline</span>
             <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">:</span>
-                <span class="n">modes</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">parameter</span><span class="p">:</span> <span class="n">value</span><span class="p">})</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+                <span class="n">changes</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"grid"</span><span class="p">:</span> <span class="n">replace</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">grid</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="n">value</span><span class="p">)}</span> <span class="k">if</span> <span class="n">parameter</span> <span class="o">==</span> <span class="s2">"resolution"</span> <span class="k">else</span> <span class="p">{</span><span class="n">parameter</span><span class="p">:</span> <span class="n">value</span><span class="p">}</span>
+                <span class="n">modes</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">changes</span><span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
                 <span class="n">power</span><span class="p">,</span> <span class="n">total</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">modes</span><span class="p">)</span>
                 <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                     <span class="n">ConvergencePoint</span><span class="p">(</span>

@@ -7,6 +7,7 @@ Multimode effective-index comparison
 # Imports
 # ~~~~~~~
 import numpy
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, CrossSection
 from FiberFusing.fiber import FiberLoader
@@ -55,7 +56,7 @@ workflow = ModeSolver(
         air_padding_factor=2.0,
     ),
     wavelength=wavelength,
-    resolution=180,
+    grid=FiniteDifference(resolution=180),
     boundaries=boundaries,
     n_modes=7,
     n_extra_candidates=6,
@@ -74,7 +75,6 @@ modes = workflow.solve()
 modes.plot_geometry()
 
 
-# %%
 modes.label_supermodes("LP01", "LP21", "LP02", "LP03", "LP22", "LP41")
 
 
@@ -82,14 +82,13 @@ modes.label_supermodes("LP01", "LP21", "LP02", "LP03", "LP22", "LP41")
 # Plotting the field distribution
 modes.plot(plot_type="field")
 
-# %%
 itr_list = modes.model_parameters.itr_list
 
 
 # %%
 # Computing the analytical values using FiberModes solver.
 initial_fiber = load_fiber(
-    fiber_name=fiber_name, wavelength=wavelength.m_as("meter"), add_air_layer=False
+    fiber_name=fiber_name, wavelength=wavelength, add_air_layer=False
 )
 
 
@@ -105,7 +104,7 @@ def get_index_pyfibermodes(mode, itr_list, fiber):
 
     for idx, itr in enumerate(itr_list):
         tapered_fiber = fiber.scale(factor=itr)
-        analytical[idx] = tapered_fiber.get_effective_index(mode=mode)
+        analytical[idx] = tapered_fiber.get_effective_index(mode=mode).m_as("dimensionless")
 
     return analytical
 

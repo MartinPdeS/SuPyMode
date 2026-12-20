@@ -25,10 +25,11 @@
 
 Importing the script dependencies
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-18
+.. GENERATED FROM PYTHON SOURCE LINES 8-19
 
 .. code-block:: Python
 
+    from SuPyMode.grid import FiniteDifference
     from SuPyMode import ureg
     from SuPyMode import ModeSolver, Boundaries, DomainAlignment, TransverseStructure, StructureType, CrossSection
     from FiberFusing.fiber import FiberLoader
@@ -46,13 +47,13 @@ Importing the script dependencies
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-22
+.. GENERATED FROM PYTHON SOURCE LINES 20-23
 
 Generating the fiber structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Here we define the cladding and fiber structure to model the problem
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-63
+.. GENERATED FROM PYTHON SOURCE LINES 23-64
 
 .. code-block:: Python
 
@@ -104,13 +105,13 @@ Here we define the cladding and fiber structure to model the problem
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 64-67
+.. GENERATED FROM PYTHON SOURCE LINES 65-68
 
 Generating the computing workflow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Configure the transverse mode solve.
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-91
+.. GENERATED FROM PYTHON SOURCE LINES 68-92
 
 .. code-block:: Python
 
@@ -123,7 +124,7 @@ Configure the transverse mode solve.
             y_bounds=DomainAlignment.CENTERING,
         ),
         wavelength=wavelength,
-        resolution=80,
+        grid=FiniteDifference(resolution=80),
         boundaries=[
             Boundaries()
         ],
@@ -145,12 +146,12 @@ Configure the transverse mode solve.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 92-94
+.. GENERATED FROM PYTHON SOURCE LINES 93-95
 
 Field computation: :math:`E_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 94-96
+.. GENERATED FROM PYTHON SOURCE LINES 95-97
 
 .. code-block:: Python
 
@@ -168,12 +169,12 @@ Field computation: :math:`E_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-99
+.. GENERATED FROM PYTHON SOURCE LINES 98-100
 
 Effective index: :math:`n^{eff}_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 99-101
+.. GENERATED FROM PYTHON SOURCE LINES 100-102
 
 .. code-block:: Python
 
@@ -191,12 +192,12 @@ Effective index: :math:`n^{eff}_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 102-104
+.. GENERATED FROM PYTHON SOURCE LINES 103-105
 
 Modal normalized coupling: :math:`C_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 104-106
+.. GENERATED FROM PYTHON SOURCE LINES 105-107
 
 .. code-block:: Python
 
@@ -214,12 +215,12 @@ Modal normalized coupling: :math:`C_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 107-109
+.. GENERATED FROM PYTHON SOURCE LINES 108-110
 
 Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 109-112
+.. GENERATED FROM PYTHON SOURCE LINES 110-113
 
 .. code-block:: Python
 
@@ -241,7 +242,7 @@ Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 12.898 seconds)
+   **Total running time of the script:** (0 minutes 10.159 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_workflow_07.py:

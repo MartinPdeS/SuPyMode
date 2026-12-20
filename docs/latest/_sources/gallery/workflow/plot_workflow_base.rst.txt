@@ -25,10 +25,11 @@
 
 Importing the script dependencies
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-51
+.. GENERATED FROM PYTHON SOURCE LINES 8-53
 
 .. code-block:: Python
 
+    from SuPyMode.grid import FiniteDifference
     from SuPyMode import CrossSection, ModeSolver, ureg
     from SuPyMode import TransverseStructure, Boundaries, BoundaryValue, DomainAlignment, StructureType
     from SuPyMode.cross_section import GenericFiber
@@ -63,7 +64,7 @@ Importing the script dependencies
         x_bounds=DomainAlignment.LEFT, y_bounds=DomainAlignment.CENTERING,
     )
     solver = ModeSolver(
-        cross_section=cross_section, wavelength=wavelength, resolution=80,
+        cross_section=cross_section, wavelength=wavelength, grid=FiniteDifference(resolution=80),
         boundaries=[
             Boundaries(right=BoundaryValue.SYMMETRIC),
             Boundaries(right=BoundaryValue.ANTI_SYMMETRIC),
@@ -71,18 +72,6 @@ Importing the script dependencies
         n_modes=2, n_extra_candidates=3,
     )
     modes = solver.solve()
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 52-54
-
-.. code-block:: Python
-
     modes.plot_geometry()
 
 
@@ -103,12 +92,12 @@ Importing the script dependencies
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-57
+.. GENERATED FROM PYTHON SOURCE LINES 54-56
 
 Field computation: :math:`E_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-59
+.. GENERATED FROM PYTHON SOURCE LINES 56-58
 
 .. code-block:: Python
 
@@ -126,12 +115,12 @@ Field computation: :math:`E_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-62
+.. GENERATED FROM PYTHON SOURCE LINES 59-61
 
 Effective index: :math:`n^{eff}_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-64
+.. GENERATED FROM PYTHON SOURCE LINES 61-63
 
 .. code-block:: Python
 
@@ -149,12 +138,12 @@ Effective index: :math:`n^{eff}_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 65-67
+.. GENERATED FROM PYTHON SOURCE LINES 64-66
 
 Modal normalized coupling: :math:`C_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-69
+.. GENERATED FROM PYTHON SOURCE LINES 66-68
 
 .. code-block:: Python
 
@@ -172,12 +161,12 @@ Modal normalized coupling: :math:`C_{i,j}`
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-72
+.. GENERATED FROM PYTHON SOURCE LINES 69-71
 
 Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 72-75
+.. GENERATED FROM PYTHON SOURCE LINES 71-74
 
 .. code-block:: Python
 
@@ -199,7 +188,7 @@ Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.930 seconds)
+   **Total running time of the script:** (0 minutes 5.143 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_workflow_base.py:

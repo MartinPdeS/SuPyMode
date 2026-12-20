@@ -34,12 +34,13 @@ SuPyMode solves them on a quadrant, and the field plots reconstruct the
 full cross-section. The background matches the cladding index in this
 example. The fiber catalog entry is a model of a multimode fiber.
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-70
+.. GENERATED FROM PYTHON SOURCE LINES 17-71
 
 .. code-block:: Python
 
     import matplotlib.pyplot as plt
     import numpy
+    from SuPyMode.grid import FiniteDifference
     from SuPyMode import (
         Boundaries,
         BoundaryValue,
@@ -78,7 +79,7 @@ example. The fiber catalog entry is a model of a multimode fiber.
     solver = ModeSolver(
         cross_section=section,
         wavelength=1550 * ureg.nanometer,
-        resolution=55,
+        grid=FiniteDifference(resolution=55),
         boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC)],
         n_modes=4,
         n_extra_candidates=4,
@@ -98,7 +99,7 @@ example. The fiber catalog entry is a model of a multimode fiber.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-76
+.. GENERATED FROM PYTHON SOURCE LINES 72-77
 
 Compare the input and final fields
 ----------------------------------
@@ -106,7 +107,7 @@ Each panel shows the squared magnitude of the scalar field normalized to its
 own peak. All panels use the same physical extent. The ring in LP02 is
 separated from its central lobe by a radial node.
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-115
+.. GENERATED FROM PYTHON SOURCE LINES 77-116
 
 .. code-block:: Python
 
@@ -161,7 +162,7 @@ separated from its central lobe by a radial node.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 116-121
+.. GENERATED FROM PYTHON SOURCE LINES 117-122
 
 Read the gap and coupling on the slice grid
 -------------------------------------------
@@ -169,7 +170,7 @@ The upper panel shows the propagation-constant gap between LP01 and LP02.
 The lower panel shows their dimensionless normalized coupling. Each marker
 denotes a retained adaptive slice. Lines connect the computed samples.
 
-.. GENERATED FROM PYTHON SOURCE LINES 121-136
+.. GENERATED FROM PYTHON SOURCE LINES 122-137
 
 .. code-block:: Python
 
@@ -200,7 +201,7 @@ denotes a retained adaptive slice. Lines connect the computed samples.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 137-143
+.. GENERATED FROM PYTHON SOURCE LINES 138-144
 
 Propagate through a short and a long taper
 ------------------------------------------
@@ -209,7 +210,7 @@ fractional distance. Stretching the profile reduces the local taper rate
 and changes the relative phase accumulated by the modes. The propagation
 includes all four retained modes. The plot follows the two labeled modes.
 
-.. GENERATED FROM PYTHON SOURCE LINES 143-180
+.. GENERATED FROM PYTHON SOURCE LINES 144-181
 
 .. code-block:: Python
 
@@ -272,7 +273,7 @@ includes all four retained modes. The plot follows the two labeled modes.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.213 seconds)
+   **Total running time of the script:** (0 minutes 2.367 seconds)
 
 
 .. _sphx_glr_download_gallery_extra_plot_local_mode_theory.py:

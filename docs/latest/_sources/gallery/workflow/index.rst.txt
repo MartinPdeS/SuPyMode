@@ -17,6 +17,23 @@ Standard workflow
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A core can span just a few Cartesian samples. Use the same two-fiber bundle, vacuum wavelength and output resolution for both grids. The fitted example needs Python 3.12 or later, the SuPyMode FEM extra and FiberFusing 3.">
+
+.. only:: html
+
+  .. image:: /gallery/workflow/images/thumb/sphx_glr_plot_bundle_grids_thumb.png
+    :alt:
+
+  :doc:`/gallery/workflow/plot_bundle_grids`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Compare simulation grids at a core boundary</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Solve at 1550 nm as two identical silica-embedded cores shrink and move closer together. The inverse taper ratio is the transverse scale relative to the untapered fiber. Each slice gives the local modes of that cross-section.">
 
 .. only:: html
@@ -178,6 +195,7 @@ Standard workflow
 .. toctree::
    :hidden:
 
+   /gallery/workflow/plot_bundle_grids
    /gallery/workflow/plot_two_core_taper
    /gallery/workflow/plot_workflow_01
    /gallery/workflow/plot_workflow_02

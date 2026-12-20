@@ -16,6 +16,7 @@ lengths, so both can reuse one transverse mode solve.
 # example. The fiber catalog entry is a model of a multimode fiber.
 import matplotlib.pyplot as plt
 import numpy
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import (
     Boundaries,
     BoundaryValue,
@@ -54,7 +55,7 @@ section.add_fiber(name="test_multimode_fiber", clad_refractive_index=1.4444)
 solver = ModeSolver(
     cross_section=section,
     wavelength=1550 * ureg.nanometer,
-    resolution=55,
+    grid=FiniteDifference(resolution=55),
     boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC)],
     n_modes=4,
     n_extra_candidates=4,

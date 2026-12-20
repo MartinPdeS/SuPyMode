@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>5x5 Coupler &#8212; SuPyMode 2.9.0 documentation</title>
+    <title>5x5 Coupler &#8212; SuPyMode 3.0.1 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=8da69bee"></script>
+    <script src="../../_static/documentation_options.js?v=c2738d74"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.9.0" />
+  <meta name="docsearch:version" content="3.0.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -509,6 +509,7 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Standard workflow</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_bundle_grids.html">Compare simulation grids at a core boundary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_two_core_taper.html">Supermodes of a two-core fiber taper</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_workflow_01.html">1x1 Coupler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="plot_workflow_02.html">2x2 Coupler</a></li>
@@ -616,7 +617,8 @@ to download the full example code.</p>
 <section class="sphx-glr-example-title" id="x5-coupler">
 <span id="sphx-glr-gallery-workflow-plot-workflow-05-py"></span><h1>5x5 Coupler<a class="headerlink" href="#x5-coupler" title="Link to this heading">#</a></h1>
 <p>Importing the script dependencies</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="nn">.</span><span class="nn">grid</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-SuPyMode-grid sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.grid.FiniteDifference" title="SuPyMode.grid.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.ModeSolver" title="SuPyMode.ModeSolver"><span class="n">ModeSolver</span></a><span class="p">,</span> <span class="n">Boundaries</span><span class="p">,</span> <span class="n">DomainAlignment</span><span class="p">,</span> <span class="n">TransverseStructure</span><span class="p">,</span> <span class="n">StructureType</span><span class="p">,</span> <span class="n">BoundaryValue</span><span class="p">,</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.CrossSection" title="SuPyMode.CrossSection"><span class="n">CrossSection</span></a><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing</span><span class="nn">.</span><span class="nn">fiber</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiberLoader</span><span class="w">
 </span><span class="w">
@@ -701,7 +703,7 @@ to download the full example code.</p>
 </span>        <span class="n">y_bounds</span><span class="o">=</span><span class="n">DomainAlignment</span><span class="o">.</span><span class="n">CENTERING</span><span class="p">,</span><span class="w">
 </span>    <span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength</span><span class="p">,</span><span class="w">
-</span>    <span class="n">resolution</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span><span class="w">
+</span>    <span class="n">grid</span><span class="o">=</span><a class="sphx-glr-backref-module-SuPyMode-grid sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.grid.FiniteDifference" title="SuPyMode.grid.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="n">boundaries</span><span class="o">=</span><span class="n">boundaries</span><span class="p">,</span><span class="w">
 </span>    <span class="n">n_modes</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
 </span>    <span class="n">n_extra_candidates</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="w">
@@ -734,7 +736,7 @@ to download the full example code.</p>
 </span><span class="w">
 </span><span class="c1"># -</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_workflow_05_004.png" srcset="../../_images/sphx_glr_plot_workflow_05_004.png" alt="plot workflow 05" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 7.792 seconds)</p>
+<img src="../../_images/sphx_glr_plot_workflow_05_004.png" srcset="../../_images/sphx_glr_plot_workflow_05_004.png" alt="plot workflow 05" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 6.780 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-workflow-plot-workflow-05-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/dedaa2ecba7ea4d82db341522e98f987/plot_workflow_05.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_workflow_05.ipynb</span></code></a></p>

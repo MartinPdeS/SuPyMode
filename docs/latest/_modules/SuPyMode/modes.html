@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SuPyMode.modes &#8212; SuPyMode 2.9.0 documentation</title>
+    <title>SuPyMode.modes &#8212; SuPyMode 3.0.1 documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=8da69bee"></script>
+    <script src="../../_static/documentation_options.js?v=c2738d74"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.9.0" />
+  <meta name="docsearch:version" content="3.0.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -548,10 +548,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">FiberFusing.taper</span><span class="w"> </span><span class="kn">import</span> <span class="n">Taper</span> <span class="k">as</span> <span class="n">BundleTaper</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_ivp</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.interpolate</span><span class="w"> </span><span class="kn">import</span> <span class="n">interp1d</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._longitudinal</span><span class="w"> </span><span class="kn">import</span> <span class="n">BundleProfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._longitudinal</span><span class="w"> </span><span class="kn">import</span> <span class="n">BundleProfile</span><span class="p">,</span> <span class="n">BundleTaper</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mesh</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.model_parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelParameters</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.propagation</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModalTransfer</span><span class="p">,</span> <span class="n">ModeChannel</span><span class="p">,</span> <span class="n">Propagation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.supermode</span><span class="w"> </span><span class="kn">import</span> <span class="n">SUPERMODE</span>
@@ -606,10 +606,16 @@
 <span class="sd">    ----------</span>
 <span class="sd">    model_parameters : ModelParameters</span>
 <span class="sd">        Parameters defining the model for simulation.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    grid : Mesh</span>
+<span class="sd">        Final transverse mesh after all requested refinement passes.</span>
 <span class="sd">    """</span>
 
     <span class="n">model_parameters</span><span class="p">:</span> <span class="n">ModelParameters</span>
     <span class="n">solve_settings</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">grid</span><span class="p">:</span> <span class="n">Mesh</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">init</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span> <span class="o">=</span> <span class="kc">None</span>
@@ -1027,10 +1033,19 @@
         <span class="n">grid</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_parameters</span><span class="o">.</span><span class="n">itr_list</span><span class="p">)</span>
         <span class="n">profile_itr</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">taper</span><span class="o">.</span><span class="n">itr_list</span><span class="p">)</span>
         <span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">profile_itr</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">profile_itr</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">lower</span> <span class="o">&lt;</span> <span class="n">grid</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="ow">or</span> <span class="n">upper</span> <span class="o">&gt;</span> <span class="n">grid</span><span class="o">.</span><span class="n">max</span><span class="p">():</span>
+        <span class="n">tolerance</span> <span class="o">=</span> <span class="mi">32</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">eps</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">grid</span><span class="p">))</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="k">if</span> <span class="n">lower</span> <span class="o">&lt;</span> <span class="n">grid</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="n">tolerance</span> <span class="ow">or</span> <span class="n">upper</span> <span class="o">&gt;</span> <span class="n">grid</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="n">tolerance</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="s2">"The entire taper must lie within the solved ITR range."</span>
             <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">):</span>
+            <span class="n">distance</span> <span class="o">=</span> <span class="n">taper</span><span class="o">.</span><span class="n">crossings</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">)</span>
+            <span class="n">ratios</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">taper</span><span class="o">.</span><span class="n">ratio</span><span class="p">(</span><span class="n">distance</span><span class="p">),</span> <span class="n">grid</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">grid</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+            <span class="n">matrix</span> <span class="o">=</span> <span class="n">interp1d</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">transmission_matrix</span><span class="p">)(</span><span class="n">ratios</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">add_coupling</span><span class="p">:</span>
+                <span class="n">matrix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_coupling_to_t_matrix</span><span class="p">(</span><span class="n">t_matrix</span><span class="o">=</span><span class="n">matrix</span><span class="p">,</span> <span class="n">itr_list</span><span class="o">=</span><span class="n">ratios</span><span class="p">,</span>
+                                                        <span class="n">adiabatic_factor</span><span class="o">=-</span><span class="n">taper</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span><span class="o">/</span><span class="n">ratios</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">distance</span><span class="p">,</span> <span class="n">ratios</span><span class="p">,</span> <span class="n">matrix</span>
         <span class="n">interior</span> <span class="o">=</span> <span class="n">grid</span><span class="p">[(</span><span class="n">grid</span> <span class="o">&gt;</span> <span class="n">lower</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">grid</span> <span class="o">&lt;</span> <span class="n">upper</span><span class="p">)]</span>
         <span class="n">sub_itr_vector</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">lower</span><span class="p">,</span> <span class="n">interior</span><span class="p">,</span> <span class="n">upper</span><span class="p">])[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">sub_t_matrix</span> <span class="o">=</span> <span class="n">interp1d</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">transmission_matrix</span><span class="p">)(</span><span class="n">sub_itr_vector</span><span class="p">)</span>
@@ -1135,6 +1150,15 @@
                 <span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span> <span class="n">add_coupling</span><span class="o">=</span><span class="kc">False</span>
             <span class="p">)</span>
         <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">):</span>
+            <span class="c1"># A single ITR can occur on the way down, along a waist and on the return.</span>
+            <span class="n">grid</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_parameters</span><span class="o">.</span><span class="n">itr_list</span><span class="p">)</span>
+            <span class="n">inside</span> <span class="o">=</span> <span class="n">grid</span><span class="p">[(</span><span class="n">grid</span> <span class="o">&gt;</span> <span class="n">taper</span><span class="o">.</span><span class="n">itr_list</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">grid</span> <span class="o">&lt;</span> <span class="n">taper</span><span class="o">.</span><span class="n">itr_list</span><span class="o">.</span><span class="n">max</span><span class="p">())]</span>
+            <span class="n">sub_itr_vector</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">inside</span><span class="p">,</span> <span class="n">taper</span><span class="o">.</span><span class="n">itr_list</span><span class="p">],</span> <span class="n">grid</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">grid</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
+            <span class="k">if</span> <span class="n">sub_itr_vector</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">sub_itr_vector</span> <span class="o">=</span> <span class="n">grid</span>
+            <span class="n">sub_t_matrix</span> <span class="o">=</span> <span class="n">interp1d</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">transmission_matrix</span><span class="p">)(</span><span class="n">sub_itr_vector</span><span class="p">)</span>
+
         <span class="n">distance</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">taper</span><span class="o">.</span><span class="n">distance</span><span class="p">)</span>
         <span class="n">taper_ratio</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">taper</span><span class="o">.</span><span class="n">itr_list</span><span class="p">)</span>
         <span class="n">rotating_frame</span> <span class="o">=</span> <span class="p">(</span>
@@ -1155,7 +1179,11 @@
         <span class="k">elif</span> <span class="n">max_step_meters</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">max_step_meters</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_parameters</span><span class="o">.</span><span class="n">wavelength</span> <span class="o">/</span> <span class="mi">200</span>
 
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">):</span>
+            <span class="c1"># Resolve short shoulders even when no interior modal samples fall inside them.</span>
+            <span class="n">max_step_meters</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">max_step_meters</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">taper</span><span class="o">.</span><span class="n">distance</span><span class="p">))</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>
         <span class="n">z_to_itr</span> <span class="o">=</span> <span class="n">taper</span><span class="o">.</span><span class="n">ratio</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">)</span> <span class="k">else</span> <span class="n">interp1d</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">taper_ratio</span><span class="p">)</span>
+        <span class="n">itr_bounds</span> <span class="o">=</span> <span class="n">sub_itr_vector</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">sub_itr_vector</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
         <span class="n">itr_to_t_matrix</span> <span class="o">=</span> <span class="n">interp1d</span><span class="p">(</span><span class="n">sub_itr_vector</span><span class="p">,</span> <span class="n">sub_t_matrix</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">add_coupling</span><span class="p">:</span>
             <span class="n">normalized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add_coupling_to_t_matrix</span><span class="p">(</span>
@@ -1172,6 +1200,8 @@
 
         <span class="k">def</span><span class="w"> </span><span class="nf">model</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
             <span class="n">itr</span> <span class="o">=</span> <span class="n">z_to_itr</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">):</span>
+                <span class="n">itr</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">itr</span><span class="p">,</span> <span class="o">*</span><span class="n">itr_bounds</span><span class="p">)</span>
             <span class="n">matrix</span> <span class="o">=</span> <span class="n">itr_to_t_matrix</span><span class="p">(</span><span class="n">itr</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">add_coupling</span><span class="p">:</span>
                 <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">):</span>

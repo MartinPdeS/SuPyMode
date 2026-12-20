@@ -26,11 +26,12 @@ Multimode effective-index comparison
 Imports
 ~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-30
+.. GENERATED FROM PYTHON SOURCE LINES 9-31
 
 .. code-block:: Python
 
     import numpy
+    from SuPyMode.grid import FiniteDifference
     from SuPyMode import ureg
     from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, CrossSection
     from FiberFusing.fiber import FiberLoader
@@ -58,13 +59,13 @@ Imports
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-34
+.. GENERATED FROM PYTHON SOURCE LINES 32-35
 
 Generating the fiber structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Here we define the cladding and fiber structure to model the problem
 
-.. GENERATED FROM PYTHON SOURCE LINES 34-40
+.. GENERATED FROM PYTHON SOURCE LINES 35-41
 
 .. code-block:: Python
 
@@ -81,11 +82,11 @@ Here we define the cladding and fiber structure to model the problem
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-42
+.. GENERATED FROM PYTHON SOURCE LINES 42-43
 
 Defining the boundaries of the system
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-46
+.. GENERATED FROM PYTHON SOURCE LINES 43-47
 
 .. code-block:: Python
 
@@ -100,13 +101,13 @@ Defining the boundaries of the system
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-50
+.. GENERATED FROM PYTHON SOURCE LINES 48-51
 
 Generating the computing workflow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Configure the transverse mode solve.
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-72
+.. GENERATED FROM PYTHON SOURCE LINES 51-73
 
 .. code-block:: Python
 
@@ -118,7 +119,7 @@ Configure the transverse mode solve.
             air_padding_factor=2.0,
         ),
         wavelength=wavelength,
-        resolution=180,
+        grid=FiniteDifference(resolution=180),
         boundaries=boundaries,
         n_modes=7,
         n_extra_candidates=6,
@@ -139,15 +140,18 @@ Configure the transverse mode solve.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 73-74
+.. GENERATED FROM PYTHON SOURCE LINES 74-75
 
 Plotting the geometry
 
-.. GENERATED FROM PYTHON SOURCE LINES 74-77
+.. GENERATED FROM PYTHON SOURCE LINES 75-81
 
 .. code-block:: Python
 
     modes.plot_geometry()
+
+
+    modes.label_supermodes("LP01", "LP21", "LP02", "LP03", "LP22", "LP41")
 
 
 
@@ -159,26 +163,6 @@ Plotting the geometry
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 500x500 with 2 Axes>
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 78-81
-
-.. code-block:: Python
-
-    modes.label_supermodes("LP01", "LP21", "LP02", "LP03", "LP22", "LP41")
-
-
-
-
-
-
 
 
 
@@ -186,11 +170,14 @@ Plotting the geometry
 
 Plotting the field distribution
 
-.. GENERATED FROM PYTHON SOURCE LINES 83-85
+.. GENERATED FROM PYTHON SOURCE LINES 83-88
 
 .. code-block:: Python
 
     modes.plot(plot_type="field")
+
+    itr_list = modes.model_parameters.itr_list
+
 
 
 
@@ -201,39 +188,19 @@ Plotting the field distribution
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 2100x600 with 14 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 86-89
-
-.. code-block:: Python
-
-    itr_list = modes.model_parameters.itr_list
-
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 90-91
+.. GENERATED FROM PYTHON SOURCE LINES 89-90
 
 Computing the analytical values using FiberModes solver.
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-96
+.. GENERATED FROM PYTHON SOURCE LINES 90-95
 
 .. code-block:: Python
 
     initial_fiber = load_fiber(
-        fiber_name=fiber_name, wavelength=wavelength.m_as("meter"), add_air_layer=False
+        fiber_name=fiber_name, wavelength=wavelength, add_air_layer=False
     )
 
 
@@ -244,11 +211,11 @@ Computing the analytical values using FiberModes solver.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 97-98
+.. GENERATED FROM PYTHON SOURCE LINES 96-97
 
 Preparing the figure
 
-.. GENERATED FROM PYTHON SOURCE LINES 98-142
+.. GENERATED FROM PYTHON SOURCE LINES 97-141
 
 .. code-block:: Python
 
@@ -262,7 +229,7 @@ Preparing the figure
 
         for idx, itr in enumerate(itr_list):
             tapered_fiber = fiber.scale(factor=itr)
-            analytical[idx] = tapered_fiber.get_effective_index(mode=mode)
+            analytical[idx] = tapered_fiber.get_effective_index(mode=mode).m_as("dimensionless")
 
         return analytical
 
@@ -311,7 +278,7 @@ Preparing the figure
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 32.959 seconds)
+   **Total running time of the script:** (0 minutes 24.341 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_plot_validation.py:

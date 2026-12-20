@@ -25,10 +25,11 @@
 
 Importing the script dependencies
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-18
+.. GENERATED FROM PYTHON SOURCE LINES 8-19
 
 .. code-block:: Python
 
+    from SuPyMode.grid import FiniteDifference
     from SuPyMode import ureg
     from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, TransverseStructure, StructureType, CrossSection
     from FiberFusing.fiber import FiberLoader
@@ -46,13 +47,13 @@ Importing the script dependencies
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-22
+.. GENERATED FROM PYTHON SOURCE LINES 20-23
 
 Generating the fiber structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Here we define the cladding and fiber structure to model the problem
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-59
+.. GENERATED FROM PYTHON SOURCE LINES 23-60
 
 .. code-block:: Python
 
@@ -100,11 +101,11 @@ Here we define the cladding and fiber structure to model the problem
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 60-61
+.. GENERATED FROM PYTHON SOURCE LINES 61-62
 
 Defining the boundaries of the system
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-66
+.. GENERATED FROM PYTHON SOURCE LINES 62-67
 
 .. code-block:: Python
 
@@ -120,13 +121,13 @@ Defining the boundaries of the system
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-70
+.. GENERATED FROM PYTHON SOURCE LINES 68-71
 
 Generating the computing workflow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Configure the transverse mode solve.
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-90
+.. GENERATED FROM PYTHON SOURCE LINES 71-93
 
 .. code-block:: Python
 
@@ -138,7 +139,7 @@ Configure the transverse mode solve.
             y_bounds=DomainAlignment.BOTTOM,
         ),
         wavelength=wavelength,
-        resolution=60,
+        grid=FiniteDifference(resolution=60),
         boundaries=boundaries,
         n_modes=2,
         n_extra_candidates=2,
@@ -149,23 +150,6 @@ Configure the transverse mode solve.
 
 
     modes = workflow.solve()
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    WARNING:SuPyMode._adaptive:Adaptive slice refinement left 1 intervals unchecked or above tolerance after 157 probes per boundary.
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 91-93
-
-.. code-block:: Python
 
     modes.plot_geometry()
 
@@ -284,7 +268,7 @@ Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.956 seconds)
+   **Total running time of the script:** (0 minutes 5.201 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_workflow_02.py:

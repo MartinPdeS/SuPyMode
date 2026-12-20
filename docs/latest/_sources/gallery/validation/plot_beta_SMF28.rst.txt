@@ -26,11 +26,12 @@ Effective index: SMF28
 Imports
 ~~~~~~~
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-24
+.. GENERATED FROM PYTHON SOURCE LINES 9-25
 
 .. code-block:: Python
 
     import numpy
+    from SuPyMode.grid import FiniteDifference
     from SuPyMode import ureg
     from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, CrossSection
     from FiberFusing.fiber import FiberLoader
@@ -52,13 +53,13 @@ Imports
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 25-28
+.. GENERATED FROM PYTHON SOURCE LINES 26-29
 
 Generating the fiber structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Here we define the cladding and fiber structure to model the problem
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-36
+.. GENERATED FROM PYTHON SOURCE LINES 29-37
 
 .. code-block:: Python
 
@@ -77,11 +78,11 @@ Here we define the cladding and fiber structure to model the problem
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-38
+.. GENERATED FROM PYTHON SOURCE LINES 38-39
 
 Defining the boundaries of the system
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-43
+.. GENERATED FROM PYTHON SOURCE LINES 39-44
 
 .. code-block:: Python
 
@@ -97,13 +98,13 @@ Defining the boundaries of the system
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-47
+.. GENERATED FROM PYTHON SOURCE LINES 45-48
 
 Generating the computing workflow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Configure the transverse mode solve.
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-70
+.. GENERATED FROM PYTHON SOURCE LINES 48-71
 
 .. code-block:: Python
 
@@ -115,7 +116,7 @@ Configure the transverse mode solve.
             air_padding_factor=1.2,
         ),
         wavelength=wavelength,
-        resolution=50,
+        grid=FiniteDifference(resolution=50),
         boundaries=boundaries,
         n_modes=6,
         n_extra_candidates=4,
@@ -137,15 +138,15 @@ Configure the transverse mode solve.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 71-72
+.. GENERATED FROM PYTHON SOURCE LINES 72-73
 
 Computing the analytical values using FiberModes solver.
 
-.. GENERATED FROM PYTHON SOURCE LINES 72-74
+.. GENERATED FROM PYTHON SOURCE LINES 73-75
 
 .. code-block:: Python
 
-    dcf_fiber = load_fiber(fiber_name=fiber_name, wavelength=wavelength.m_as("meter"), add_air_layer=True)
+    dcf_fiber = load_fiber(fiber_name=fiber_name, wavelength=wavelength, add_air_layer=True)
 
 
 
@@ -154,11 +155,11 @@ Computing the analytical values using FiberModes solver.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 75-76
+.. GENERATED FROM PYTHON SOURCE LINES 76-77
 
 Preparing the figure
 
-.. GENERATED FROM PYTHON SOURCE LINES 76-113
+.. GENERATED FROM PYTHON SOURCE LINES 77-114
 
 .. code-block:: Python
 
@@ -175,7 +176,7 @@ Preparing the figure
     analytical = numpy.empty(itr_list.shape)
     for idx, itr in enumerate(itr_list):
         _fiber = dcf_fiber.scale(factor=itr)
-        analytical[idx] = _fiber.get_effective_index(mode=pyfibermodes_mode)
+        analytical[idx] = _fiber.get_effective_index(mode=pyfibermodes_mode).m_as("dimensionless")
 
     ax.plot(
         itr_list,
@@ -214,7 +215,7 @@ Preparing the figure
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (1 minutes 1.085 seconds)
+   **Total running time of the script:** (0 minutes 5.406 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_plot_beta_SMF28.py:

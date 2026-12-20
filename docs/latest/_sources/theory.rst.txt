@@ -25,8 +25,9 @@ transverse lengths together. If :math:`n_{\rm ref}` is the input index
 map, the index at a physical transverse coordinate
 :math:`\mathbf r=(x,y)` is :math:`n_s(\mathbf r)=n_{\rm ref}(\mathbf r/s)`.
 
-At each :math:`s`, :class:`~SuPyMode.ModeSolver` uses a finite-difference
-discretization of the scalar transverse Helmholtz equation.
+At each :math:`s`, :class:`~SuPyMode.ModeSolver` uses the selected grid to
+discretize the scalar transverse Helmholtz equation with finite differences
+or triangular finite elements.
 
 .. math::
 

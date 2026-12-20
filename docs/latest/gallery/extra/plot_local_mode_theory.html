@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Local modes and power transfer in a taper &#8212; SuPyMode 2.9.0 documentation</title>
+    <title>Local modes and power transfer in a taper &#8212; SuPyMode 3.0.1 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=8da69bee"></script>
+    <script src="../../_static/documentation_options.js?v=c2738d74"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.9.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.9.0" />
+  <meta name="docsearch:version" content="3.0.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -508,6 +508,7 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../workflow/index.html">Standard workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../workflow/plot_bundle_grids.html">Compare simulation grids at a core boundary</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../workflow/plot_two_core_taper.html">Supermodes of a two-core fiber taper</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_01.html">1x1 Coupler</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../workflow/plot_workflow_02.html">2x2 Coupler</a></li>
@@ -625,6 +626,7 @@ full cross-section. The background matches the cladding index in this
 example. The fiber catalog entry is a model of a multimode fiber.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="nn">.</span><span class="nn">grid</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-SuPyMode-grid sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.grid.FiniteDifference" title="SuPyMode.grid.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
 </span>    <span class="n">Boundaries</span><span class="p">,</span><span class="w">
 </span>    <span class="n">BoundaryValue</span><span class="p">,</span><span class="w">
@@ -663,7 +665,7 @@ example. The fiber catalog entry is a model of a multimode fiber.</p>
 </span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.ModeSolver" title="SuPyMode.ModeSolver"><span class="n">solver</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.ModeSolver" title="SuPyMode.ModeSolver"><span class="n">ModeSolver</span></a><span class="p">(</span><span class="w">
 </span>    <span class="n">cross_section</span><span class="o">=</span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.CrossSection" title="SuPyMode.CrossSection"><span class="n">section</span></a><span class="p">,</span><span class="w">
 </span>    <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span><span class="w">
-</span>    <span class="n">resolution</span><span class="o">=</span><span class="mi">55</span><span class="p">,</span><span class="w">
+</span>    <span class="n">grid</span><span class="o">=</span><a class="sphx-glr-backref-module-SuPyMode-grid sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.grid.FiniteDifference" title="SuPyMode.grid.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="p">(</span><span class="n">resolution</span><span class="o">=</span><span class="mi">55</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="n">boundaries</span><span class="o">=</span><span class="p">[</span><span class="n">Boundaries</span><span class="p">(</span><span class="n">right</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">SYMMETRIC</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">SYMMETRIC</span><span class="p">)</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span>    <span class="n">n_modes</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
 </span>    <span class="n">n_extra_candidates</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
@@ -791,7 +793,7 @@ includes all four retained modes. The plot follows the two labeled modes.</p>
 648 µm taper: output LP02 power 3.179%
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.213 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 2.367 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-extra-plot-local-mode-theory-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/1cd401bcca73a7b934ed246663bd81c9/plot_local_mode_theory.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_local_mode_theory.ipynb</span></code></a></p>

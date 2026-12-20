@@ -25,10 +25,11 @@
 
 Importing the script dependencies
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-18
+.. GENERATED FROM PYTHON SOURCE LINES 8-19
 
 .. code-block:: Python
 
+    from SuPyMode.grid import FiniteDifference
     from SuPyMode import ureg
     from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, CrossSection
     from FiberFusing.fiber import FiberLoader
@@ -46,13 +47,13 @@ Importing the script dependencies
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-22
+.. GENERATED FROM PYTHON SOURCE LINES 20-23
 
 Generating the fiber structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Here we define the cladding and fiber structure to model the problem
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-31
+.. GENERATED FROM PYTHON SOURCE LINES 23-32
 
 .. code-block:: Python
 
@@ -72,11 +73,11 @@ Here we define the cladding and fiber structure to model the problem
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-33
+.. GENERATED FROM PYTHON SOURCE LINES 33-34
 
 Defining the boundaries of the system
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-38
+.. GENERATED FROM PYTHON SOURCE LINES 34-39
 
 .. code-block:: Python
 
@@ -92,13 +93,13 @@ Defining the boundaries of the system
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-42
+.. GENERATED FROM PYTHON SOURCE LINES 40-43
 
 Generating the computing workflow
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Configure the transverse mode solve.
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-62
+.. GENERATED FROM PYTHON SOURCE LINES 43-65
 
 .. code-block:: Python
 
@@ -110,7 +111,7 @@ Configure the transverse mode solve.
             cladding_rotation=0 * ureg.degree,
         ),
         wavelength=wavelength,
-        resolution=30,
+        grid=FiniteDifference(resolution=30),
         boundaries=boundaries,
         n_modes=4,
         n_extra_candidates=2,
@@ -121,23 +122,6 @@ Configure the transverse mode solve.
 
 
     modes = workflow.solve()
-
-
-
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Adaptive slice refinement left 9 intervals unchecked or above tolerance after 257 probes per boundary.
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 63-65
-
-.. code-block:: Python
 
     _ = modes.plot(plot_type="geometry")
 
@@ -249,7 +233,7 @@ Adiabatic criterion: :math:`\tilde{C}_{i,j}`
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 7.517 seconds)
+   **Total running time of the script:** (0 minutes 6.292 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_workflow_01.py:

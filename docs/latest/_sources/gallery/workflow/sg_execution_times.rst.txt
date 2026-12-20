@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**01:03.921** total execution time for 9 files **from gallery/workflow**:
+**00:55.583** total execution time for 10 files **from gallery/workflow**:
 
 .. container::
 
@@ -33,29 +33,32 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_07.py` (``plot_workflow_07.py``)
-     - 00:12.898
+     - 00:10.159
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_05.py` (``plot_workflow_05.py``)
-     - 00:07.792
-     - 0.0
-   * - :ref:`sphx_glr_gallery_workflow_plot_workflow_01.py` (``plot_workflow_01.py``)
-     - 00:07.517
+     - 00:06.780
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_06.py` (``plot_workflow_06.py``)
-     - 00:07.430
+     - 00:06.454
+     - 0.0
+   * - :ref:`sphx_glr_gallery_workflow_plot_workflow_01.py` (``plot_workflow_01.py``)
+     - 00:06.292
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_04.py` (``plot_workflow_04.py``)
-     - 00:06.231
+     - 00:05.531
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_02.py` (``plot_workflow_02.py``)
-     - 00:05.956
+     - 00:05.201
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_base.py` (``plot_workflow_base.py``)
-     - 00:05.930
+     - 00:05.143
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_two_core_taper.py` (``plot_two_core_taper.py``)
-     - 00:05.758
+     - 00:04.102
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_workflow_03.py` (``plot_workflow_03.py``)
-     - 00:04.409
+     - 00:03.872
+     - 0.0
+   * - :ref:`sphx_glr_gallery_workflow_plot_bundle_grids.py` (``plot_bundle_grids.py``)
+     - 00:02.048
      - 0.0
