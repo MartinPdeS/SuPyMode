@@ -3,6 +3,7 @@
 
 import pytest
 
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import TransverseStructure, ModeSolver, Boundaries, DomainAlignment, BoundaryValue, StructureType, CrossSection
 from FiberFusing.fiber import FiberLoader
@@ -65,7 +66,7 @@ def test_workflow(fused_structure):
             y_bounds=DomainAlignment.CENTERING,
         ),
         wavelength=1550 * ureg.nanometer,
-        resolution=10,
+        grid=FiniteDifference(resolution=10),
         boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC)],
         n_modes=2,
         n_extra_candidates=2,

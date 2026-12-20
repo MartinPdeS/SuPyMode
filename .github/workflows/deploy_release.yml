@@ -17,7 +17,7 @@ jobs:
     with:
       documentation: true
       documentation_package_name: SuPyMode
-      documentation_python_version: "3.11"
+      documentation_python_version: "3.13"
       documentation_apt_package: xvfb jq
       debug: true
       pypi_python_version: "3.11"

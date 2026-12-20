@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import pytest
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import ModeSolver, Boundaries, BoundaryValue, TransverseStructure, StructureType, DomainAlignment, CrossSection
 from FiberFusing.fiber import FiberLoader
@@ -37,7 +38,7 @@ def precomputed_workflow():
             y_bounds=DomainAlignment.CENTERING,
         ),
         wavelength=1550 * ureg.nanometer,
-        resolution=20,
+        grid=FiniteDifference(resolution=20),
         debug_mode=0,
         auto_label=True,
         boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC)],

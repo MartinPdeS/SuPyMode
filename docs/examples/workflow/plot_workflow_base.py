@@ -5,6 +5,7 @@
 
 # %%
 # Importing the script dependencies
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import CrossSection, ModeSolver, ureg
 from SuPyMode import TransverseStructure, Boundaries, BoundaryValue, DomainAlignment, StructureType
 from SuPyMode.cross_section import GenericFiber
@@ -39,7 +40,7 @@ cross_section = CrossSection(
     x_bounds=DomainAlignment.LEFT, y_bounds=DomainAlignment.CENTERING,
 )
 solver = ModeSolver(
-    cross_section=cross_section, wavelength=wavelength, resolution=80,
+    cross_section=cross_section, wavelength=wavelength, grid=FiniteDifference(resolution=80),
     boundaries=[
         Boundaries(right=BoundaryValue.SYMMETRIC),
         Boundaries(right=BoundaryValue.ANTI_SYMMETRIC),
@@ -47,8 +48,6 @@ solver = ModeSolver(
     n_modes=2, n_extra_candidates=3,
 )
 modes = solver.solve()
-
-# %%
 modes.plot_geometry()
 
 # %%

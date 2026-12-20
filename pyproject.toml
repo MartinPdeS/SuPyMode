@@ -40,10 +40,10 @@ dependencies = [
     "TypedUnit>=0.6.0,<0.7",
     "matplotlib>=3.8",
     "pydantic",
-    "PyFinitDiff>=2.4.5",
-    "FiberFusing>=2.1.0,<3",
+    "PyFinitDiff>=3,<4",
+    "FiberFusing>=3,<4",
     "pyvista",
-    "PyFiberModes<0.17",
+    "scipy>=1.14",
     "pathvalidate",
 ]
 keywords = [
@@ -58,11 +58,13 @@ Issues = "https://github.com/MartinPdeS/SuPyMode/issues"
 Documentation = "https://martinpdes.github.io/SuPyMode/"
 
 [project.optional-dependencies]
+fem = ["OptiFEM>=0.12.0"]
 release = ["martinpdes-maintenance"]
-testing = ["martinpdes-maintenance[testing]"]
+testing = ["martinpdes-maintenance[testing]", "PyFiberModes>=1.2,<2"]
 documentation = [
     "MartinPdeS-docs",
-    "PyFiberModes",
+    "PyFiberModes>=1.2,<2",
+    "OptiFEM>=0.12.0; python_version >= '3.12'",
     "PyOptik",
 ]
 dev = ["martinpdes-maintenance[quality]"]

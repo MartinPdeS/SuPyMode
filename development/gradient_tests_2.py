@@ -1,5 +1,6 @@
 """Inspect the mesh and effective indices of a three-fiber lantern."""
 
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import Boundaries, CrossSection, ModeSolver, ureg
 
 cross_section = CrossSection()
@@ -13,7 +14,7 @@ for core, name in enumerate(("DCF1300S_20", "DCF1300S_26", "DCF1300S_33")):
 
 solver = ModeSolver(
     cross_section=cross_section, wavelength=1550 * ureg.nanometer,
-    resolution=100, boundaries=[Boundaries()], n_modes=6, n_extra_candidates=6,
+    grid=FiniteDifference(resolution=100), boundaries=[Boundaries()], n_modes=6, n_extra_candidates=6,
     inverse_taper_ratio_end=0.1,
 )
 modes = solver.solve()

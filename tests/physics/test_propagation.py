@@ -42,7 +42,9 @@ def modes(*, grid, betas, coupling=0j):
     return group
 
 
-@pytest.mark.parametrize("rotating_frame", [False, True])
+@pytest.mark.parametrize(
+    "rotating_frame", [False, True], ids=["laboratory-frame", "rotating-frame"]
+)
 def test_relative_phase(rotating_frame):
     """Resolve absolute phase and two-mode beating at several distances."""
     profile = taper()
@@ -59,7 +61,12 @@ def test_relative_phase(rotating_frame):
         t_eval=distance * ureg.meter,
     )
     expected = launch[:, None] * np.exp(1j * beta[:, None] * distance)
-    np.testing.assert_allclose(result.amplitudes, expected, atol=1e-7)
+    np.testing.assert_allclose(
+        result.amplitudes,
+        expected,
+        atol=1e-7,
+        err_msg="Complex mode amplitudes must reproduce the analytic propagation phase.",
+    )
     np.testing.assert_allclose(
         result.amplitudes[1] / result.amplitudes[0],
         expected[1] / expected[0],
@@ -67,7 +74,9 @@ def test_relative_phase(rotating_frame):
     )
 
 
-@pytest.mark.parametrize("symmetric", [False, True])
+@pytest.mark.parametrize(
+    "symmetric", [False, True], ids=["contracting-taper", "symmetric-return"]
+)
 def test_power_transfer(symmetric, caplog, monkeypatch):
     """Track a nonunit launch through complete transfer at the waist and reciprocal return."""
     import matplotlib.pyplot as plt
@@ -91,6 +100,14 @@ def test_power_transfer(symmetric, caplog, monkeypatch):
         abs(result.amplitudes[1]) ** 2, 4 * np.sin(angle) ** 2, atol=4e-5
     )
     assert result.distance[-1].m_as("meter") == profile.distance[-1]
+    _, axes = plt.subplots()
+    assert result.plot_power(ax=axes) is axes
+    for line, power in zip(
+        axes.lines, [*result.modal_power, result.total_power], strict=True
+    ):
+        np.testing.assert_array_equal(line.get_xdata(), result.distance.m_as("meter"))
+        np.testing.assert_array_equal(line.get_ydata(), power)
+    plt.close(axes.figure)
     assert "Power drift" not in caplog.text
     monkeypatch.setattr(plt, "show", lambda: None)
     result.plot()
@@ -213,6 +230,7 @@ def test_modal_transfer_matches_analytic_two_mode_rotation():
     launch = np.array([0.6j, 0.8])
     result = group.propagate(taper=profile, initial_amplitude=launch, rtol=1e-10, atol=1e-12)
     np.testing.assert_allclose(transfer.amplitudes @ launch, result.amplitudes[:, -1], atol=2e-7)
+
 
 
 @pytest.mark.parametrize("profile", ["linear", "exponential"])

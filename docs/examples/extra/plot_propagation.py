@@ -5,6 +5,7 @@
 
 # %%
 # Importing the script dependencies
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import Taper, ModeSolver, Boundaries, DomainAlignment, TransverseStructure, StructureType, CrossSection
 from FiberFusing.fiber import FiberLoader
@@ -71,7 +72,7 @@ workflow = ModeSolver(
         y_bounds=DomainAlignment.CENTERING,
     ),
     wavelength=wavelength,
-    resolution=30,
+    grid=FiniteDifference(resolution=30),
     boundaries=[
         Boundaries()
     ],
@@ -99,6 +100,5 @@ propagation = modes.propagate(
     add_coupling=True, taper=profile, initial_amplitude=[1, 0, 0]
 )
 
-# %%
 propagation.plot()
 # -

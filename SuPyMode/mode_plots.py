@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING
 import matplotlib.pyplot as plt
 import numpy
 from matplotlib.backends.backend_pdf import PdfPages
-from mpl_toolkits.axes_grid1 import make_axes_locatable
 from SuPyMode.plotting import matplotlib_plot
 from SuPyMode.taper import Taper
 from SuPyMode.supermode import SUPERMODE
@@ -366,39 +365,23 @@ class ModeSetPlots(object):
 
         return figure
 
-    @matplotlib_plot()
-    def plot_geometry(self) -> plt.Figure:
-        """
-        Render the geometry of the taper on the provided axes.
+    def plot_geometry(self, *, show_grid: bool = False, slice_number: int | None = None, **kwargs) -> plt.Figure:
+        """Plot the refractive index and optional simulation grid.
 
         Parameters
         ----------
-        ax : matplotlib.axes.Axes
-            The axes object on which to plot the geometry.
+        show_grid : bool, optional
+            Draw rectangular finite-difference lines or triangular FEM edges.
+        slice_number : int, optional
+            Taper slice index. Omit for the original unscaled geometry.
 
         Returns
         -------
-        plt.Figure
-            The figure object containing the generated plot. This can be customized further or saved to a file.
+        matplotlib.figure.Figure
+            Sampled index map on the solved domain with coordinates in metres.
         """
-        figure, ax = plt.subplots(figsize=(5, 5))
-
-        pcm = ax.pcolormesh(
-            self.model_parameters.x_vector,
-            self.model_parameters.y_vector,
-            self.model_parameters.mesh,
-            shading="auto",
-            cmap="Blues",
-        )
-
-        ax.set_aspect("equal")
-
-        divider = make_axes_locatable(ax)
-        cax = divider.append_axes("right", size="5%", pad=0.05)
-
-        figure.colorbar(pcm, cax=cax)
-
-        return figure
+        scale = 1.0 if slice_number is None else self.model_parameters.itr_list[slice_number]
+        return self.grid.plot(show_grid=show_grid, scale=scale, **kwargs)
 
     def plot(self, plot_type: str, **kwargs) -> None:
         """

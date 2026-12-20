@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 import pytest
 import numpy
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import ModeSolver, Boundaries, DomainAlignment, BoundaryValue, CrossSection
 from FiberFusing.fiber import FiberLoader
@@ -43,7 +44,7 @@ def test_propagation_constant(
             y_bounds=DomainAlignment.BOTTOM,
         ),
         wavelength=wavelength,
-        resolution=resolution,
+        grid=FiniteDifference(resolution=resolution),
         boundaries=[
             Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC)
         ],
@@ -62,13 +63,13 @@ def test_propagation_constant(
 
     # Load and scale the analytical fiber model
     pfm_fiber = PyFiberModes.fiber.load_fiber(
-        fiber_name=fiber_name, wavelength=wavelength.m_as("meter"), add_air_layer=False
+        fiber_name=fiber_name, wavelength=wavelength, add_air_layer=False
     )
 
     # Compute the analytical propagation constant for each scaling iteration
     analytical = numpy.array(
         [
-            pfm_fiber.scale(factor=itr).get_propagation_constant(mode=PyFiberModes.LP01)
+            pfm_fiber.scale(factor=itr).get_propagation_constant(mode=PyFiberModes.LP01).m_as("1 / meter")
             for itr in itr_list
         ]
     )

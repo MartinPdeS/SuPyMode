@@ -53,6 +53,7 @@ for learning the API.
 
 .. code-block:: python
 
+   from SuPyMode.grid import FiniteDifference
    from SuPyMode import (
        Boundaries, BoundaryValue, CrossSection, DomainAlignment, ModeSolver, Taper, ureg,
    )
@@ -67,7 +68,7 @@ for learning the API.
    solver = ModeSolver(
        cross_section=cross_section,
        wavelength=1550 * ureg.nanometer,
-       resolution=40,
+       grid=FiniteDifference(resolution=40),
        n_modes=2,
        n_extra_candidates=2,
        inverse_taper_ratio_end=0.8,
@@ -96,8 +97,12 @@ The launch puts unit amplitude in ``LP01`` and zero amplitude in the other modes
 ``result.distance`` is a length quantity that can also be passed as ``t_eval``.
 
 To inspect the mesh before solving, use
-``cross_section.build_mesh(resolution=solver.resolution).plot()``. To inspect
+``solver.build_grid().plot()``. To inspect
 mode shapes after solving, use ``modes.plot_field()``.
+
+For a full-domain bundle, compare the Cartesian cells and fitted triangles
+in :doc:`/gallery/workflow/plot_bundle_grids`. The fitted example requires
+Python 3.12 or later, the FEM extra and FiberFusing 3.
 
 Continue with :doc:`guide` for transfer matrices, archived modes, and convergence
 studies. See :doc:`theory` for an illustrated example that connects the mode

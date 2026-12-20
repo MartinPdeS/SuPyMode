@@ -16,7 +16,8 @@ A package for light propagation in fiber optics.
 |mps-conda| |mps-conda-downloads| |mps-conda-release|
 
 Compute guided supermodes along a tapered optical component and study how a changing
-cross-section couples them.
+cross-section couples them. Preview Cartesian finite differences or fit
+triangular finite elements to a FiberFusing bundle before solving.
 
 See the `usage guide <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/USAGE.rst>`__ for further examples and implementation details.
 Open the `project notebook in Colab <https://colab.research.google.com/github/MartinPdeS/SuPyMode/blob/master/notebook.ipynb>`__.
@@ -53,6 +54,7 @@ at 32 cross-sections.
    # %%
    import matplotlib.pyplot as plt
    from matplotlib.patches import Circle
+   from SuPyMode.grid import FiniteDifference
    from SuPyMode import Boundaries, CrossSection, ModeSolver, ureg
    from SuPyMode.cross_section import GenericFiber
 
@@ -74,7 +76,7 @@ at 32 cross-sections.
        ),
        wavelength=1550 * ureg.nanometer,
        boundaries=[Boundaries()],
-       resolution=111,
+       grid=FiniteDifference(resolution=111),
        n_modes=2,
        auto_label=False,
        slice_algorithm="linear",
@@ -150,6 +152,53 @@ Documentation
 
 Use the `SuPyMode documentation <https://martinpdes.github.io/SuPyMode/>`__ to work through
 examples and look up the inputs and return values of individual functions.
+
+Compare grids on the same core
+------------------------------
+
+.. figure:: https://raw.githubusercontent.com/MartinPdeS/SuPyMode/HEAD/docs/images/bundle-grids.png
+   :alt: Cartesian samples and fitted triangles around the same circular SMF28 core.
+   :width: 100%
+
+   Both grids use 81 output samples per axis at 1550 nm. The dashed
+   circle marks the physical core. The left panel shows conservative
+   sampling. On the right each triangle carries one material index.
+
+Use SuPyMode 3 with FiberFusing 3. FEM requires Python 3.12 or later.
+Install the optional solver with
+``python -m pip install "SuPyMode[fem]"``.
+
+.. code-block:: python
+
+   from dataclasses import replace
+   from FiberFusing import Fiber, FiberBundle
+   from SuPyMode import Boundaries, ModeSolver, ureg
+   from SuPyMode.grid import FiniteDifference, FiniteElement
+
+   bundle = FiberBundle.linear(
+       fiber=Fiber.from_catalog(name="SMF28"), count=2,
+       fusion_degree=0.4, scale=0.15, pitch_scale=0.15, core_scale=0.15,
+   )
+   solver = ModeSolver(
+       cross_section=bundle, wavelength=1550 * ureg.nanometer,
+       boundaries=[Boundaries()], grid=FiniteDifference(resolution=81),
+       n_modes=2, n_extra_candidates=2, auto_label=False,
+       n_slices=3, slice_algorithm="linear", inverse_taper_ratio_end=0.97,
+   )
+   solver.build_grid().plot()
+   fitted = FiniteElement(resolution=81, refinement_levels=1, field_refinement_steps=1)
+   fem_solver = replace(solver, grid=fitted)
+   initial = fem_solver.build_grid()
+   modes = fem_solver.solve()
+   print(initial.n_elements, modes.grid.n_elements)
+   modes.plot_geometry(show_grid=True)
+
+``build_grid()`` previews the geometry before any field solves.
+``modes.grid`` includes the field refinement pass. Check convergence
+with finer grids and more padding. Coupling uses the Cartesian index
+gradient. Diffused bundles require finite differences.
+
+See the `runnable grid comparison <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/examples/workflow/plot_bundle_grids.py>`__ for the core close-up.
 
 Citation
 --------

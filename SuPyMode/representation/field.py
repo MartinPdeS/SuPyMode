@@ -349,7 +349,7 @@ class Field:
         add_symmetries: bool = True,
         show_colorbar: bool = False,
         show: bool = True,
-    ) -> None:
+    ) -> plt.Figure:
         """
         Plot the field for specified iterations or slice numbers.
 
@@ -361,25 +361,25 @@ class Field:
             List of slices to evaluate the field.
         add_symmetries : bool, optional, default=True
             Whether to include boundary symmetries in the plot.
-        show_mode_label : bool, optional, default=True
-            Whether to show the mode label.
-        show_itr : bool, optional, default=True
-            Whether to show the iteration value.
-        show_colorbar : bool, optional, default=False
-            Whether to show the colorbar.
-        show_slice : bool, optional, default=True
-            Whether to show the slice number.
+        show_colorbar : bool, optional
+            Display the field color scale.
+        show : bool, optional
+            Display the figure immediately.
+
+        Returns
+        -------
+        matplotlib.figure.Figure
+            Field panels with transverse coordinates in micrometres.
         """
         slice_list, itr_list = interpret_slice_number_and_itr(
             itr_baseline=self.itr_list, itr_list=itr_list, slice_list=slice_list
         )
 
-        unit_size = numpy.array([len(slice_list), 1])
-        figure, axes = plt.subplots(*unit_size, figsize=3 * numpy.flip(unit_size))
+        figure, axes = plt.subplots(len(slice_list), 1, figsize=(3, 3 * len(slice_list)), squeeze=False)
 
-        for n, (itr, slice_number) in enumerate(zip(itr_list, slice_list)):
+        for n, slice_number in enumerate(slice_list):
             self.render_on_ax(
-                ax=axes[n],
+                ax=axes[n, 0],
                 slice_number=slice_number,
                 add_symmetries=add_symmetries,
                 show_colorbar=show_colorbar,
@@ -389,6 +389,7 @@ class Field:
 
         if show:
             plt.show()
+        return figure
 
     def render_on_ax(
         self,
@@ -433,7 +434,7 @@ class Field:
         mappable = ax.pcolormesh(
             x * 1e6,
             y * 1e6,
-            field,
+            field.squeeze(),
             cmap=mode_field_colormap,
             norm=colors.CenteredNorm(),
         )

@@ -7,10 +7,10 @@ from itertools import combinations, product
 from pathlib import Path
 from typing import List, Optional
 import numpy
-from FiberFusing.taper import Taper as BundleTaper
 from scipy.integrate import solve_ivp
 from scipy.interpolate import interp1d
-from SuPyMode._longitudinal import BundleProfile
+from SuPyMode._longitudinal import BundleProfile, BundleTaper
+from SuPyMode.grid import Mesh
 from SuPyMode.model_parameters import ModelParameters
 from SuPyMode.propagation import ModalTransfer, ModeChannel, Propagation
 from SuPyMode.supermode import SUPERMODE
@@ -63,10 +63,16 @@ class ModeSet(ModeSetPlots):
     ----------
     model_parameters : ModelParameters
         Parameters defining the model for simulation.
+
+    Attributes
+    ----------
+    grid : Mesh
+        Final transverse mesh after all requested refinement passes.
     """
 
     model_parameters: ModelParameters
     solve_settings: dict = field(default_factory=dict)
+    grid: Mesh = field(init=False, repr=False)
 
     def __post_init__(self):
         self._bundle = None
@@ -449,10 +455,19 @@ class ModeSet(ModeSetPlots):
         grid = numpy.asarray(self.model_parameters.itr_list)
         profile_itr = numpy.asarray(taper.itr_list)
         lower, upper = profile_itr.min(), profile_itr.max()
-        if lower < grid.min() or upper > grid.max():
+        tolerance = 32 * numpy.finfo(float).eps * numpy.max(numpy.abs(grid)) if isinstance(taper, BundleProfile) else 0
+        if lower < grid.min() - tolerance or upper > grid.max() + tolerance:
             raise ValueError(
                 "The entire taper must lie within the solved ITR range."
             )
+        if isinstance(taper, BundleProfile):
+            distance = taper.crossings(grid=grid)
+            ratios = numpy.clip(taper.ratio(distance), grid.min(), grid.max())
+            matrix = interp1d(grid, self.transmission_matrix)(ratios)
+            if add_coupling:
+                matrix = self.add_coupling_to_t_matrix(t_matrix=matrix, itr_list=ratios,
+                                                        adiabatic_factor=-taper.gradient(distance)/ratios)
+            return distance, ratios, matrix
         interior = grid[(grid > lower) & (grid < upper)]
         sub_itr_vector = numpy.unique(numpy.r_[lower, interior, upper])[::-1]
         sub_t_matrix = interp1d(grid, self.transmission_matrix)(sub_itr_vector)
@@ -554,6 +569,15 @@ class ModeSet(ModeSetPlots):
                 taper=taper, add_coupling=False
             )
         )
+        if isinstance(taper, BundleProfile):
+            # A single ITR can occur on the way down, along a waist and on the return.
+            grid = numpy.asarray(self.model_parameters.itr_list)
+            inside = grid[(grid > taper.itr_list.min()) & (grid < taper.itr_list.max())]
+            sub_itr_vector = numpy.unique(numpy.clip(numpy.r_[inside, taper.itr_list], grid.min(), grid.max()))
+            if sub_itr_vector.size == 1:
+                sub_itr_vector = grid
+            sub_t_matrix = interp1d(grid, self.transmission_matrix)(sub_itr_vector)
+
         distance = numpy.asarray(taper.distance)
         taper_ratio = numpy.asarray(taper.itr_list)
         rotating_frame = (
@@ -574,7 +598,11 @@ class ModeSet(ModeSetPlots):
         elif max_step_meters is None:
             max_step_meters = self.model_parameters.wavelength / 200
 
+        if isinstance(taper, BundleProfile):
+            # Resolve short shoulders even when no interior modal samples fall inside them.
+            max_step_meters = min(max_step_meters, numpy.min(numpy.diff(taper.distance)) / 12)
         z_to_itr = taper.ratio if isinstance(taper, BundleProfile) else interp1d(distance, taper_ratio)
+        itr_bounds = sub_itr_vector.min(), sub_itr_vector.max()
         itr_to_t_matrix = interp1d(sub_itr_vector, sub_t_matrix)
         if add_coupling:
             normalized = self.add_coupling_to_t_matrix(
@@ -591,6 +619,8 @@ class ModeSet(ModeSetPlots):
 
         def model(z, y):
             itr = z_to_itr(z)
+            if isinstance(taper, BundleProfile):
+                itr = numpy.clip(itr, *itr_bounds)
             matrix = itr_to_t_matrix(itr)
             if add_coupling:
                 if isinstance(taper, BundleProfile):

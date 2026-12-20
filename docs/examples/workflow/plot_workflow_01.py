@@ -5,6 +5,7 @@
 
 # %%
 # Importing the script dependencies
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, CrossSection
 from FiberFusing.fiber import FiberLoader
@@ -47,7 +48,7 @@ workflow = ModeSolver(
         cladding_rotation=0 * ureg.degree,
     ),
     wavelength=wavelength,
-    resolution=30,
+    grid=FiniteDifference(resolution=30),
     boundaries=boundaries,
     n_modes=4,
     n_extra_candidates=2,
@@ -59,7 +60,6 @@ workflow = ModeSolver(
 
 modes = workflow.solve()
 
-# %%
 _ = modes.plot(plot_type="geometry")
 
 # %%

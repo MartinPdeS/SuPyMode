@@ -7,11 +7,12 @@ from tempfile import NamedTemporaryFile
 import numpy
 from SuPyMode._version import version
 from SuPyMode.boundaries import Boundaries, BoundaryValue
+from SuPyMode.grid import Mesh
 from SuPyMode.model_parameters import ModelParameters
 from SuPyMode.supermode import SUPERMODE
 from SuPyMode.units import ureg
 
-_FORMAT_VERSION = 1
+_FORMAT_VERSION = 2
 _BOUNDARY_SIDES = ("left", "right", "top", "bottom")
 _ARRAY_UNITS = {
     "mesh": "dimensionless",
@@ -37,6 +38,11 @@ def save_modes(*, mode_set, filename: Path | str) -> Path:
         "y": parameters.y_vector,
         "itr": parameters.itr_list,
     }
+    if mode_set.grid.cells is not None:
+        arrays["points_meter"] = mode_set.grid.points
+        arrays["cells"] = mode_set.grid.cells
+    if mode_set.grid.element_index is not None:
+        arrays["element_index"] = mode_set.grid.element_index
     channels = []
     for mode in mode_set.supermodes:
         index = len(channels)
@@ -101,6 +107,16 @@ def load_modes(*, mode_set_type, filename: Path | str):
             itr=ratios,
         )
         mode_set = mode_set_type(model_parameters=parameters, solve_settings=metadata["solve_settings"])
+        grid_type = mode_set.solve_settings["grid_type"]
+        if grid_type not in ("FiniteDifference", "FiniteElement"):
+            raise ValueError("Unknown archived grid type.")
+        triangular = grid_type == "FiniteElement"
+        mode_set.grid = Mesh(
+            x=parameters.x_vector, y=parameters.y_vector, refractive_index=parameters.mesh,
+            points=archive["points_meter"] if triangular else None,
+            element_index=archive.get("element_index"),
+            cells=archive["cells"] if triangular else None,
+        )
         for index, channel in enumerate(metadata["modes"]):
             if type(channel["solver_number"]) is not int or channel["solver_number"] < 0:
                 raise ValueError("An archived solver number must be a nonnegative integer.")

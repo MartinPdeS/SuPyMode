@@ -7,6 +7,7 @@ import pytest
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__]))
 
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import Boundaries, BoundaryValue, DomainAlignment, ModeSolver, CrossSection
 from FiberFusing.fiber import FiberLoader
@@ -25,7 +26,7 @@ def test_weak_mode_matches_identify_returned_modes():
             y_bounds=DomainAlignment.BOTTOM,
         ),
         wavelength=1550 * ureg.nanometer,
-        resolution=40,
+        grid=FiniteDifference(resolution=40),
         boundaries=[
             Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC),
             Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.ANTI_SYMMETRIC),

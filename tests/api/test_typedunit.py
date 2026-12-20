@@ -4,6 +4,7 @@ import numpy as np
 import pint
 import pytest
 import TypedUnit
+from SuPyMode.grid import FiniteDifference
 from SuPyMode.model_parameters import ModelParameters
 from SuPyMode.taper import Taper
 from SuPyMode import ureg
@@ -22,7 +23,7 @@ def test_shared_registry_and_workflow_preserve_quantities() -> None:
         ),
         wavelength=wavelength,
         boundaries=[Boundaries()],
-        resolution=20,
+        grid=FiniteDifference(resolution=20),
     )
     assert workflow.wavelength is wavelength
     assert workflow.cross_section.cladding_rotation is rotation
@@ -42,7 +43,7 @@ def test_workflow_rejects_nonplain_refractive_indices(value: object) -> None:
             ),
             wavelength=1550 * ureg.nanometer,
             boundaries=[Boundaries()],
-            resolution=20,
+            grid=FiniteDifference(resolution=20),
         )
 
 
@@ -57,7 +58,7 @@ def test_invalid_wavelengths_are_rejected(value: object) -> None:
             cross_section=CrossSection(),
             wavelength=value,
             boundaries=[Boundaries()],
-            resolution=20,
+            grid=FiniteDifference(resolution=20),
         )
 
 

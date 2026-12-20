@@ -36,13 +36,12 @@ requirements:
     - martinpdes::typedunit >=0.6.0,<0.7
     - martinpdes::pyoptik
     - matplotlib-base >=3.8
-    - martinpdes::fiberfusing >=2.1.0,<3
-    - martinpdes::pyfibermodes
-    - martinpdes::pyfinitdiff >=2.4.5
+    - martinpdes::fiberfusing >=3,<4
+    - martinpdes::pyfinitdiff >=3,<4
     - numpy >=2.0,<3  # [py<314]
     - numpy >=2.3.3,<3  # [py>=314]
     - pyvista
-    - scipy
+    - scipy >=1.14
     - pydantic
     - tabulate
     - pathvalidate
@@ -75,6 +74,7 @@ test:
     - python {{ PY_VER }}*
     - python_abi 3.13.* *_cp313   # [py==313]
     - python_abi 3.14.* *_cp314   # [py==314]
+    - martinpdes::pyfibermodes >=1.2,<2
     - martinpdes::martinpdes-maintenance-testing
   commands:
     # Only the installed package and runtime tests are staged here.

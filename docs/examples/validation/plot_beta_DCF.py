@@ -7,6 +7,7 @@ Effective index: DCF1300S
 # Imports
 # ~~~~~~~
 import numpy
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, CrossSection
 from FiberFusing.fiber import FiberLoader
@@ -53,7 +54,7 @@ workflow = ModeSolver(
         air_padding_factor=1.3,
     ),
     wavelength=wavelength,
-    resolution=80,
+    grid=FiniteDifference(resolution=80),
     boundaries=boundaries,
     n_modes=3,
     n_extra_candidates=4,
@@ -74,12 +75,11 @@ modes.plot_geometry()
 # Plotting the field distribution
 modes.plot("field")
 
-# %%
 itr_list = modes.model_parameters.itr_list
 
 # %%
 # Computing the analytical values using FiberModes solver.
-dcf_fiber = load_fiber(fiber_name=fiber_name, wavelength=wavelength.m_as("meter"), add_air_layer=True)
+dcf_fiber = load_fiber(fiber_name=fiber_name, wavelength=wavelength, add_air_layer=True)
 
 # %%
 # Preparing the figure
@@ -95,7 +95,7 @@ supymode_mode = modes.by_label("LP01")
 analytical = numpy.empty(itr_list.shape)
 for idx, itr in enumerate(itr_list):
     _fiber = dcf_fiber.scale(factor=itr)
-    analytical[idx] = _fiber.get_effective_index(mode=pyfibermodes_mode)
+    analytical[idx] = _fiber.get_effective_index(mode=pyfibermodes_mode).m_as("dimensionless")
 
 ax.plot(
     itr_list,

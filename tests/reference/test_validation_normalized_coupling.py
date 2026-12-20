@@ -3,6 +3,7 @@
 import numpy
 import pytest
 import PyFiberModes
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import BoundaryValue, Boundaries, DomainAlignment, ModeSolver, CrossSection
 from FiberFusing.fiber import FiberLoader
@@ -35,34 +36,30 @@ def radial_normalized_coupling(*, fiber, modes, radial_samples=400, radial_exten
     float
         Magnitude of the dimensionless normalized coupling.
     """
-    radii = numpy.linspace(0.0, radial_extent * fiber.radius, radial_samples)
+    radii = numpy.linspace(0.0, radial_extent * fiber.radius.m_as("meter"), radial_samples)
     norms = []
     propagation_constants = []
     for mode in modes:
-        field = numpy.array(
-            [
-                fiber.get_radial_field(mode=mode, radius=float(radius))[0].rho
-                for radius in radii
-            ]
-        )
+        electric, _ = fiber.get_radial_fields(mode=mode, radius=radii * ureg.meter)
+        field = electric.rho.m_as("volt / meter")
         norms.append(2 * numpy.pi * numpy.trapezoid(field**2 * radii, x=radii))
-        propagation_constants.append(fiber.get_propagation_constant(mode=mode))
+        propagation_constants.append(fiber.get_propagation_constant(mode=mode).m_as("1 / meter"))
 
     interface_sum = 0.0
     for inner_layer, outer_layer in fiber.iterate_interfaces():
         radius = inner_layer.radius_out
         fields = [
-            fiber.get_radial_field(mode=mode, radius=radius)[0].rho for mode in modes
+            fiber.get_radial_field(mode=mode, radius=radius)[0].rho.m_as("volt / meter") for mode in modes
         ]
         index_difference = (
             inner_layer.refractive_index**2 - outer_layer.refractive_index**2
         )
         interface_sum += (
-            2 * numpy.pi * index_difference * radius**2 * numpy.prod(fields)
+            2 * numpy.pi * index_difference.m_as("dimensionless") * radius.m_as("meter")**2 * numpy.prod(fields)
         )
 
     beta_0, beta_1 = propagation_constants
-    wavenumber = 2 * numpy.pi / fiber.wavelength
+    wavenumber = 2 * numpy.pi / fiber.wavelength.m_as("meter")
     return abs(
         0.5
         * wavenumber**2
@@ -80,9 +77,9 @@ def test_normalized_coupling():
     wavelength=1550 * ureg.nanometer
     fiber_name = "test_multimode_fiber"
     reference_fiber = PyFiberModes.fiber.load_fiber(
-        fiber_name=fiber_name, wavelength=wavelength.m_as("meter"), add_air_layer=False
+        fiber_name=fiber_name, wavelength=wavelength, add_air_layer=False
     )
-    cladding_index = reference_fiber.index_list[-1]
+    cladding_index = reference_fiber.index_list[-1].m_as("dimensionless")
     fiber = fiber_loader.load_fiber(
         fiber_name, clad_refractive_index=cladding_index, remove_cladding=False
     )
@@ -94,7 +91,7 @@ def test_normalized_coupling():
             y_bounds=DomainAlignment.BOTTOM,
         ),
         wavelength=wavelength,
-        resolution=140,
+        grid=FiniteDifference(resolution=140),
         boundaries=[
             Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC)
         ],

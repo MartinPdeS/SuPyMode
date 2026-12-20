@@ -1,5 +1,6 @@
 """Compare adiabaticity for a lantern with three different core radii."""
 
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import Boundaries, CrossSection, ModeSolver, Taper, ureg
 from SuPyMode.cross_section import GenericFiber
 
@@ -21,7 +22,7 @@ for position, diameter in zip(cross_section.cladding.cores, (9, 11, 13), strict=
 
 solver = ModeSolver(
     cross_section=cross_section, wavelength=1550 * ureg.nanometer,
-    resolution=140, boundaries=[Boundaries()], n_modes=4, n_extra_candidates=3,
+    grid=FiniteDifference(resolution=140), boundaries=[Boundaries()], n_modes=4, n_extra_candidates=3,
 )
 modes = solver.solve()
 taper = Taper(initial_radius=62.5 * ureg.micrometer, add_end_of_taper_section=True)

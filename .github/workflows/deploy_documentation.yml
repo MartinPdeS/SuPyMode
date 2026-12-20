@@ -14,7 +14,7 @@ jobs:
       contents: read
     uses: MartinPdeS/MPSActions/.github/workflows/build_documentation.yml@v2
     with:
-      python-version: '3.11'
+      python-version: '3.13'
       package-name: SuPyMode
       apt-package: xvfb jq
       debug: true

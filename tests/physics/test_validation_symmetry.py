@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 import pytest
 import numpy
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import ModeSolver, Boundaries, TransverseStructure, DomainAlignment, BoundaryValue, StructureType, CrossSection
 from FiberFusing.fiber import FiberLoader
@@ -75,7 +76,7 @@ def test_symmetry(
     """
     kwargs = dict(
         wavelength=wavelength,
-        resolution=resolution,
+        grid=FiniteDifference(resolution=resolution),
         slice_algorithm="linear",
         n_slices=10,
         inverse_taper_ratio_end=0.9,

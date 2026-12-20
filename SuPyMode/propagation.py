@@ -3,13 +3,13 @@
 
 from dataclasses import dataclass
 import numpy
-from FiberFusing.taper import Taper as BundleTaper
+from SuPyMode._longitudinal import BundleTaper
 import pyvista
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from SuPyMode.supermode import SUPERMODE
 from SuPyMode.taper import Taper
-from SuPyMode.units import Finite, Length, Vector, unit_validator, ureg
+from SuPyMode.units import Finite, Length, Vector, unit_validator
 
 
 @dataclass(frozen=True, kw_only=True)

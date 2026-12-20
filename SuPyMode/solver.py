@@ -1,15 +1,15 @@
 """Public mode solver and one-parameter refinement studies."""
 
-from dataclasses import dataclass, field, replace
+from dataclasses import fields, dataclass, field, replace
 from typing import Literal, Sequence
 import numpy
-from FiberFusing.taper import Taper as BundleTaper
+from SuPyMode._longitudinal import BundleTaper
 from FiberFusing import FiberBundle
-from PyFinitDiff import BoundaryValue
-from PyFinitDiff.finite_difference_2D import Boundaries
+from PyFinitDiff import Boundaries, BoundaryValue
 from SuPyMode._adaptive import solve_adaptive
 from SuPyMode._solver import _EigenmodeSolver
 from SuPyMode.cross_section import CrossSection
+from SuPyMode.grid import FiniteDifference, FiniteElement, Mesh
 from SuPyMode.modes import ModeSet
 from SuPyMode.taper import Taper
 from SuPyMode.units import Finite, NoUnit, Positive, Quantity, Scalar, ureg, validate_annotation, validate_quantity
@@ -62,14 +62,13 @@ class ModeSolver:
     Parameters
     ----------
     cross_section : CrossSection or FiberFusing.FiberBundle
-        Geometry to sample for each solve. Bundles use conservative sampling
-        at the solver wavelength with zero additional padding.
+        Geometry evaluated at the solver wavelength using the selected grid.
     wavelength : Quantity
         Positive vacuum wavelength as a length quantity.
     boundaries : sequence of Boundaries
         Boundary conditions for each independent symmetry solve.
-    resolution : int
-        Transverse mesh resolution.
+    grid : FiniteDifference or FiniteElement
+        Transverse discretization. FEM requires zero exterior boundaries.
     n_modes : int, optional
         Number of retained modes per boundary solve.
     n_extra_candidates : int, optional
@@ -91,8 +90,8 @@ class ModeSolver:
         each initial interval once.
     inverse_taper_ratio_start, inverse_taper_ratio_end : float, optional
         Distinct positive inverse taper ratios defining the sweep.
-    accuracy, extrapolation_order : int, optional
-        Finite difference stencil accuracy and eigenvalue extrapolation order.
+    extrapolation_order : int, optional
+        Eigenvalue extrapolation order for finite differences.
     auto_label : bool, optional
         Assign physical mode labels based on boundary symmetry and ordering.
     debug_mode : int, optional
@@ -102,7 +101,7 @@ class ModeSolver:
     cross_section: CrossSection | FiberBundle
     wavelength: Quantity
     boundaries: Sequence[Boundaries]
-    resolution: int
+    grid: FiniteDifference | FiniteElement
     n_modes: int = 4
     n_extra_candidates: int = 4
     slice_algorithm: Literal["adaptive", "linear"] = "adaptive"
@@ -112,7 +111,6 @@ class ModeSolver:
     adaptive_max_slices: int | None = None
     inverse_taper_ratio_start: float = 1.0
     inverse_taper_ratio_end: float = 0.05
-    accuracy: int = 2
     extrapolation_order: int = 2
     auto_label: bool = True
     debug_mode: int = 0
@@ -140,6 +138,18 @@ class ModeSolver:
         boundaries = tuple(self.boundaries)
         if not boundaries or any(not isinstance(boundary, Boundaries) for boundary in boundaries):
             raise ValueError("Supply at least one valid boundary condition.")
+        supported = (BoundaryValue.ZERO, BoundaryValue.SYMMETRIC, BoundaryValue.ANTI_SYMMETRIC)
+        for boundary in boundaries:
+            if any(face not in supported for pair in boundary.pairs[:2] for face in pair):
+                raise ValueError("The mode solver requires zero exterior or reflection boundaries.")
+            if boundary.pairs[2] != (BoundaryValue.ZERO, BoundaryValue.ZERO):
+                raise ValueError("The transverse mode solver has no longitudinal boundary faces.")
+        if not isinstance(self.grid, (FiniteDifference, FiniteElement)):
+            raise TypeError("grid must be a FiniteDifference or FiniteElement configuration.")
+        if isinstance(self.cross_section, CrossSection) and self.grid.padding.m_as("meter"):
+            raise ValueError("Grid padding is only supported for FiberBundle.")
+        if isinstance(self.grid, FiniteElement) and any(face != BoundaryValue.ZERO for boundary in boundaries for pair in boundary.pairs[:2] for face in pair):
+            raise ValueError("FEM requires zero boundaries on all four faces.")
         object.__setattr__(self, "boundaries", boundaries)
         if self.slice_algorithm not in ("adaptive", "linear"):
             raise ValueError("slice_algorithm must be 'linear' or 'adaptive'.")
@@ -151,7 +161,6 @@ class ModeSolver:
             if self.adaptive_min_overlap > 1:
                 raise ValueError("adaptive_min_overlap must be at most one.")
         for name, minimum in (
-            ("resolution", 2),
             ("n_slices", 2),
             ("n_modes", 1),
             ("n_extra_candidates", 0),
@@ -163,35 +172,42 @@ class ModeSolver:
         if self.slice_algorithm == "adaptive" and self.adaptive_max_slices is not None and (type(self.adaptive_max_slices) is not int or self.adaptive_max_slices < self.n_slices):
             raise ValueError("adaptive_max_slices must be an integer at least as large as n_slices.")
 
-    @property
-    def resolved_cross_section(self) -> CrossSection:
-        """Return the mesh builder for the current solver wavelength.
+    def build_grid(self) -> Mesh:
+        """Construct the initial grid without solving any modes.
 
         Returns
         -------
-        CrossSection
-            The supplied section or a FiberFusing adapter bound to the
-            vacuum wavelength. Changing the wavelength with dataclasses.replace
-            therefore resamples a directly supplied bundle at the new wavelength.
+        Mesh
+            Grid before field refinement. A subsequent solve samples the
+            geometry again, so random perturbations can produce a new grid.
         """
-        if isinstance(self.cross_section, FiberBundle):
-            return self.cross_section.to_supymode(wavelength=self.wavelength)
-        return self.cross_section
+        geometry, linear = self.grid.prepare(section=self.cross_section, wavelength=self.wavelength)
+        space = self.grid.function_space(linear=linear) if linear is not None else None
+        return Mesh.from_geometry(geometry=geometry, space=space, element_index=getattr(geometry, "element_index", None))
 
     def solve(self) -> ModeSet:
-        """Solve on a fresh mesh and return the tracked modes."""
-        section = self.resolved_cross_section
-        geometry = section.build_mesh(resolution=self.resolution)
+        """Solve on a fresh mesh and return tracked modes and the final grid."""
+        section = self.cross_section
+        geometry, linear = self.grid.prepare(section=section, wavelength=self.wavelength)
+        if isinstance(self.grid, FiniteElement):
+            from SuPyMode._fem import FiniteElementSolver
+            solver_type = FiniteElementSolver
+            options = {"grid": self.grid, "linear": linear, "element_index": getattr(geometry, "element_index", None)}
+            stencil = {}
+        else:
+            solver_type = _EigenmodeSolver
+            options = {}
+            stencil = {"accuracy": self.grid.accuracy}
 
         def create_solver():
             """Set up the transverse grid for a native eigensolver."""
-            native = _EigenmodeSolver(
+            native = solver_type(
                 mesh=geometry.mesh,
                 x=geometry.coordinate_system.x_vector * ureg.meter,
                 y=geometry.coordinate_system.y_vector * ureg.meter,
                 tolerance=1e-20,
                 max_iteration=5000,
-                accuracy=self.accuracy,
+                **stencil,
                 debug_mode=self.debug_mode,
                 extrapolation_order=self.extrapolation_order,
             )
@@ -203,7 +219,7 @@ class ModeSolver:
             )
             return native
 
-        if self.slice_algorithm == "linear":
+        if self.slice_algorithm == "linear" and isinstance(self.grid, FiniteDifference):
             native = create_solver()
             for boundary in self.boundaries:
                 native.add_modes(
@@ -219,11 +235,12 @@ class ModeSolver:
             grid = numpy.linspace(self.inverse_taper_ratio_start, self.inverse_taper_ratio_end, self.n_slices)
             for boundary in self.boundaries:
                 native = create_solver()
-                native.prepare_boundary(boundaries=boundary, n_modes=self.n_modes, n_candidates=self.n_modes + self.n_extra_candidates)
+                native.prepare_boundary(boundaries=boundary, n_modes=self.n_modes, n_candidates=self.n_modes + self.n_extra_candidates, **options)
                 solvers.append(native)
             max_slices = self.adaptive_max_slices if self.adaptive_max_slices is not None else max(257, 2 * self.n_slices - 1)
             result = solve_adaptive(
                 solvers=solvers,
+                adaptive=self.slice_algorithm == "adaptive",
                 wavelength=self.wavelength,
                 seed_grid=grid,
                 n_modes=self.n_modes,
@@ -232,31 +249,49 @@ class ModeSolver:
                 max_slices=max_slices,
                 auto_label=self.auto_label,
             )
-            result.solve_settings.update(
-                adaptive_beta_tolerance_per_meter=self.adaptive_beta_tolerance.m_as("1 / meter"),
-                adaptive_min_overlap=self.adaptive_min_overlap,
-                adaptive_max_slices=max_slices,
-            )
+            if self.slice_algorithm == "adaptive":
+                result.solve_settings.update(
+                    adaptive_beta_tolerance_per_meter=self.adaptive_beta_tolerance.m_as("1 / meter"),
+                    adaptive_min_overlap=self.adaptive_min_overlap,
+                    adaptive_max_slices=max_slices,
+                )
         result.solve_settings.update(
             {
-                "resolution": self.resolution,
+                "grid_type": type(self.grid).__name__,
+                **{item.name: getattr(self.grid, item.name) for item in fields(self.grid) if item.name != "padding"},
+                "padding_meter": self.grid.padding.m_as("meter"),
                 "n_slices": self.n_slices,
                 "retained_slices": len(result.model_parameters.itr_list),
                 "slice_algorithm": self.slice_algorithm,
                 "n_modes": self.n_modes,
                 "n_extra_candidates": self.n_extra_candidates,
-                "accuracy": self.accuracy,
-                "extrapolation_order": self.extrapolation_order,
                 "auto_label": self.auto_label,
-                "eigenvalue_tolerance": 1e-20,
-                "maximum_eigenvalue_iterations": 5000,
                 "inverse_taper_ratio_start": self.inverse_taper_ratio_start,
                 "inverse_taper_ratio_end": self.inverse_taper_ratio_end,
-                "core_position_scrambling": section.core_position_scrambling,
-                "index_scrambling": section.index_scrambling,
+                "core_position_scrambling": getattr(section, "core_position_scrambling", 0),
+                "index_scrambling": getattr(section, "index_scrambling", 0),
             }
         )
-        result._bundle = getattr(section, "bundle", None)
+        if isinstance(self.grid, FiniteDifference):
+            result.solve_settings.update(
+                extrapolation_order=self.extrapolation_order,
+                eigenvalue_tolerance=1e-20, maximum_eigenvalue_iterations=5000,
+            )
+        else:
+            result.solve_settings.update(
+                eigenvalue_tolerance=1e-11, interior_nodes=len(native.interior),
+                triangle_count=len(native.space.cells),
+            )
+            if self.grid.field_refinement_steps:
+                pilot_calls = sum(solver.pilot_calls for solver in solvers)
+                result.solve_settings.update(
+                    field_refinement_history=native.refinement_history,
+                    field_refinement_calls=pilot_calls,
+                )
+                result.solve_settings["eigensolver_calls"] += pilot_calls
+        result.grid = Mesh.from_geometry(geometry=geometry, space=native.space if linear is not None else None,
+                                         element_index=native.element_index if linear is not None else None)
+        result._bundle = section if isinstance(section, FiberBundle) else None
         return result
 
     def convergence(
@@ -296,12 +331,12 @@ class ModeSolver:
         }
         if not any(sweeps.values()):
             raise ValueError("Supply at least one refinement setting.")
-        section = self.resolved_cross_section
-        if section.core_position_scrambling or section.index_scrambling:
+        section = self.cross_section
+        if isinstance(section, CrossSection) and (section.core_position_scrambling or section.index_scrambling):
             raise ValueError("Disable random perturbations for a fixed-geometry convergence study.")
         validate_annotation(power_tolerance, annotation=NoUnit[Scalar, Finite, Positive], name="power_tolerance")
         for parameter, values in sweeps.items():
-            ordered = (getattr(self, parameter), *values)
+            ordered = (self.grid.resolution if parameter == "resolution" else getattr(self, parameter), *values)
             if any(type(value) is not int for value in values) or any(lower >= upper for lower, upper in zip(ordered, ordered[1:])):
                 raise ValueError(f"Refinements for {parameter} must increase from the baseline.")
 
@@ -324,7 +359,8 @@ class ModeSolver:
         for parameter, values in sweeps.items():
             previous = baseline
             for value in values:
-                modes = replace(self, **{parameter: value}).solve()
+                changes = {"grid": replace(self.grid, resolution=value)} if parameter == "resolution" else {parameter: value}
+                modes = replace(self, **changes).solve()
                 power, total = measure(modes)
                 points.append(
                     ConvergencePoint(

@@ -10,6 +10,7 @@ inverse taper ratio sweep.
 .. code-block:: python
 
    from SuPyMode import Boundaries, BoundaryValue, CrossSection, DomainAlignment, ModeSolver, ureg
+   from SuPyMode.grid import FiniteDifference
 
    cross_section = CrossSection(
        x_bounds=DomainAlignment.LEFT, y_bounds=DomainAlignment.BOTTOM,
@@ -17,11 +18,32 @@ inverse taper ratio sweep.
    cross_section.add_fiber(name="SMF28", clad_refractive_index=1.4444)
    modes = ModeSolver(
        cross_section=cross_section, wavelength=1550 * ureg.nanometer,
-       resolution=40, n_slices=50, n_modes=2, inverse_taper_ratio_end=0.8,
+       grid=FiniteDifference(resolution=40), n_slices=50, n_modes=2, inverse_taper_ratio_end=0.8,
        boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC)],
    ).solve()
    modes.plot_field()
    modes.plot_index()
+
+Inspect a fitted mesh
+---------------------
+
+For a full-domain ``FiberBundle``, choose ``FiniteDifference`` or
+``FiniteElement`` on the solver. The fitted grid requires the FEM extra,
+a FiberFusing checkout with ``material_regions`` and zero field on every
+outer edge. The quadrant symmetry settings above apply to finite differences.
+
+Run the `two-core grid comparison <docs/examples/workflow/plot_bundle_grids.py>`__
+from the SuPyMode checkout with the companion FiberFusing checkout alongside it.
+
+.. code-block:: bash
+
+   python -m pip install -e ".[fem]"
+   PYTHONPATH=../FiberFusing python docs/examples/workflow/plot_bundle_grids.py
+
+Compare ``solver.build_grid()`` with ``modes.grid`` to see the effect of
+field refinement. ``modes.plot_geometry(show_grid=True)`` overlays the
+final grid on the material distribution. The exported fields and coupling
+calculations still use Cartesian samples.
 
 Building from source
 --------------------

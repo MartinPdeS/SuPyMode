@@ -6,6 +6,7 @@
 # %%
 # Importing the script dependencies
 import numpy
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import ModeSolver, Boundaries, BoundaryValue, CrossSection
 from SuPyMode.cross_section import GenericFiber, GradedIndex
@@ -53,7 +54,7 @@ workflow = ModeSolver(
         y_bounds=numpy.array([-70, 0]) * ureg.micrometer,
     ),
     wavelength=wavelength,
-    resolution=120,
+    grid=FiniteDifference(resolution=120),
     boundaries=boundaries,
     n_modes=4,
     n_extra_candidates=2,

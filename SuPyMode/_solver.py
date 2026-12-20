@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 import numpy
-from PyFinitDiff.finite_difference_2D import Boundaries, FiniteDifference
+from PyFinitDiff import Boundaries, Grid
 from SuPyMode.eigensolver import EIGENSOLVER  # type: ignore
 from SuPyMode.model_parameters import ModelParameters  # type: ignore
 from SuPyMode.modes import ModeSet, WeakModeMatch
@@ -85,41 +85,27 @@ class _EigenmodeSolver(EIGENSOLVER):
             extrapolation_order=extrapolation_order,
         )
 
-    def get_finit_difference_array(self, boundaries: Boundaries) -> None:
-        """
-        Initialize and configure the C++ solver binding for eigenvalue computations.
+    def get_finit_difference_array(self, boundaries: Boundaries) -> numpy.ndarray:
+        """Export the transverse Laplacian for the native solver.
 
         Parameters
         ----------
-        n_sorted_mode : int
-            Number of modes to sort and retrieve from the solver.
         boundaries : Boundaries
-            Boundary conditions for the finite difference system.
-        n_added_mode : int
-            Number of extra modes calculated for accuracy and reliability.
+            Continuation rules on the four transverse edges.
 
         Returns
         -------
-        EigenSolver
-            Configured C++ solver instance.
+        numpy.ndarray
+            Shape (nnz, 3) in native column, row, inverse square metre order.
         """
-        finit_diff_matrix = FiniteDifference(
-            n_x=self.model_parameters.nx,
-            n_y=self.model_parameters.ny,
-            dx=self.model_parameters.dx,
-            dy=self.model_parameters.dy,
-            derivative=2,
+        grid = Grid(
+            shape=(self.model_parameters.nx, self.model_parameters.ny),
+            spacing=(self.model_parameters.dx, self.model_parameters.dy),
             accuracy=self.accuracy,
             boundaries=boundaries,
         )
-
-        finit_diff_matrix.construct_triplet()
-
-        return numpy.c_[
-            finit_diff_matrix._triplet.array[:, 1],
-            finit_diff_matrix._triplet.array[:, 0],
-            finit_diff_matrix._triplet.array[:, 2],
-        ]
+        entries = grid.laplacian().to_triplet()
+        return numpy.column_stack((entries.columns, entries.rows, entries.values))
 
     @unit_validator
     def initialize_modes(

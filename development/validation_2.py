@@ -7,6 +7,7 @@ Propagation constant: DCFC
 # Imports
 # ~~~~~~~
 import numpy
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import Boundaries, BoundaryValue, CrossSection, DomainAlignment, ModeSolver
 from FiberFusing.fiber import FiberLoader
 
@@ -45,7 +46,7 @@ solver = ModeSolver(
     cross_section=CrossSection(
         fibers=fiber_list, x_bounds=DomainAlignment.RIGHT, y_bounds=DomainAlignment.BOTTOM,
     ),
-    wavelength=wavelength, boundaries=boundaries, resolution=150,
+    wavelength=wavelength, boundaries=boundaries, grid=FiniteDifference(resolution=150),
     n_modes=6, n_extra_candidates=10, slice_algorithm="linear", n_slices=400,
     inverse_taper_ratio_end=0.3,
 )

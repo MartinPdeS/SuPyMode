@@ -2,8 +2,10 @@
 # -*- coding: utf-8 -*-
 
 from unittest.mock import patch
+import numpy
 import pytest
 import matplotlib.pyplot as plt
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import TransverseStructure, ModeSolver, Boundaries, StructureType, DomainAlignment, BoundaryValue, CrossSection
 from FiberFusing.fiber import FiberLoader
@@ -56,7 +58,7 @@ def setup_workflow():
             y_bounds=DomainAlignment.CENTERING,
         ),
         wavelength=1550 * ureg.nanometer,
-        resolution=30,
+        grid=FiniteDifference(resolution=30),
         debug_mode=0,
         boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC)],
         n_modes=2,
@@ -180,3 +182,20 @@ def test_superset_plot_reuses_axes_and_saves_without_showing(
 
 if __name__ == "__main__":
     pytest.main(["-W error", __file__])
+
+
+def test_geometry_grid(setup_workflow):
+    """Show only the solved FD domain, with lines opt-in and scaled to the slice."""
+    parameters = setup_workflow.model_parameters
+    plain = setup_workflow.plot_geometry(show=False)
+    assert len(plain.axes[0].collections) == 1
+    plt.close(plain)
+    figure = setup_workflow.plot(plot_type="geometry", slice_number=-1, show_grid=True, show=False)
+    try:
+        x = parameters.x_vector * parameters.itr_list[-1]
+        y = parameters.y_vector * parameters.itr_list[-1]
+        expected = [((value, y[0]), (value, y[-1])) for value in x]
+        expected.extend(((x[0], value), (x[-1], value)) for value in y)
+        numpy.testing.assert_allclose(figure.axes[0].collections[1].get_segments(), expected)
+    finally:
+        plt.close(figure)

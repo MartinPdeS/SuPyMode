@@ -14,6 +14,7 @@ class _Sample:
     ratio: float
     fields: numpy.ndarray
     eigenvalues: numpy.ndarray
+    mass: object | None = None
 
     @property
     def beta(self) -> numpy.ndarray:
@@ -33,11 +34,13 @@ def _match(*, previous: _Sample, candidates: _Sample) -> _Match:
     """Assign candidate columns and align their signs to the previous slice."""
     previous_fields = previous.fields
     candidate_fields = candidates.fields
-    previous_norm = numpy.linalg.norm(previous_fields, axis=0)
-    candidate_norm = numpy.linalg.norm(candidate_fields, axis=0)
-    overlaps = (
-        (previous_fields.T @ candidate_fields) / previous_norm[:, None] / candidate_norm
-    )
+    if previous.mass is None:
+        previous_norm = numpy.linalg.norm(previous_fields, axis=0)
+        candidate_norm = numpy.linalg.norm(candidate_fields, axis=0)
+        overlaps = (previous_fields.T @ candidate_fields) / previous_norm[:, None] / candidate_norm
+    else:
+        # Generalized symmetric eigenvectors are already mass-orthonormal.
+        overlaps = previous_fields.T @ (previous.mass @ candidate_fields)
     indices = _match_modes(overlaps)
     selected_overlaps = overlaps[numpy.arange(len(indices)), indices]
     signs = numpy.where(selected_overlaps < 0, -1.0, 1.0)
@@ -46,6 +49,7 @@ def _match(*, previous: _Sample, candidates: _Sample) -> _Match:
             candidates.ratio,
             candidate_fields[:, indices] * signs,
             candidates.eigenvalues[indices],
+            candidates.mass,
         ),
         numpy.abs(selected_overlaps),
     )
@@ -79,8 +83,13 @@ def _continuous(
         if len(group) < 2:
             return False
         indices = sorted(group)
-        left_basis = numpy.linalg.qr(left.fields[:, indices], mode="reduced")[0]
-        right_basis = numpy.linalg.qr(right.fields[:, indices], mode="reduced")[0]
+        left_basis = left.fields[:, indices]
+        right_basis = right.fields[:, indices]
+        if left.mass is None:
+            left_basis = numpy.linalg.qr(left_basis, mode="reduced")[0]
+            right_basis = numpy.linalg.qr(right_basis, mode="reduced")[0]
+        else:
+            right_basis = left.mass @ right_basis
         singular = numpy.linalg.svd(left_basis.T @ right_basis, compute_uv=False)
         if singular[-1] < min_overlap:
             return False
@@ -135,6 +144,7 @@ def solve_adaptive(
     min_overlap,
     max_slices,
     auto_label,
+    adaptive=True,
 ) -> ModeSet:
     """Probe each candidate slice once and finalize the accepted common grid.
 
@@ -155,7 +165,7 @@ def solve_adaptive(
                 raise RuntimeError(
                     f"Adaptive eigensolve failed at inverse taper ratio {ratio:.12g}: {error}"
                 ) from error
-            samples.append(_Sample(ratio, fields, eigenvalues))
+            samples.append(_Sample(ratio, fields, eigenvalues, getattr(native, "mass", None)))
         return samples
 
     def guesses(*, samples):
@@ -167,7 +177,7 @@ def solve_adaptive(
 
     first = probe(ratio=seed_grid[0], index_guesses=[0.0] * len(solvers))
     first = [
-        _Sample(s.ratio, s.fields[:, :n_modes].copy(), s.eigenvalues[:n_modes].copy())
+        _Sample(s.ratio, s.fields[:, :n_modes].copy(), s.eigenvalues[:n_modes].copy(), s.mass)
         for s in first
     ]
     accepted = [[_Match(sample, numpy.ones(n_modes)) for sample in first]]
@@ -182,6 +192,9 @@ def solve_adaptive(
             _match(previous=a, candidates=b)
             for a, b in zip(left, raw_right, strict=True)
         ]
+        if not adaptive:
+            accepted.append(right)
+            return [match.sample for match in right]
         start, end = left[0].ratio, right[0].sample.ratio
         midpoint = (start + end) / 2
         if evaluated >= probe_limit or midpoint in (start, end):

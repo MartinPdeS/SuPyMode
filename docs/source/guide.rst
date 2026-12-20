@@ -33,12 +33,42 @@ modal results to a physical propagation length.
 
       Read the model and its assumptions.
 
+Choose a transverse grid
+------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 32 34 34
+
+   * - Input and grid
+     - Material representation
+     - What to check
+   * - ``FiberBundle`` with ``FiniteDifference``
+     - Conservative cell averages of relative permittivity, including diffused profiles.
+     - Samples across each core and gap, then padding around the bundle.
+   * - ``FiberBundle`` with ``FiniteElement``
+     - Triangles fitted to the ordered material boundaries. Each triangle has one index.
+     - Boundary fit, field refinement and zero-field outer boundaries.
+   * - ``CrossSection`` with ``FiniteElement``
+     - Triangle coefficients interpolated from a sampled index map.
+     - Resolve all layers on the input map before refining the triangles.
+
+.. figure:: ../images/bundle-grids.png
+   :alt: The fitted triangular edges trace the circular core while Cartesian samples average over it.
+
+   Left core of a scaled two-fiber SMF28 bundle at 1550 nm. The dashed
+   circle shows the physical boundary. Both grids have 81 output samples
+   per axis. The lines show the actual grid edges on the geometry.
+
+Reproduce this view and inspect the final refined mesh in
+:doc:`/gallery/workflow/plot_bundle_grids`.
+
 Solve a FiberFusing bundle
 --------------------------
 
-Pass a FiberFusing 2.1 bundle directly to ``ModeSolver``. The solver uses its
+Pass a FiberFusing bundle directly to ``ModeSolver``. The solver uses its
 vacuum wavelength for the material indices. Preview the sampled index map
-with Plotly before computing two modes at three taper ratios. The example
+before computing two modes at three taper ratios. The example
 starts with cladding, pitch and cores reduced to 15% of their original
 dimensions. The taper ratios below are relative to that input section.
 
@@ -46,13 +76,14 @@ dimensions. The taper ratios below are relative to that input section.
 
     from FiberFusing import Fiber, FiberBundle
     from SuPyMode import Boundaries, ModeSolver, ureg
+    from SuPyMode.grid import FiniteDifference
 
     fiber = Fiber.from_catalog(name="SMF28")
     bundle = FiberBundle.linear(fiber=fiber, count=2, fusion_degree=0.4, scale=0.15, pitch_scale=0.15, core_scale=0.15)
     solver = ModeSolver(
         cross_section=bundle,
         wavelength=1550 * ureg.nanometer,
-        resolution=41,
+        grid=FiniteDifference(resolution=41),
         boundaries=[Boundaries()],
         n_modes=2,
         n_slices=3,
@@ -60,20 +91,171 @@ dimensions. The taper ratios below are relative to that input section.
         inverse_taper_ratio_end=0.97,
         auto_label=False,
     )
-    section = solver.resolved_cross_section.build_mesh(resolution=solver.resolution)
-    figure = section.plot(show=False)
-    figure.show()
+    initial = solver.build_grid()
+    print(initial.n_nodes, initial.n_elements)
+    initial.plot()
     modes = solver.solve()
     print(modes[0].beta.data)  # Propagation constants in rad/m
 
 This small grid illustrates the workflow. Check convergence with finer grids
 and a larger surrounding domain before using the results quantitatively.
-Direct bundles use conservative sampling with zero extra padding. To add
-10 micrometres on each side, pass
-``bundle.to_supymode(wavelength=solver.wavelength, padding=10 * ureg.micrometer)``
-as the cross-section. This adapter fixes the wavelength, so recreate it when
-changing wavelength. A directly supplied bundle follows the solver wavelength
-automatically.
+Finite differences use conservative sampling. Both grid types accept
+``padding=10 * ureg.micrometer`` to add a margin on each side of a bundle.
+The default margin is zero. Changing the solver wavelength reevaluates
+the material indices.
+
+Compare scalar finite elements
+------------------------------
+
+On Python 3.12 or later, install the optional dependencies with ``python -m pip install -e ".[fem]"``
+from the checkout. Check that the active FiberFusing package exposes
+``FiberBundle.material_regions``. When working with sibling checkouts,
+you can run the gallery example directly from the SuPyMode repository::
+
+    PYTHONPATH=../FiberFusing python docs/examples/workflow/plot_bundle_grids.py
+
+Reuse the full-domain solver above to compare effective
+indices at the same taper ratios::
+
+    from dataclasses import replace
+    import numpy
+
+    from SuPyMode.grid import FiniteElement
+
+    grid = FiniteElement(resolution=41, element_order=2)
+    fem_solver = replace(solver, grid=grid)
+    fem_modes = fem_solver.solve()
+    print(fem_modes.solve_settings["interior_nodes"])
+    print(numpy.max(abs(fem_modes[0].index.data - modes[0].index.data)))
+
+Inspect the rectangular finite-difference grid or triangular finite-element
+mesh on the refractive-index map. The mode plots stay clear::
+
+    modes.grid.plot()
+    fem_modes.plot_geometry(show_grid=True, slice_number=-1)
+    fem_modes.plot_field(slice_list=[0, -1])
+
+Without a slice number the geometry uses the original dimensions.
+The overlay covers the solved domain. Finite-difference lines pass through
+the sample coordinates. FEM lines trace the actual triangle edges. Quadratic edge midpoints stay on the same edges.
+Use ``fem_modes.grid.segments(scale=fem_modes.model_parameters.itr_list[-1])``
+to retrieve line endpoints in metres at the final taper slice.
+
+The grid configuration on ``solver.grid`` is immutable. Use
+``replace(solver.grid, resolution=81)`` to change only the resolution.
+``solver.build_grid()`` samples the geometry and applies interface refinement
+without an eigensolve. Each solve samples the geometry afresh, so previews
+can differ when random perturbations are enabled. Inspect ``modes.grid``
+for the actual final mesh. Node counts include the boundary. Element counts
+refer to rectangular cells for finite differences and triangles for FEM.
+
+``FiniteDifference`` uses a Cartesian stencil. The experimental
+``FiniteElement`` configuration supports linear and adaptive taper sampling with zero
+field on all four edges. Use the full cross section without reflection
+boundaries. Increase the domain until the field tails and mode splitting
+are insensitive to its extent.
+
+OptiFEM assembles stiffness, mass and index-squared weighted mass matrices
+once on a fixed triangular mesh. SciPy solves the generalized eigenproblem
+at each scaled wavenumber. Tracking uses mass-weighted overlaps. Choose
+``element_order=1`` for linear triangles or ``2`` for quadratic triangles.
+For bundles, FiberFusing 3 exposes the material boundaries through ``material_regions``.
+The fitted mesh follows polygonal approximations of the cladding, holes,
+layers and inserts. Each triangle has one refractive index, stored in
+``modes.grid.element_index``. Geometry plots color the triangles directly.
+Diffused bundles require finite differences.
+
+Resolution controls the output axes and target interface spacing.
+The solver can resolve a core between output samples. Check convergence
+of the interface approximation and field separately. For sampled
+``CrossSection`` inputs, triangles use cell averages of interpolated
+squared index and can only resolve features in the input map.
+Returned fields use the usual Cartesian normalization and coupling still
+uses the sampled index gradient. Validate coupling separately before using
+propagated powers. The scalar model omits polarization and radiation loss.
+
+Run ``python development/benchmark_fem.py`` to compare complete solves of
+a 32-slice two-core taper. Set ``OMP_NUM_THREADS``, ``OPENBLAS_NUM_THREADS``,
+``MKL_NUM_THREADS`` and ``VECLIB_MAXIMUM_THREADS`` to 1 before launching Python
+for a single-thread comparison. The script reports five timed runs per case
+after warm-up and differences from a finer finite-difference calculation.
+See ``development/benchmark_fem.md`` for measurements and limitations.
+
+Refine the mesh near index changes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To resolve core boundaries and narrow gaps, choose the index sampling
+resolution first. Then allow larger triangles in uniform material::
+
+    grid = FiniteElement(resolution=161, element_order=2, refinement_levels=2)
+    refined = replace(solver, grid=grid).solve()
+    refined.plot_geometry(show_grid=True)
+    print(refined.solve_settings["triangle_count"], refined.solve_settings["interior_nodes"])
+
+Each level doubles the target background spacing. For bundles the solver
+keeps the interface points and adds points in and around small cores.
+For sampled cross sections the solver detects changes in the sampled
+index map, starts from a coarser rectangle mesh and bisects nearby triangles
+twice per level. A buffer around each interface shrinks with each level.
+OptiFEM also splits neighboring triangles to keep shared edges aligned.
+The solver adds quadratic nodes after refinement and reuses the mesh at
+every taper ratio. Archives include node coordinates in metres and triangle connectivity.
+
+Refining a sampled cross section cannot recover an interface absent
+from the sampled map or detect field variation in homogeneous material.
+A constant index keeps the uniform mesh. A graded profile can trigger
+refinement throughout the domain. Compare splitting and coupling with
+``refinement_levels=0`` and increase ``resolution`` to check convergence.
+Longitudinal sampling remains controlled by ``slice_algorithm``.
+
+Run ``python development/benchmark_refinement.py`` to compare uniform and
+locally refined meshes against a uniform 161 × 161 quadratic FEM solve.
+
+Refine from computed fields
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use field refinement when the optical mode extends through material with
+little index variation. Start with one or two passes and check the quantity
+of interest against a finer calculation. For example, reuse the full-domain
+solver above::
+
+    grid = FiniteElement(
+        resolution=81,
+        element_order=2,
+        refinement_levels=2,
+        field_refinement_steps=2,
+        field_refinement_fraction=0.5,
+    )
+    adaptive = replace(solver, grid=grid).solve()
+    print(adaptive.solve_settings["field_refinement_history"])
+    adaptive.grid.plot()
+
+The two controls for mesh density act in sequence. ``refinement_levels``
+sets the initial spacing away from interfaces. ``field_refinement_steps``
+limits additional passes and defaults to zero. Set the first to zero to
+start from a uniform mesh. Each field pass solves at the start, midpoint
+and end of the inverse taper ratio interval. It uses the leading
+``n_modes`` at each position. These pilot modes are selected independently
+and can miss a branch near a crossing. The final sweep tracks modes on
+one fixed mesh, including when using adaptive longitudinal sampling.
+
+For each pilot field the solver integrates the squared jump in its normal
+derivative across each interior edge, multiplies by edge length and shares
+the contribution equally between the two triangles. It divides by the
+integrated squared transverse gradient of that field and averages across
+modes and positions. The square root of the total is ``relative_jump``.
+If it is at most ``field_refinement_tolerance`` (default zero), refinement
+stops before splitting. Otherwise the highest scoring triangles accounting
+for ``field_refinement_fraction`` of the total are bisected, including ties.
+Neighbors may also split to keep the mesh conforming.
+
+Each history entry reports the pre-split triangle count, relative jump and
+number marked. A zero marked count means the threshold was met. Exhausting
+the pass budget gives no final indicator check. ``field_refinement_calls``
+counts pilot solves and is included in ``eigensolver_calls``. The jump
+indicator does not bound the error in splitting or coupling. Refinement
+can change the cell averages of the interpolated squared index, but cannot
+add material detail beyond the original sampling resolution.
 
 Use the FiberFusing longitudinal profile
 ----------------------------------------
@@ -93,16 +275,30 @@ derivative to propagate the modal amplitudes.
     result = modes.propagate(taper=taper, launch=modes[0])
     print(result.modal_power[:, -1])  # Output power per mode for unit input
 
-Use ``profile="linear"`` for a constant slope. Both transitions must lie
-inside the solved inverse taper ratio range. SuPyMode samples 513 axial
-sections from FiberFusing and interpolates their relative scales with a
-cubic spline. The same taper works with ``modes.transfer_matrix`` and
-``solver.convergence``.
+With the new FiberFusing profile API, SuPyMode reads the analytical
+radius ratio and its derivative at each integration position. The physical radius ratio must stay
+inside the solved range throughout the device.
 
-The modal basis assumes uniform scaling of the cross-section. Twist,
-changing fusion, independent pitch or core scaling and dopant diffusion
-are outside this model. Use the existing ``SuPyMode.Taper`` for heating
-and stretching schedules, multiple segments or a symmetric return.
+A symmetric pull with a constant heated length gives two shoulders
+and a straight waist. The following example contracts to about 0.9802
+and returns to one. The solved interval above extends down to 0.97.
+
+.. code-block:: python
+
+    device = bundle.pull(heating_length=1e-3, stretching_length=40e-6)
+    result = modes.propagate(taper=device, launch=modes[0])
+    print(device.breaks * 1e3)   # Axial segment boundaries in mm
+    print(result.total_power[-1])
+
+For a custom assembly of built-in profiles, create
+``FiberFusing.Taper(bundle=bundle)`` and append transitions before solving.
+The same assembly can be used in ``modes.transfer_matrix`` and
+``solver.convergence``. Multiple positions can share one radius ratio.
+At the waist the coupling slope vanishes. On the return its sign reverses.
+
+The modal basis assumes uniform transverse scaling. Twist, changing fusion,
+independent pitch or core scaling and dopant diffusion require a different
+basis. Use ``SuPyMode.Taper`` for heating and stretching schedules.
 
 Sampling the taper
 ------------------
@@ -199,10 +395,10 @@ Save a mode set once, then load it to propagate a different taper or launch::
     restored = ModeSet.load(filename="solved-modes.npz")
     result = restored.propagate(taper=taper, launch=restored.by_label("LP01"))
 
-The archive stores the sampled refractive-index mesh, labelled modal basis,
+Version 2 archives store the final mesh, labelled modal basis,
 boundary conditions, units, solver settings, and tracking diagnostics. Loading
 reconstructs the numerical model from arrays and JSON metadata. The archive
-preserves the solved mesh, so replay does not regenerate the transverse geometry.
+preserves the solved mesh for replay. Version 1 archives are unsupported.
 
 For a fixed taper, compute the output for every unit launch in the retained basis::
 

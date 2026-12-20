@@ -7,6 +7,7 @@ import pytest
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__]))
 
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import (
     Boundaries,
     BoundaryValue,
@@ -42,7 +43,7 @@ def fiber_taper():
     solver = ModeSolver(
         cross_section=section,
         wavelength=1550 * ureg.nanometer,
-        resolution=55,
+        grid=FiniteDifference(resolution=55),
         boundaries=[
             Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC)
         ],

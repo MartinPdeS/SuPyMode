@@ -2,6 +2,7 @@
 
 import numpy
 import pytest
+from SuPyMode.grid import FiniteDifference
 from SuPyMode import ureg
 from SuPyMode import ModeSet, Taper, Boundaries, BoundaryValue, DomainAlignment, ModeSolver, CrossSection
 
@@ -15,7 +16,7 @@ def fiber_workflow():
     return ModeSolver(
         cross_section=cross_section,
         wavelength=1550 * ureg.nanometer,
-        resolution=40,
+        grid=FiniteDifference(resolution=40),
         boundaries=[Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC)],
         n_modes=2,
         n_extra_candidates=2,
@@ -65,7 +66,7 @@ def test_repeated_mode_queries_preserve_the_propagation_basis():
 def test_cross_section_mesh_matches_solve():
     """The solver samples the configured cross-section at the requested resolution."""
     solver = fiber_workflow()
-    geometry = solver.cross_section.build_mesh(resolution=solver.resolution)
+    geometry = solver.cross_section.build_mesh(resolution=solver.grid.resolution)
     result = solver.solve()
     numpy.testing.assert_array_equal(geometry.mesh, result.model_parameters.mesh)
 
@@ -215,7 +216,10 @@ def test_convergence_reports_independent_refinements(taper_profile):
     assert report.baseline_power == pytest.approx(baseline.power_for(baseline_modes[1])[-1], abs=1e-12)
     previous = {}
     for point in report.points:
-        reference = replace(solver, **{point.parameter: point.value}).solve()
+        if point.parameter == "resolution":
+            reference = replace(solver, grid=FiniteDifference(resolution=point.value)).solve()
+        else:
+            reference = replace(solver, **{point.parameter: point.value}).solve()
         result = reference.propagate(taper=taper_profile, launch=reference.by_label("LP01"))
         assert point.output_power == pytest.approx(result.power_for(reference.by_label(output_label))[-1], abs=1e-12)
         assert point.change == abs(point.output_power - previous.get(point.parameter, report.baseline_power))
@@ -245,6 +249,22 @@ def test_build_fused_cross_section_with_quantities():
     assert numpy.isclose(mesh.mesh, 1.4294).any()
     assert numpy.isclose(mesh.mesh, 1.4444).any()
     assert mesh.mesh.max() > 1.4444
+
+
+def test_grid_configuration_and_preview():
+    """Inspect an FD mesh independently of the eigenmode solve."""
+    solver = fiber_workflow()
+    mesh = solver.build_grid()
+    assert mesh.cells is None and mesh.points is None
+    assert mesh.n_nodes == len(mesh.x) * len(mesh.y)
+    assert mesh.n_elements == (len(mesh.x) - 1) * (len(mesh.y) - 1)
+    numpy.testing.assert_array_equal(mesh.refractive_index, solver.solve().grid.refractive_index)
+    with pytest.raises(ValueError, match="accuracy"):
+        FiniteDifference(resolution=40, accuracy=3)
+    with pytest.raises(ValueError, match="resolution"):
+        FiniteDifference(resolution=1)
+    with pytest.raises(TypeError):
+        ModeSolver(cross_section=solver.cross_section, boundaries=solver.boundaries, wavelength=solver.wavelength, resolution=40)
 
 
 if __name__ == "__main__":
