@@ -16,11 +16,11 @@ wavelength = 1550 * ureg.nanometer
 cladding = TransverseStructure()
 cladding.add_structure(
     structure_type=StructureType.CIRCULAR, number_of_fibers=3,
-    fusion_degree=0.3, fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
+    fusion_degree=0.3, fiber_radius=62.5 * ureg.micrometer,
 )
 cladding.refractive_index = 1.4444
 capillary = TransverseStructure()
-capillary.add_center_fiber(fiber_radius=(150 * ureg.micrometer).m_as("meter"))
+capillary.add_center_fiber(fiber_radius=150 * ureg.micrometer)
 capillary.refractive_index = cladding.refractive_index - 0.015
 section = CrossSection(cladding=cladding, capillary=capillary)
 profiles = ("DCF1300S_20", "DCF1300S_26", "DCF1300S_33")

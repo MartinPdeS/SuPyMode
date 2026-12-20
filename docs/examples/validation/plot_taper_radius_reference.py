@@ -24,7 +24,8 @@ profile.add_taper_segment(
 )
 profile.initialize()
 z = profile.distance
-reference = (1 + 2 * alpha * z / ((1 - alpha) * heating.m_as("meter"))) ** (-1 / (2 * alpha))
+relative_distance = (z * ureg.meter / heating).m_as("dimensionless")
+reference = (1 + 2 * alpha * relative_distance / (1 - alpha)) ** (-1 / (2 * alpha))
 error = np.abs(profile.radius - reference)
 np.testing.assert_allclose(profile.radius, reference, rtol=1e-6, atol=1e-8)
 print(f"Maximum absolute radius error: {error.max():.3g}")

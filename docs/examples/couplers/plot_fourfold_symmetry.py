@@ -15,9 +15,9 @@ wavelength = 1550 * ureg.nanometer
 cladding = TransverseStructure()
 cladding.add_structure(
     structure_type=StructureType.CIRCULAR, number_of_fibers=4,
-    fusion_degree=0.5, fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
+    fusion_degree=0.5, fiber_radius=62.5 * ureg.micrometer,
 )
-cladding.refractive_index = material("SiO2").compute_refractive_index(wavelength.m_as("meter"))
+cladding.refractive_index = material("SiO2").compute_refractive_index(wavelength)
 section = CrossSection(cladding=cladding, x_bounds=DomainAlignment.LEFT, y_bounds=DomainAlignment.BOTTOM)
 for core in range(4):
     section.add_fiber(name="DCF1300S_33", core=core, clad_refractive_index=cladding.refractive_index)

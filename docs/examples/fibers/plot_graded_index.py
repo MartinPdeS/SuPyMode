@@ -16,9 +16,9 @@ from SuPyMode import ModeSolver, Boundaries, BoundaryValue, CrossSection
 from SuPyMode.cross_section import GenericFiber, GradedIndex
 
 fiber = GenericFiber()
-fiber.create_and_add_new_structure(name="cladding", refractive_index=1.445, radius=62.5e-6)
+fiber.create_and_add_new_structure(name="cladding", refractive_index=1.445, radius=62.5 * ureg.micrometer)
 gradient = GradedIndex(inside=1.448, outside=1.445)
-fiber.create_and_add_new_structure(name="core", refractive_index=gradient, radius=8e-6)
+fiber.create_and_add_new_structure(name="core", refractive_index=gradient, radius=8 * ureg.micrometer)
 bounds = numpy.array([-70, 0]) * ureg.micrometer
 solver = ModeSolver(
     cross_section=CrossSection(fibers=[fiber], x_bounds=bounds, y_bounds=bounds),

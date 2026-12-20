@@ -18,8 +18,8 @@ from SuPyMode.cross_section import GenericFiber
 from SuPyMode.grid import FiniteDifference
 
 radius = 4.5 * ureg.micrometer
-fiber = GenericFiber(position=(0.0, 0.0))
-fiber.create_and_add_new_structure(name="core", radius=radius.m_as("meter"), refractive_index=1.453)
+fiber = GenericFiber()
+fiber.create_and_add_new_structure(name="core", radius=radius, refractive_index=1.453)
 bounds = np.array([-16, 16]) * ureg.micrometer
 section = CrossSection(fibers=[fiber], background_index=1.444, x_bounds=bounds, y_bounds=bounds)
 

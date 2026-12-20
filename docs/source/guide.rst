@@ -354,7 +354,7 @@ and returns to one. The solved interval above extends down to 0.97.
 
 .. code-block:: python
 
-    device = bundle.pull(heating_length=1e-3, stretching_length=40e-6)
+    device = bundle.pull(heating_length=1 * ureg.millimeter, stretching_length=40 * ureg.micrometer)
     result = modes.propagate(taper=device, launch=modes[0])
     print(device.breaks * 1e3)   # Axial segment boundaries in mm
     print(result.total_power[-1])

@@ -5,13 +5,13 @@ from dataclasses import field
 import numpy
 from FiberFusing import BackGround, DomainAlignment, Geometry
 from FiberFusing.fiber import FiberLoader
-from FiberFusing.fiber.generic_fiber import GenericFiber
+from FiberFusing.fiber.generic_fiber import GenericFiber as FiberGeometry
 from FiberFusing.graded_index import GradedIndex
-from FiberFusing.profile import Profile as TransverseStructure
-from FiberFusing.profile import StructureType
+from FiberFusing.profile import Profile, StructureType
 from pydantic import ConfigDict, model_validator
 from pydantic.dataclasses import dataclass
 from pydantic_core import ArgsKwargs
+from SuPyMode._geometry import GenericFiber, TransverseStructure
 from SuPyMode.units import Finite, Length, NoUnit, Positive, Quantity, Scalar, unit_validator, ureg, validate_annotation, validate_quantity
 
 __all__ = ["CrossSection", "DomainAlignment", "GenericFiber", "GradedIndex", "StructureType", "TransverseStructure"]
@@ -44,9 +44,9 @@ class CrossSection:
         Random geometry and index perturbation amplitudes.
     """
 
-    fibers: list[GenericFiber] = field(default_factory=list)
-    cladding: TransverseStructure | None = None
-    capillary: TransverseStructure | None = None
+    fibers: list[FiberGeometry] = field(default_factory=list)
+    cladding: Profile | None = None
+    capillary: Profile | None = None
     background_index: float = 1.0
     x_bounds: DomainAlignment | Quantity = DomainAlignment.CENTERING
     y_bounds: DomainAlignment | Quantity = DomainAlignment.CENTERING
@@ -109,7 +109,7 @@ class CrossSection:
             structure_type=structure_type,
             number_of_fibers=number_of_fibers,
             fusion_degree=fusion_degree,
-            fiber_radius=fiber_radius.m_as("meter"),
+            fiber_radius=fiber_radius,
         )
         structure.refractive_index = refractive_index
         self.cladding = structure
@@ -131,7 +131,7 @@ class CrossSection:
             Refractive index of the capillary region.
         """
         structure = TransverseStructure()
-        structure.add_center_fiber(fiber_radius=radius.m_as("meter"))
+        structure.add_center_fiber(fiber_radius=radius)
         structure.refractive_index = refractive_index
         self.capillary = structure
 

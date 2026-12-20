@@ -15,14 +15,14 @@ wavelength = 1550 * ureg.nanometer
 cladding = TransverseStructure()
 cladding.add_structure(
     structure_type=StructureType.CIRCULAR, number_of_fibers=3,
-    fusion_degree=0.3, fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
+    fusion_degree=0.3, fiber_radius=62.5 * ureg.micrometer,
 )
-cladding.refractive_index = material("SiO2").compute_refractive_index(wavelength.m_as("meter"))
+cladding.refractive_index = material("SiO2").compute_refractive_index(wavelength)
 
 custom = GenericFiber(position=cladding.cores[0])
-custom.create_and_add_new_structure(name="outer-clad", radius=62.5e-6, refractive_index=cladding.refractive_index)
-custom.create_and_add_new_structure(name="inner-clad", radius=20e-6, NA=0.13)
-custom.create_and_add_new_structure(name="core", radius=4.6e-6, NA=0.13)
+custom.create_and_add_new_structure(name="outer-clad", radius=62.5 * ureg.micrometer, refractive_index=cladding.refractive_index)
+custom.create_and_add_new_structure(name="inner-clad", radius=20 * ureg.micrometer, NA=0.13)
+custom.create_and_add_new_structure(name="core", radius=4.6 * ureg.micrometer, NA=0.13)
 section = CrossSection(cladding=cladding, fibers=[custom])
 profiles = ("DCF1300S_42", "DCF1300S_33")
 for core, name in enumerate(profiles, start=1):

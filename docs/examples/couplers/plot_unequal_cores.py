@@ -14,14 +14,14 @@ wavelength = 1550 * ureg.nanometer
 cladding = TransverseStructure()
 cladding.add_structure(
     structure_type=StructureType.CIRCULAR, number_of_fibers=2,
-    fusion_degree=0.9, fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
+    fusion_degree=0.9, fiber_radius=62.5 * ureg.micrometer,
 )
 cladding.refractive_index = 1.4444
 
 fibers = []
 for center, radius, index in zip(cladding.cores, (4.2, 6.2), (1.448, 1.446), strict=True):
     fiber = GenericFiber(position=center)
-    fiber.create_and_add_new_structure(name="core", radius=(radius * ureg.micrometer).m_as("meter"), refractive_index=index)
+    fiber.create_and_add_new_structure(name="core", radius=radius * ureg.micrometer, refractive_index=index)
     fibers.append(fiber)
 section = CrossSection(cladding=cladding, fibers=fibers)
 
