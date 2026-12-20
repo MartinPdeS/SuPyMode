@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:07.833** total execution time for 3 files **from gallery/propagation**:
+**00:08.175** total execution time for 3 files **from gallery/propagation**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_propagation_plot_local_mode_theory.py` (``plot_local_mode_theory.py``)
-     - 00:03.338
+     - 00:03.822
      - 0.0
    * - :ref:`sphx_glr_gallery_propagation_plot_propagation.py` (``plot_propagation.py``)
-     - 00:02.442
+     - 00:02.236
      - 0.0
    * - :ref:`sphx_glr_gallery_propagation_plot_mode_animation.py` (``plot_mode_animation.py``)
-     - 00:02.052
+     - 00:02.118
      - 0.0

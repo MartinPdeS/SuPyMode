@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:27.249** total execution time for 7 files **from gallery/couplers**:
+**00:27.483** total execution time for 7 files **from gallery/couplers**:
 
 .. container::
 
@@ -33,23 +33,23 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_couplers_plot_seven_fibers.py` (``plot_seven_fibers.py``)
-     - 00:05.453
+     - 00:05.496
      - 0.0
    * - :ref:`sphx_glr_gallery_couplers_plot_fourfold_symmetry.py` (``plot_fourfold_symmetry.py``)
-     - 00:04.751
+     - 00:04.831
      - 0.0
    * - :ref:`sphx_glr_gallery_couplers_plot_detuned_core.py` (``plot_detuned_core.py``)
-     - 00:04.164
+     - 00:04.259
      - 0.0
    * - :ref:`sphx_glr_gallery_couplers_plot_capillary.py` (``plot_capillary.py``)
-     - 00:03.877
+     - 00:03.894
      - 0.0
    * - :ref:`sphx_glr_gallery_couplers_plot_linear_array.py` (``plot_linear_array.py``)
-     - 00:03.450
+     - 00:03.582
      - 0.0
    * - :ref:`sphx_glr_gallery_couplers_plot_custom_core.py` (``plot_custom_core.py``)
-     - 00:03.055
+     - 00:03.098
      - 0.0
    * - :ref:`sphx_glr_gallery_couplers_plot_unequal_cores.py` (``plot_unequal_cores.py``)
-     - 00:02.499
+     - 00:02.322
      - 0.0

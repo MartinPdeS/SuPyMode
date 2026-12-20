@@ -19,7 +19,7 @@ Launch modes into a taper, follow power exchange and animate the coherent field 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Follow a four-mode calculation at 1550 nm from transverse fields to propagated power. Two tapers reach the same final radius over different lengths, so both can reuse one transverse mode solve.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Stretch two tapers by different lengths while keeping the final radius fixed. Both devices can reuse the same four local modes.">
 
 .. only:: html
 

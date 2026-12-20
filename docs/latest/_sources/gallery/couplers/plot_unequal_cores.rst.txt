@@ -23,54 +23,33 @@ Two cores with unequal radii
 
 Set the radii and indices independently. Inspect both cores in the full cross-section before comparing their fields.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-55
+.. GENERATED FROM PYTHON SOURCE LINES 9-34
 
 .. code-block:: Python
 
-    import matplotlib.pyplot as plt
-    from SuPyMode.grid import FiniteDifference
-    from SuPyMode import CrossSection, ModeSolver, ureg
-    from SuPyMode import TransverseStructure, Boundaries, DomainAlignment, StructureType
+    from SuPyMode import Boundaries, CrossSection, ModeSolver, StructureType, TransverseStructure, ureg
     from SuPyMode.cross_section import GenericFiber
+    from SuPyMode.grid import FiniteDifference
 
     wavelength = 1550 * ureg.nanometer
-
-    clad_structure = TransverseStructure()
-
-    clad_structure.add_structure(
-        structure_type=StructureType.CIRCULAR,
-        number_of_fibers=2,
-        fusion_degree=0.9,
-        fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
+    cladding = TransverseStructure()
+    cladding.add_structure(
+        structure_type=StructureType.CIRCULAR, number_of_fibers=2,
+        fusion_degree=0.9, fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
     )
+    cladding.refractive_index = 1.4444
 
-    clad_structure.refractive_index = 1.4444
+    fibers = []
+    for center, radius, index in zip(cladding.cores, (4.2, 6.2), (1.448, 1.446), strict=True):
+        fiber = GenericFiber(position=center)
+        fiber.create_and_add_new_structure(name="core", radius=(radius * ureg.micrometer).m_as("meter"), refractive_index=index)
+        fibers.append(fiber)
+    section = CrossSection(cladding=cladding, fibers=fibers)
 
-    fiber_0 = GenericFiber(position=clad_structure.cores[0])
-
-    fiber_0.create_and_add_new_structure(
-        name="core", refractive_index=1.4480, radius=(4.2 * ureg.micrometer).m_as("meter")
-    )
-
-    fiber_1 = GenericFiber(position=clad_structure.cores[1])
-
-    fiber_1.create_and_add_new_structure(
-        name="core", refractive_index=1.4460, radius=(6.2 * ureg.micrometer).m_as("meter")
-    )
-
-    cross_section = CrossSection(
-        fibers=[fiber_0, fiber_1], cladding=clad_structure,
-        x_bounds=DomainAlignment.CENTERING, y_bounds=DomainAlignment.CENTERING,
-    )
     solver = ModeSolver(
-        cross_section=cross_section, wavelength=wavelength, grid=FiniteDifference(resolution=80),
-        boundaries=[Boundaries()],
-        # A short illustrative sweep. Refine both grids before using coupling values.
-        slice_algorithm="adaptive",
-        n_slices=5,
-        adaptive_max_slices=25,
-        inverse_taper_ratio_end=0.97,
-        n_modes=2, n_extra_candidates=3,
+        cross_section=section, wavelength=wavelength, boundaries=[Boundaries()],
+        grid=FiniteDifference(resolution=80), n_modes=2, n_extra_candidates=3,
+        inverse_taper_ratio_end=0.97, n_slices=5, adaptive_max_slices=25, auto_label=False,
     )
 
 
@@ -80,69 +59,39 @@ Set the radii and indices independently. Inspect both cores in the full cross-se
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-61
+.. GENERATED FROM PYTHON SOURCE LINES 35-36
 
-Inspect the rasterized index
-----------------------------
-Check the core locations and the clearance to the outer boundary.
-The array uses (y, x) order. The second panel masks air so the
-smaller index differences within the glass are visible.
+Inspect the sampled index on the solved domain.
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-74
+.. GENERATED FROM PYTHON SOURCE LINES 36-38
 
 .. code-block:: Python
 
-    mesh = solver.build_grid()
-    x = mesh.x * 1e6
-    y = mesh.y * 1e6
-    glass = mesh.refractive_index > 1.4
-    figure, axes = plt.subplots(1, 2, figsize=(9, 4), layout="constrained")
-    for axis, title, lower in zip(axes, ("Full index range", "Glass detail"),
-                                  (mesh.refractive_index.min(), mesh.refractive_index[glass].min()), strict=True):
-        colors = plt.get_cmap("viridis").with_extremes(under="#edf1f5")
-        image = axis.pcolormesh(x, y, mesh.refractive_index, cmap=colors, vmin=lower, shading="nearest")
-        axis.set(title=title, aspect="equal", xlabel="x (µm)", ylabel="y (µm)")
-        figure.colorbar(image, ax=axis, label="Refractive index", shrink=0.76)
-    plt.show()
+    solver.build_grid().plot(show_grid=False)
 
 
 
 
 .. image-sg:: /gallery/couplers/images/sphx_glr_plot_unequal_cores_001.png
-   :alt: Full index range, Glass detail
+   :alt: plot unequal cores
    :srcset: /gallery/couplers/images/sphx_glr_plot_unequal_cores_001.png
    :class: sphx-glr-single-img
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <Figure size 500x500 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 75-76
-
-Solve the local modes
-
-.. GENERATED FROM PYTHON SOURCE LINES 76-78
+.. GENERATED FROM PYTHON SOURCE LINES 39-43
 
 .. code-block:: Python
 
     modes = solver.solve()
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 79-81
-
-Inspect the first and last slices of this short taper. Check mode
-continuity before interpreting an apparent change in field shape.
-
-.. GENERATED FROM PYTHON SOURCE LINES 81-84
-
-.. code-block:: Python
-
     print("Weak mode matches", len(modes.weak_mode_matches))
     modes.plot_field(slice_list=[0, -1])
 
@@ -150,7 +99,7 @@ continuity before interpreting an apparent change in field shape.
 
 
 .. image-sg:: /gallery/couplers/images/sphx_glr_plot_unequal_cores_002.png
-   :alt: $LP01$ slice: 0  itr: 1.000, $LP11_a$ slice: 0  itr: 1.000, $LP01$ slice: -1  itr: 0.970, $LP11_a$ slice: -1  itr: 0.970
+   :alt: $mode_0$ slice: 0  itr: 1.000, $mode_1$ slice: 0  itr: 1.000, $mode_0$ slice: -1  itr: 0.970, $mode_1$ slice: -1  itr: 0.970
    :srcset: /gallery/couplers/images/sphx_glr_plot_unequal_cores_002.png
    :class: sphx-glr-single-img
 
@@ -165,12 +114,12 @@ continuity before interpreting an apparent change in field shape.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 85-87
+.. GENERATED FROM PYTHON SOURCE LINES 44-46
 
 The modes share the same boundary conditions. Inspect the coupling
 as their separation and physical radii decrease together.
 
-.. GENERATED FROM PYTHON SOURCE LINES 87-89
+.. GENERATED FROM PYTHON SOURCE LINES 46-48
 
 .. code-block:: Python
 
@@ -194,11 +143,11 @@ as their separation and physical radii decrease together.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 90-91
+.. GENERATED FROM PYTHON SOURCE LINES 49-50
 
 Compare the coupling to the propagation-constant gap.
 
-.. GENERATED FROM PYTHON SOURCE LINES 91-92
+.. GENERATED FROM PYTHON SOURCE LINES 50-51
 
 .. code-block:: Python
 
@@ -224,7 +173,7 @@ Compare the coupling to the propagation-constant gap.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.499 seconds)
+   **Total running time of the script:** (0 minutes 2.322 seconds)
 
 
 .. _sphx_glr_download_gallery_couplers_plot_unequal_cores.py:

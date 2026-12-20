@@ -23,126 +23,36 @@ A linear array of four dissimilar fibers
 
 Place four double-clad fibers in a row. Reflection across the horizontal axis lets us solve the upper half.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-19
+.. GENERATED FROM PYTHON SOURCE LINES 9-37
 
 .. code-block:: Python
 
-    import matplotlib.pyplot as plt
-    from SuPyMode.grid import FiniteDifference
-    from SuPyMode import ureg
-    from SuPyMode import ModeSolver, Boundaries, BoundaryValue, DomainAlignment, TransverseStructure, StructureType, CrossSection
-    from FiberFusing.fiber import FiberLoader
     from PyOptik import material
+    from SuPyMode import Boundaries, CrossSection, ModeSolver, StructureType, TransverseStructure, ureg
+    from SuPyMode import BoundaryValue, DomainAlignment
+    from SuPyMode.grid import FiniteDifference
 
-    fiber_loader = FiberLoader()
     wavelength = 1550 * ureg.nanometer
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 20-21
-
-Set the material indices and dimensions
-
-.. GENERATED FROM PYTHON SOURCE LINES 21-59
-
-.. code-block:: Python
-
-    clad_refractive_index = material("SiO2").compute_refractive_index(
-        wavelength.m_as("meter")
-    )  # Refractive index of silica at the specified wavelength
-
-    clad_structure = TransverseStructure()
-
-    clad_structure.add_structure(
-        structure_type=StructureType.LINEAR,
-        number_of_fibers=4,
-        fusion_degree=0.3,
-        fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
+    cladding = TransverseStructure()
+    cladding.add_structure(
+        structure_type=StructureType.LINEAR, number_of_fibers=4,
+        fusion_degree=0.3, fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
     )
-
-    clad_structure.refractive_index = clad_refractive_index
-
-    fiber_list = [
-        fiber_loader.load_fiber(
-            "DCF1300S_42",
-            clad_refractive_index=clad_refractive_index,
-            position=clad_structure.cores[0],
-        ),
-        fiber_loader.load_fiber(
-            "DCF1300S_33",
-            clad_refractive_index=clad_refractive_index,
-            position=clad_structure.cores[1],
-        ),
-        fiber_loader.load_fiber(
-            "DCF1300S_26",
-            clad_refractive_index=clad_refractive_index,
-            position=clad_structure.cores[2],
-        ),
-        fiber_loader.load_fiber(
-            "DCF1300S_20",
-            clad_refractive_index=clad_refractive_index,
-            position=clad_structure.cores[3],
-        ),
-    ]
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 60-61
-
-Choose boundary conditions
-
-.. GENERATED FROM PYTHON SOURCE LINES 61-66
-
-.. code-block:: Python
+    cladding.refractive_index = material("SiO2").compute_refractive_index(wavelength.m_as("meter"))
+    section = CrossSection(cladding=cladding, y_bounds=DomainAlignment.TOP)
+    profiles = ("DCF1300S_42", "DCF1300S_33", "DCF1300S_26", "DCF1300S_20")
+    for core, name in enumerate(profiles):
+        section.add_fiber(name=name, core=core, clad_refractive_index=cladding.refractive_index)
 
     boundaries = [
         Boundaries(bottom=BoundaryValue.SYMMETRIC),
         Boundaries(bottom=BoundaryValue.ANTI_SYMMETRIC),
     ]
 
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 67-68
-
-Configure the finite-difference grid
-
-.. GENERATED FROM PYTHON SOURCE LINES 68-88
-
-.. code-block:: Python
-
     solver = ModeSolver(
-        cross_section=CrossSection(
-            fibers=fiber_list,
-            cladding=clad_structure,
-            x_bounds=DomainAlignment.CENTERING,
-            y_bounds=DomainAlignment.TOP,
-        ),
-        wavelength=wavelength,
-        grid=FiniteDifference(resolution=80),
-        boundaries=boundaries,
-        # A short illustrative sweep. Refine both grids before using coupling values.
-        slice_algorithm="adaptive",
-        n_slices=5,
-        adaptive_max_slices=25,
-        inverse_taper_ratio_end=0.97,
-        n_modes=2,
-        n_extra_candidates=6,
-        auto_label=False,
+        cross_section=section, wavelength=wavelength, boundaries=boundaries,
+        grid=FiniteDifference(resolution=80), n_modes=2, n_extra_candidates=6,
+        inverse_taper_ratio_end=0.97, n_slices=5, adaptive_max_slices=25, auto_label=False,
     )
 
 
@@ -152,69 +62,39 @@ Configure the finite-difference grid
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 89-94
+.. GENERATED FROM PYTHON SOURCE LINES 38-39
 
-Inspect the rasterized index
-----------------------------
-The raster covers the symmetry domain. Reflected fields can extend beyond it.
-The array uses (y, x) order. The second panel masks air so the
-smaller index differences within the glass are visible.
+Inspect the sampled index on the solved domain.
 
-.. GENERATED FROM PYTHON SOURCE LINES 94-107
+.. GENERATED FROM PYTHON SOURCE LINES 39-41
 
 .. code-block:: Python
 
-    mesh = solver.build_grid()
-    x = mesh.x * 1e6
-    y = mesh.y * 1e6
-    glass = mesh.refractive_index > 1.4
-    figure, axes = plt.subplots(1, 2, figsize=(9, 4), layout="constrained")
-    for axis, title, lower in zip(axes, ("Full index range", "Glass detail"),
-                                  (mesh.refractive_index.min(), mesh.refractive_index[glass].min()), strict=True):
-        colors = plt.get_cmap("viridis").with_extremes(under="#edf1f5")
-        image = axis.pcolormesh(x, y, mesh.refractive_index, cmap=colors, vmin=lower, shading="nearest")
-        axis.set(title=title, aspect="equal", xlabel="x (µm)", ylabel="y (µm)")
-        figure.colorbar(image, ax=axis, label="Refractive index", shrink=0.76)
-    plt.show()
+    solver.build_grid().plot(show_grid=False)
 
 
 
 
 .. image-sg:: /gallery/couplers/images/sphx_glr_plot_linear_array_001.png
-   :alt: Full index range, Glass detail
+   :alt: plot linear array
    :srcset: /gallery/couplers/images/sphx_glr_plot_linear_array_001.png
    :class: sphx-glr-single-img
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+
+    <Figure size 500x500 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 108-109
-
-Solve the local modes
-
-.. GENERATED FROM PYTHON SOURCE LINES 109-111
+.. GENERATED FROM PYTHON SOURCE LINES 42-46
 
 .. code-block:: Python
 
     modes = solver.solve()
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 112-114
-
-Inspect the first and last slices of this short taper. Check mode
-continuity before interpreting an apparent change in field shape.
-
-.. GENERATED FROM PYTHON SOURCE LINES 114-117
-
-.. code-block:: Python
-
     print("Weak mode matches", len(modes.weak_mode_matches))
     modes.plot_field(slice_list=[0, -1])
 
@@ -237,11 +117,11 @@ continuity before interpreting an apparent change in field shape.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 118-119
+.. GENERATED FROM PYTHON SOURCE LINES 47-48
 
 Compare the tracked propagation constants through their effective indices.
 
-.. GENERATED FROM PYTHON SOURCE LINES 119-120
+.. GENERATED FROM PYTHON SOURCE LINES 48-49
 
 .. code-block:: Python
 
@@ -267,7 +147,7 @@ Compare the tracked propagation constants through their effective indices.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.450 seconds)
+   **Total running time of the script:** (0 minutes 3.582 seconds)
 
 
 .. _sphx_glr_download_gallery_couplers_plot_linear_array.py:
