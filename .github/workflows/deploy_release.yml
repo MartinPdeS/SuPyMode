@@ -23,6 +23,11 @@ jobs:
       pypi_python_version: "3.11"
       pypi_build_linux: true
       pypi_build_macos: true
+      # Use Apple Clang and system libc++ so importing PyFiberModes does
+      # not load two separately bundled copies of GNU libstdc++.
+      pypi_macos_install_gcc: false
+      pypi_macos_install_fortran: false
+      pypi_brew_package: libomp
       pypi_build_windows: true
       pypi_mingw_package: |
         mingw-w64-x86_64-toolchain
