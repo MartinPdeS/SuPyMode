@@ -16,7 +16,7 @@ sdist.exclude = [
 
 [project]
 name = "SuPyMode"
-version = "4.0.3"
+version = "4.0.4"
 description = "A package for light propagation in fiber optics."
 license = {file = "LICENSE"}
 readme = "README.rst"
