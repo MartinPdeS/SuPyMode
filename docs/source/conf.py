@@ -29,6 +29,8 @@ globals().update(
         gallery_default_thumb=str(docs_source / "_static" / "gallery-default.png"),
         gallery_options={
             "image_scrapers": ("matplotlib", "pyvista"),
+            # The scraper already renders figures. Keep other outputs, including interactive HTML.
+            "ignore_repr_types": r"\bmatplotlib\.figure\.Figure\b",
             "abort_on_example_error": True,
             "remove_config_comments": True,
         },

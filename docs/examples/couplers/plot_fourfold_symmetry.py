@@ -34,8 +34,8 @@ solver = ModeSolver(
 )
 
 # %%
-# Inspect the sampled index on the solved domain.
-solver.build_grid().plot(show_grid=False)
+# The Cartesian grid covers one quadrant of the ring.
+solver.build_grid().plot(show_grid=True)
 
 # %%
 modes = solver.solve()

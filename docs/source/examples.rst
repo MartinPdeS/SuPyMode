@@ -5,6 +5,10 @@ Examples
 :doc:`solve two supermodes </gallery/workflow/plot_two_core_taper>` and
 :doc:`animate propagation </gallery/propagation/plot_mode_animation>`.
 
+**Explore FEM meshes** — :doc:`Fit a ring </gallery/couplers/plot_fitted_ring>`,
+:doc:`compare unequal cores </gallery/couplers/plot_unequal_cores>` and
+:doc:`inspect a capillary before propagation </gallery/propagation/plot_propagation>`.
+
 .. figure:: ../images/bundle-grids.png
    :alt: Cartesian samples and fitted triangle edges at the same SMF28 core.
    :width: 760px
@@ -32,7 +36,7 @@ Examples
       :link: /gallery/couplers/index
       :link-type: doc
 
-      Build circular and linear arrays. Inspect the core positions and cladding before interpreting the supermodes.
+      Compare fitted triangles, locally refined grids and symmetry-reduced Cartesian grids in fused arrays.
 
    .. grid-item-card:: Taper profiles
       :link: /gallery/alpha_profile/index
