@@ -147,7 +147,7 @@ scale above includes air and can hide the small variation in the core.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.457 seconds)
+   **Total running time of the script:** (0 minutes 1.527 seconds)
 
 
 .. _sphx_glr_download_gallery_fibers_plot_graded_index.py:

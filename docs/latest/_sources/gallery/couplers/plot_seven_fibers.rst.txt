@@ -104,7 +104,7 @@ Inspect the sampled index on the solved domain.
 
  .. code-block:: none
 
-    Weak mode matches 0
+    Weak mode matches 3
 
     <Figure size 1200x600 with 8 Axes>
 
@@ -113,7 +113,7 @@ Inspect the sampled index on the solved domain.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.271 seconds)
+   **Total running time of the script:** (0 minutes 5.516 seconds)
 
 
 .. _sphx_glr_download_gallery_couplers_plot_seven_fibers.py:

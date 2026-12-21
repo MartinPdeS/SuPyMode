@@ -78,7 +78,7 @@ in a propagation calculation.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.065 seconds)
+   **Total running time of the script:** (0 minutes 0.070 seconds)
 
 
 .. _sphx_glr_download_gallery_alpha_profile_plot_profile_sampling.py:
