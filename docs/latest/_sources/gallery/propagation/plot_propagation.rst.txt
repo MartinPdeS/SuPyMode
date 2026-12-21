@@ -49,11 +49,11 @@ Propagate a unit launch in a three-mode basis and follow the fraction of power i
     cladding = TransverseStructure()
     cladding.add_structure(
         structure_type=StructureType.CIRCULAR, number_of_fibers=3,
-        fusion_degree=0.3, fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
+        fusion_degree=0.3, fiber_radius=62.5 * ureg.micrometer,
     )
     cladding.refractive_index = 1.4444
     capillary = TransverseStructure()
-    capillary.add_center_fiber(fiber_radius=(150 * ureg.micrometer).m_as("meter"))
+    capillary.add_center_fiber(fiber_radius=150 * ureg.micrometer)
     capillary.refractive_index = cladding.refractive_index - 0.015
     section = CrossSection(cladding=cladding, capillary=capillary)
     profiles = ("DCF1300S_20", "DCF1300S_26", "DCF1300S_33")
@@ -138,7 +138,7 @@ Inspect the sampled index on the solved domain.
 
  .. code-block:: none
 
-    Largest power drift 1.396660564978447e-12
+    Largest power drift 1.3959944311636718e-12
 
 
 
@@ -146,7 +146,7 @@ Inspect the sampled index on the solved domain.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.236 seconds)
+   **Total running time of the script:** (0 minutes 2.111 seconds)
 
 
 .. _sphx_glr_download_gallery_propagation_plot_propagation.py:

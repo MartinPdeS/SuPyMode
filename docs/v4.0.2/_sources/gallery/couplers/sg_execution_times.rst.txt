@@ -1,0 +1,55 @@
+
+:orphan:
+
+.. _sphx_glr_gallery_couplers_sg_execution_times:
+
+
+Computation times
+=================
+**00:25.915** total execution time for 7 files **from gallery/couplers**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_gallery_couplers_plot_seven_fibers.py` (``plot_seven_fibers.py``)
+     - 00:05.271
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_fourfold_symmetry.py` (``plot_fourfold_symmetry.py``)
+     - 00:04.587
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_detuned_core.py` (``plot_detuned_core.py``)
+     - 00:03.939
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_capillary.py` (``plot_capillary.py``)
+     - 00:03.723
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_linear_array.py` (``plot_linear_array.py``)
+     - 00:03.295
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_custom_core.py` (``plot_custom_core.py``)
+     - 00:02.882
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_unequal_cores.py` (``plot_unequal_cores.py``)
+     - 00:02.218
+     - 0.0

@@ -42,8 +42,8 @@ this 32 µm window is a computational boundary inside the cladding.
     from SuPyMode.grid import FiniteDifference
 
     radius = 4.5 * ureg.micrometer
-    fiber = GenericFiber(position=(0.0, 0.0))
-    fiber.create_and_add_new_structure(name="core", radius=radius.m_as("meter"), refractive_index=1.453)
+    fiber = GenericFiber()
+    fiber.create_and_add_new_structure(name="core", radius=radius, refractive_index=1.453)
     bounds = np.array([-16, 16]) * ureg.micrometer
     section = CrossSection(fibers=[fiber], background_index=1.444, x_bounds=bounds, y_bounds=bounds)
 
@@ -101,7 +101,7 @@ circle alone cannot establish accuracy. Next, check the change in
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.311 seconds)
+   **Total running time of the script:** (0 minutes 0.294 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_rasterization.py:

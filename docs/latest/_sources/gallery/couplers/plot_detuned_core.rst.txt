@@ -35,9 +35,9 @@ Replace one of four identical DCF1300S_33 fibers with DCF1300S_26. Solve the ful
     cladding = TransverseStructure()
     cladding.add_structure(
         structure_type=StructureType.CIRCULAR, number_of_fibers=4,
-        fusion_degree=0.3, fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
+        fusion_degree=0.3, fiber_radius=62.5 * ureg.micrometer,
     )
-    cladding.refractive_index = material("SiO2").compute_refractive_index(wavelength.m_as("meter"))
+    cladding.refractive_index = material("SiO2").compute_refractive_index(wavelength)
     section = CrossSection(cladding=cladding)
     profiles = ("DCF1300S_33", "DCF1300S_33", "DCF1300S_26", "DCF1300S_33")
     for core, name in enumerate(profiles):
@@ -141,7 +141,7 @@ Compare the tracked propagation constants through their effective indices.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.259 seconds)
+   **Total running time of the script:** (0 minutes 3.939 seconds)
 
 
 .. _sphx_glr_download_gallery_couplers_plot_detuned_core.py:

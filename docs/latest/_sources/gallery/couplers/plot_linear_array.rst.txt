@@ -36,9 +36,9 @@ Place four double-clad fibers in a row. Reflection across the horizontal axis le
     cladding = TransverseStructure()
     cladding.add_structure(
         structure_type=StructureType.LINEAR, number_of_fibers=4,
-        fusion_degree=0.3, fiber_radius=(62.5 * ureg.micrometer).m_as("meter"),
+        fusion_degree=0.3, fiber_radius=62.5 * ureg.micrometer,
     )
-    cladding.refractive_index = material("SiO2").compute_refractive_index(wavelength.m_as("meter"))
+    cladding.refractive_index = material("SiO2").compute_refractive_index(wavelength)
     section = CrossSection(cladding=cladding, y_bounds=DomainAlignment.TOP)
     profiles = ("DCF1300S_42", "DCF1300S_33", "DCF1300S_26", "DCF1300S_20")
     for core, name in enumerate(profiles):
@@ -147,7 +147,7 @@ Compare the tracked propagation constants through their effective indices.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.582 seconds)
+   **Total running time of the script:** (0 minutes 3.295 seconds)
 
 
 .. _sphx_glr_download_gallery_couplers_plot_linear_array.py:

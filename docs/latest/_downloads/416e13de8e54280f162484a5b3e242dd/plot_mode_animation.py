@@ -19,8 +19,8 @@ from SuPyMode.cross_section import GenericFiber
 
 fibers = []
 for center in (-7, 7):
-    fiber = GenericFiber(position=(center * 1e-6, 0.0))
-    fiber.create_and_add_new_structure(name="core", radius=4.5e-6, refractive_index=1.453)
+    fiber = GenericFiber(position=np.array([center, 0]) * ureg.micrometer)
+    fiber.create_and_add_new_structure(name="core", radius=4.5 * ureg.micrometer, refractive_index=1.453)
     fibers.append(fiber)
 
 bounds = np.array([-20, 20]) * ureg.micrometer

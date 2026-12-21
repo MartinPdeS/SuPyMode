@@ -13,7 +13,7 @@ from SuPyMode.grid import FiniteDifference
 wavelength = 1550 * ureg.nanometer
 fiber_name = "SMF28"
 section = CrossSection(x_bounds=DomainAlignment.LEFT, y_bounds=DomainAlignment.BOTTOM)
-section.add_fiber(name=fiber_name, clad_refractive_index=material("SiO2").compute_refractive_index(wavelength.m_as("meter")))
+section.add_fiber(name=fiber_name, clad_refractive_index=material("SiO2").compute_refractive_index(wavelength))
 boundaries = [
     Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.SYMMETRIC),
     Boundaries(right=BoundaryValue.SYMMETRIC, top=BoundaryValue.ANTI_SYMMETRIC),

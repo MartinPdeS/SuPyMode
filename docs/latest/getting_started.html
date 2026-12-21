@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting started &#8212; SuPyMode 4.0.1 documentation</title>
+    <title>Getting started &#8212; SuPyMode 4.0.2 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=be213932"></script>
+    <script src="_static/documentation_options.js?v=9e90a3d9"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="4.0.1" />
+  <meta name="docsearch:version" content="4.0.2" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -654,6 +654,19 @@ Wavelengths, coordinate vectors, grid spacings, taper radii, segment lengths,
 and propagation distances and step sizes require length quantities. Cladding
 rotations require angle quantities. Specify the initial radius when creating a
 taper profile.</p>
+<p>Pass Pint quantities directly when defining the geometry. A position or
+shift accepts a two-element length vector or a pair of lengths in different
+units. The geometry converts coordinates to metres and rotations to degrees
+when calling FiberFusing.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransverseStructure</span><span class="p">,</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.cross_section</span><span class="w"> </span><span class="kn">import</span> <span class="n">GenericFiber</span>
+
+<span class="n">capillary</span> <span class="o">=</span> <span class="n">TransverseStructure</span><span class="p">()</span>
+<span class="n">capillary</span><span class="o">.</span><span class="n">add_center_fiber</span><span class="p">(</span><span class="n">fiber_radius</span><span class="o">=</span><span class="mi">150</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">)</span>
+<span class="n">fiber</span> <span class="o">=</span> <span class="n">GenericFiber</span><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span> <span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">))</span>
+<span class="n">fiber</span><span class="o">.</span><span class="n">create_and_add_new_structure</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"core"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">4.5</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span> <span class="n">refractive_index</span><span class="o">=</span><span class="mf">1.453</span><span class="p">)</span>
+</pre></div>
+</div>
 <p>TypedUnit validates inputs before conversion. Native model data, taper arrays,
 and numerical outputs retain their existing SI conventions. Supplied quantity
 objects and their display units are preserved; the conversion happens at the

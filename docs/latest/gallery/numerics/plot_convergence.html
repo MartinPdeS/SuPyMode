@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Does the mode splitting converge? &#8212; SuPyMode 4.0.1 documentation</title>
+    <title>Does the mode splitting converge? &#8212; SuPyMode 4.0.2 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=be213932"></script>
+    <script src="../../_static/documentation_options.js?v=9e90a3d9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="4.0.1" />
+  <meta name="docsearch:version" content="4.0.2" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -637,8 +637,8 @@ changes appreciably. Test both observables over a short taper.</p>
 </span><span class="w">
 </span><span class="n">fibers</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
 </span><span class="k">for</span> <span class="n">center</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>    <span class="n">fiber</span> <span class="o">=</span> <span class="n">GenericFiber</span><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="n">center</span> <span class="o">*</span> <span class="mf">1e-6</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span><span class="p">)</span><span class="w">
-</span>    <span class="n">fiber</span><span class="o">.</span><span class="n">create_and_add_new_structure</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">core</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">4.5e-6</span><span class="p">,</span> <span class="n">refractive_index</span><span class="o">=</span><span class="mf">1.453</span><span class="p">)</span><span class="w">
+</span>    <span class="n">fiber</span> <span class="o">=</span> <span class="n">GenericFiber</span><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="n">center</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">)</span><span class="w">
+</span>    <span class="n">fiber</span><span class="o">.</span><span class="n">create_and_add_new_structure</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">core</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">4.5</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span> <span class="n">refractive_index</span><span class="o">=</span><span class="mf">1.453</span><span class="p">)</span><span class="w">
 </span>    <span class="n">fibers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fiber</span><span class="p">)</span><span class="w">
 </span><span class="n">bounds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="p">[</span><span class="o">-</span><span class="mi">24</span><span class="p">,</span> <span class="mi">24</span><span class="p">]</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="w">
 </span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.Convergence" title="SuPyMode.Convergence"><span class="n">targets</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.Convergence" title="SuPyMode.Convergence"><span class="n">Convergence</span></a><span class="p">(</span><span class="n">effective_index</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span> <span class="n">mode_splitting</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span> <span class="n">max_refinements</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">consecutive</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
@@ -684,7 +684,7 @@ index passes on the first refinement and misses on the second. Moving
 the samples changes which ones fall inside the circular cores. Increase
 the refinement budget and check padding independently before using the
 splitting in a propagation calculation.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.220 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.152 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-numerics-plot-convergence-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/caf9a91938a6a3c5dcc2c7ed39b56ccf/plot_convergence.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_convergence.ipynb</span></code></a></p>

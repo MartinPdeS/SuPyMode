@@ -26,7 +26,7 @@ with the analytical segment expression. The numerical profile interpolates
 segment samples; a small discrepancy is expected away from those samples.
 This validates the taper geometry, not the optical mode solver.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-32
+.. GENERATED FROM PYTHON SOURCE LINES 10-33
 
 .. code-block:: Python
 
@@ -47,7 +47,8 @@ This validates the taper geometry, not the optical mode solver.
     )
     profile.initialize()
     z = profile.distance
-    reference = (1 + 2 * alpha * z / ((1 - alpha) * heating.m_as("meter"))) ** (-1 / (2 * alpha))
+    relative_distance = (z * ureg.meter / heating).m_as("dimensionless")
+    reference = (1 + 2 * alpha * relative_distance / (1 - alpha)) ** (-1 / (2 * alpha))
     error = np.abs(profile.radius - reference)
     np.testing.assert_allclose(profile.radius, reference, rtol=1e-6, atol=1e-8)
     print(f"Maximum absolute radius error: {error.max():.3g}")
@@ -65,7 +66,7 @@ This validates the taper geometry, not the optical mode solver.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 33-42
+.. GENERATED FROM PYTHON SOURCE LINES 34-43
 
 .. code-block:: Python
 
@@ -93,7 +94,7 @@ This validates the taper geometry, not the optical mode solver.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.148 seconds)
+   **Total running time of the script:** (0 minutes 0.137 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_plot_taper_radius_reference.py:

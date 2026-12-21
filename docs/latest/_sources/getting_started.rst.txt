@@ -28,6 +28,21 @@ and propagation distances and step sizes require length quantities. Cladding
 rotations require angle quantities. Specify the initial radius when creating a
 taper profile.
 
+Pass Pint quantities directly when defining the geometry. A position or
+shift accepts a two-element length vector or a pair of lengths in different
+units. The geometry converts coordinates to metres and rotations to degrees
+when calling FiberFusing.
+
+.. code-block:: python
+
+   from SuPyMode import TransverseStructure, ureg
+   from SuPyMode.cross_section import GenericFiber
+
+   capillary = TransverseStructure()
+   capillary.add_center_fiber(fiber_radius=150 * ureg.micrometer)
+   fiber = GenericFiber(position=(7 * ureg.micrometer, 0 * ureg.nanometer))
+   fiber.create_and_add_new_structure(name="core", radius=4.5 * ureg.micrometer, refractive_index=1.453)
+
 TypedUnit validates inputs before conversion. Native model data, taper arrays,
 and numerical outputs retain their existing SI conventions. Supplied quantity
 objects and their display units are preserved; the conversion happens at the

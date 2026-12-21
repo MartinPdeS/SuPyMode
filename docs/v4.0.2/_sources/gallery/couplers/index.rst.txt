@@ -1,0 +1,156 @@
+:orphan:
+
+Fused couplers
+==============
+
+Build circular and linear arrays. Inspect the core positions and cladding before interpreting the supermodes.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Surround three double-clad fibers with a lower-index capillary. Check its outer boundary in the sampled geometry.">
+
+.. only:: html
+
+  .. image:: /gallery/couplers/images/thumb/sphx_glr_plot_capillary_thumb.png
+    :alt:
+
+  :doc:`/gallery/couplers/plot_capillary`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Three fibers inside a capillary</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Place a layered core beside two double-clad fibers. Inspect the full domain because the three profiles differ.">
+
+.. only:: html
+
+  .. image:: /gallery/couplers/images/thumb/sphx_glr_plot_custom_core_thumb.png
+    :alt:
+
+  :doc:`/gallery/couplers/plot_custom_core`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Combine a custom core with two catalog fibers</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Replace one of four identical DCF1300S_33 fibers with DCF1300S_26. Solve the full ring to retain the different core.">
+
+.. only:: html
+
+  .. image:: /gallery/couplers/images/thumb/sphx_glr_plot_detuned_core_thumb.png
+    :alt:
+
+  :doc:`/gallery/couplers/plot_detuned_core`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Change one core in a four-fiber ring</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Solve a quadrant of a circular four-fiber bundle. Identical cores preserve both reflection planes.">
+
+.. only:: html
+
+  .. image:: /gallery/couplers/images/thumb/sphx_glr_plot_fourfold_symmetry_thumb.png
+    :alt:
+
+  :doc:`/gallery/couplers/plot_fourfold_symmetry`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Four identical fibers with mirror symmetry</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Place four double-clad fibers in a row. Reflection across the horizontal axis lets us solve the upper half.">
+
+.. only:: html
+
+  .. image:: /gallery/couplers/images/thumb/sphx_glr_plot_linear_array_thumb.png
+    :alt:
+
+  :doc:`/gallery/couplers/plot_linear_array`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A linear array of four dissimilar fibers</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Combine SMF28 and DCF1300S fibers in a circular arrangement. Inspect the positions before solving the full cross-section.">
+
+.. only:: html
+
+  .. image:: /gallery/couplers/images/thumb/sphx_glr_plot_seven_fibers_thumb.png
+    :alt:
+
+  :doc:`/gallery/couplers/plot_seven_fibers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Seven fibers with two index profiles</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Set the radii and indices independently. Inspect both cores in the full cross-section before comparing their fields.">
+
+.. only:: html
+
+  .. image:: /gallery/couplers/images/thumb/sphx_glr_plot_unequal_cores_thumb.png
+    :alt:
+
+  :doc:`/gallery/couplers/plot_unequal_cores`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Two cores with unequal radii</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/couplers/plot_capillary
+   /gallery/couplers/plot_custom_core
+   /gallery/couplers/plot_detuned_core
+   /gallery/couplers/plot_fourfold_symmetry
+   /gallery/couplers/plot_linear_array
+   /gallery/couplers/plot_seven_fibers
+   /gallery/couplers/plot_unequal_cores
+

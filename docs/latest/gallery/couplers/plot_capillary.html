@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Three fibers inside a capillary &#8212; SuPyMode 4.0.1 documentation</title>
+    <title>Three fibers inside a capillary &#8212; SuPyMode 4.0.2 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=be213932"></script>
+    <script src="../../_static/documentation_options.js?v=9e90a3d9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="4.0.1" />
+  <meta name="docsearch:version" content="4.0.2" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -633,11 +633,11 @@ to download the full example code.</p>
 </span><span class="n">cladding</span> <span class="o">=</span> <span class="n">TransverseStructure</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">cladding</span><span class="o">.</span><span class="n">add_structure</span><span class="p">(</span><span class="w">
 </span>    <span class="n">structure_type</span><span class="o">=</span><span class="n">StructureType</span><span class="o">.</span><span class="n">CIRCULAR</span><span class="p">,</span> <span class="n">number_of_fibers</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="w">
-</span>    <span class="n">fusion_degree</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">fiber_radius</span><span class="o">=</span><span class="p">(</span><span class="mf">62.5</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">)</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">meter</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">fusion_degree</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">fiber_radius</span><span class="o">=</span><span class="mf">62.5</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="n">cladding</span><span class="o">.</span><span class="n">refractive_index</span> <span class="o">=</span> <span class="n">material</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">SiO2</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">compute_refractive_index</span><span class="p">(</span><span class="n">wavelength</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">meter</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">cladding</span><span class="o">.</span><span class="n">refractive_index</span> <span class="o">=</span> <span class="n">material</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">SiO2</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">compute_refractive_index</span><span class="p">(</span><span class="n">wavelength</span><span class="p">)</span><span class="w">
 </span><span class="n">capillary</span> <span class="o">=</span> <span class="n">TransverseStructure</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="n">capillary</span><span class="o">.</span><span class="n">add_center_fiber</span><span class="p">(</span><span class="n">fiber_radius</span><span class="o">=</span><span class="p">(</span><span class="mi">150</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">)</span><span class="o">.</span><span class="n">m_as</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">meter</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">capillary</span><span class="o">.</span><span class="n">add_center_fiber</span><span class="p">(</span><span class="n">fiber_radius</span><span class="o">=</span><span class="mi">150</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">micrometer</span><span class="p">)</span><span class="w">
 </span><span class="n">capillary</span><span class="o">.</span><span class="n">refractive_index</span> <span class="o">=</span> <span class="n">cladding</span><span class="o">.</span><span class="n">refractive_index</span> <span class="o">-</span> <span class="mf">0.015</span><span class="w">
 </span><a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#SuPyMode.CrossSection" title="SuPyMode.CrossSection"><span class="n">section</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-SuPyMode sphx-glr-backref-type-py-class reference internal" href="../../code.html#SuPyMode.CrossSection" title="SuPyMode.CrossSection"><span class="n">CrossSection</span></a><span class="p">(</span><span class="n">cladding</span><span class="o">=</span><span class="n">cladding</span><span class="p">,</span> <span class="n">capillary</span><span class="o">=</span><span class="n">capillary</span><span class="p">)</span><span class="w">
 </span><span class="n">profiles</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;</span><span class="s2">DCF1300S_20</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DCF1300S_26</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">DCF1300S_33</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
@@ -665,7 +665,7 @@ to download the full example code.</p>
 &lt;Figure size 1200x600 with 8 Axes&gt;
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.894 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.723 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-couplers-plot-capillary-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/1fadd31dfcb6e8f0c32eaa68e5b1f632/plot_capillary.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_capillary.ipynb</span></code></a></p>
