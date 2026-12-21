@@ -64,13 +64,13 @@ Place four double-clad fibers in a row. Reflection across the horizontal axis le
 
 .. GENERATED FROM PYTHON SOURCE LINES 38-39
 
-Inspect the sampled index on the solved domain.
+The bottom symmetry boundary cuts the Cartesian grid in half.
 
 .. GENERATED FROM PYTHON SOURCE LINES 39-41
 
 .. code-block:: Python
 
-    solver.build_grid().plot(show_grid=False)
+    solver.build_grid().plot(show_grid=True)
 
 
 
@@ -81,12 +81,6 @@ Inspect the sampled index on the solved domain.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 500x500 with 2 Axes>
 
 
 
@@ -113,7 +107,6 @@ Inspect the sampled index on the solved domain.
 
     Weak mode matches 0
 
-    <Figure size 1200x600 with 8 Axes>
 
 
 
@@ -135,19 +128,13 @@ Compare the tracked propagation constants through their effective indices.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 640x480 with 1 Axes>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.576 seconds)
+   **Total running time of the script:** (0 minutes 3.223 seconds)
 
 
 .. _sphx_glr_download_gallery_couplers_plot_linear_array.py:

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:03.987** total execution time for 3 files **from gallery/workflow**:
+**00:03.677** total execution time for 3 files **from gallery/workflow**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_workflow_plot_bundle_grids.py` (``plot_bundle_grids.py``)
-     - 00:02.294
+     - 00:02.106
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_two_core_taper.py` (``plot_two_core_taper.py``)
-     - 00:01.378
+     - 00:01.303
      - 0.0
    * - :ref:`sphx_glr_gallery_workflow_plot_rasterization.py` (``plot_rasterization.py``)
-     - 00:00.316
+     - 00:00.268
      - 0.0

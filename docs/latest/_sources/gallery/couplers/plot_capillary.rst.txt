@@ -23,13 +23,14 @@ Three fibers inside a capillary
 
 Surround three double-clad fibers with a lower-index capillary. Check its outer boundary in the sampled geometry.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-34
+.. GENERATED FROM PYTHON SOURCE LINES 9-29
 
 .. code-block:: Python
 
+    from importlib.util import find_spec
     from PyOptik import material
     from SuPyMode import Boundaries, CrossSection, ModeSolver, StructureType, TransverseStructure, ureg
-    from SuPyMode.grid import FiniteDifference
+    from SuPyMode.grid import FiniteDifference, FiniteElement
 
     wavelength = 1550 * ureg.nanometer
     cladding = TransverseStructure()
@@ -46,9 +47,26 @@ Surround three double-clad fibers with a lower-index capillary. Check its outer 
     for core, name in enumerate(profiles):
         section.add_fiber(name=name, core=core, clad_refractive_index=cladding.refractive_index)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 30-32
+
+Refine near sampled index changes. Without OptiFEM the example uses
+a Cartesian finite-difference grid at the same sampling resolution.
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-39
+
+.. code-block:: Python
+
+    grid = FiniteElement(resolution=80, refinement_levels=2) if find_spec("OptiFEM") else FiniteDifference(resolution=80)
     solver = ModeSolver(
         cross_section=section, wavelength=wavelength, boundaries=[Boundaries()],
-        grid=FiniteDifference(resolution=80), n_modes=4, n_extra_candidates=6,
+        grid=grid, n_modes=4, n_extra_candidates=6,
         inverse_taper_ratio_end=0.97, n_slices=5, adaptive_max_slices=25, auto_label=False,
     )
 
@@ -59,15 +77,16 @@ Surround three double-clad fibers with a lower-index capillary. Check its outer 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-36
+.. GENERATED FROM PYTHON SOURCE LINES 40-41
 
-Inspect the sampled index on the solved domain.
+Compare the triangles along the outer capillary with those near each core.
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-38
+.. GENERATED FROM PYTHON SOURCE LINES 41-44
 
 .. code-block:: Python
 
-    solver.build_grid().plot(show_grid=False)
+    modes = solver.solve()
+    modes.plot_geometry(show_grid=True)
 
 
 
@@ -78,20 +97,13 @@ Inspect the sampled index on the solved domain.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 500x500 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-42
+.. GENERATED FROM PYTHON SOURCE LINES 45-47
 
 .. code-block:: Python
 
-    modes = solver.solve()
     print("Weak mode matches", len(modes.weak_mode_matches))
     modes.plot_field(slice_list=[0, -1])
 
@@ -109,14 +121,13 @@ Inspect the sampled index on the solved domain.
 
     Weak mode matches 0
 
-    <Figure size 1200x600 with 8 Axes>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.882 seconds)
+   **Total running time of the script:** (0 minutes 3.593 seconds)
 
 
 .. _sphx_glr_download_gallery_couplers_plot_capillary.py:

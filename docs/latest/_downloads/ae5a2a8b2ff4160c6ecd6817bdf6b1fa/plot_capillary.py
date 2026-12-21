@@ -6,9 +6,10 @@ Surround three double-clad fibers with a lower-index capillary. Check its outer 
 """
 
 # %%
+from importlib.util import find_spec
 from PyOptik import material
 from SuPyMode import Boundaries, CrossSection, ModeSolver, StructureType, TransverseStructure, ureg
-from SuPyMode.grid import FiniteDifference
+from SuPyMode.grid import FiniteDifference, FiniteElement
 
 wavelength = 1550 * ureg.nanometer
 cladding = TransverseStructure()
@@ -25,17 +26,21 @@ profiles = ("DCF1300S_20", "DCF1300S_26", "DCF1300S_33")
 for core, name in enumerate(profiles):
     section.add_fiber(name=name, core=core, clad_refractive_index=cladding.refractive_index)
 
+# %%
+# Refine near sampled index changes. Without OptiFEM the example uses
+# a Cartesian finite-difference grid at the same sampling resolution.
+grid = FiniteElement(resolution=80, refinement_levels=2) if find_spec("OptiFEM") else FiniteDifference(resolution=80)
 solver = ModeSolver(
     cross_section=section, wavelength=wavelength, boundaries=[Boundaries()],
-    grid=FiniteDifference(resolution=80), n_modes=4, n_extra_candidates=6,
+    grid=grid, n_modes=4, n_extra_candidates=6,
     inverse_taper_ratio_end=0.97, n_slices=5, adaptive_max_slices=25, auto_label=False,
 )
 
 # %%
-# Inspect the sampled index on the solved domain.
-solver.build_grid().plot(show_grid=False)
+# Compare the triangles along the outer capillary with those near each core.
+modes = solver.solve()
+modes.plot_geometry(show_grid=True)
 
 # %%
-modes = solver.solve()
 print("Weak mode matches", len(modes.weak_mode_matches))
 modes.plot_field(slice_list=[0, -1])

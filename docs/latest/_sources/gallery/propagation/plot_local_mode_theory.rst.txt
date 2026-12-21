@@ -90,12 +90,6 @@ The solver uses one quadrant and reconstructs the full fields.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 500x500 with 2 Axes>
 
 
 
@@ -115,12 +109,6 @@ The solver uses one quadrant and reconstructs the full fields.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 600x600 with 4 Axes>
 
 
 
@@ -139,12 +127,6 @@ The solver uses one quadrant and reconstructs the full fields.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 640x480 with 1 Axes>
 
 
 
@@ -195,7 +177,7 @@ Launch LP01. Compare the output power in LP02 for the two lengths.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.959 seconds)
+   **Total running time of the script:** (0 minutes 2.825 seconds)
 
 
 .. _sphx_glr_download_gallery_propagation_plot_local_mode_theory.py:

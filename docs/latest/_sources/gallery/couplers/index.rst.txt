@@ -3,7 +3,13 @@
 Fused couplers
 ==============
 
-Build circular and linear arrays. Inspect the core positions and cladding before interpreting the supermodes.
+Start with the three-fiber ring to see triangles fitted to material
+boundaries. The other full-domain examples refine triangles near changes
+in the sampled refractive index. Install ``SuPyMode[fem]`` on Python 3.12
+or later to run them with OptiFEM.
+
+The half- and quarter-domain examples use Cartesian grids to impose
+mirror symmetry. Each grid overlay shows the mesh used for the fields below it.
 
 
 .. raw:: html
@@ -65,6 +71,23 @@ Build circular and linear arrays. Inspect the core positions and cladding before
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Change one core in a four-fiber ring</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Follow the edges around the three small cores and the fused outer surface. Here the triangles follow the material polygons directly. Install SuPyMode[fem] on Python 3.12 or later to run this example.">
+
+.. only:: html
+
+  .. image:: /gallery/couplers/images/thumb/sphx_glr_plot_fitted_ring_thumb.png
+    :alt:
+
+  :doc:`/gallery/couplers/plot_fitted_ring`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fit a triangular mesh to a three-fiber ring</div>
     </div>
 
 
@@ -149,6 +172,7 @@ Build circular and linear arrays. Inspect the core positions and cladding before
    /gallery/couplers/plot_capillary
    /gallery/couplers/plot_custom_core
    /gallery/couplers/plot_detuned_core
+   /gallery/couplers/plot_fitted_ring
    /gallery/couplers/plot_fourfold_symmetry
    /gallery/couplers/plot_linear_array
    /gallery/couplers/plot_seven_fibers

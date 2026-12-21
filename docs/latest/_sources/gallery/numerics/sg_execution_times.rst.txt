@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:02.592** total execution time for 2 files **from gallery/numerics**:
+**00:02.284** total execution time for 2 files **from gallery/numerics**:
 
 .. container::
 
@@ -33,8 +33,8 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_numerics_plot_reduced_basis.py` (``plot_reduced_basis.py``)
-     - 00:01.370
+     - 00:01.157
      - 0.0
    * - :ref:`sphx_glr_gallery_numerics_plot_convergence.py` (``plot_convergence.py``)
-     - 00:01.222
+     - 00:01.128
      - 0.0

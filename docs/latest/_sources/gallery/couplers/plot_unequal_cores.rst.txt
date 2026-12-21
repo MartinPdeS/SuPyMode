@@ -23,13 +23,14 @@ Two cores with unequal radii
 
 Set the radii and indices independently. Inspect both cores in the full cross-section before comparing their fields.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-34
+.. GENERATED FROM PYTHON SOURCE LINES 9-29
 
 .. code-block:: Python
 
+    from importlib.util import find_spec
     from SuPyMode import Boundaries, CrossSection, ModeSolver, StructureType, TransverseStructure, ureg
     from SuPyMode.cross_section import GenericFiber
-    from SuPyMode.grid import FiniteDifference
+    from SuPyMode.grid import FiniteDifference, FiniteElement
 
     wavelength = 1550 * ureg.nanometer
     cladding = TransverseStructure()
@@ -46,9 +47,26 @@ Set the radii and indices independently. Inspect both cores in the full cross-se
         fibers.append(fiber)
     section = CrossSection(cladding=cladding, fibers=fibers)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 30-32
+
+Refine near sampled index changes. Without OptiFEM the example uses
+a Cartesian finite-difference grid at the same sampling resolution.
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-39
+
+.. code-block:: Python
+
+    grid = FiniteElement(resolution=80, refinement_levels=2) if find_spec("OptiFEM") else FiniteDifference(resolution=80)
     solver = ModeSolver(
         cross_section=section, wavelength=wavelength, boundaries=[Boundaries()],
-        grid=FiniteDifference(resolution=80), n_modes=2, n_extra_candidates=3,
+        grid=grid, n_modes=2, n_extra_candidates=3,
         inverse_taper_ratio_end=0.97, n_slices=5, adaptive_max_slices=25, auto_label=False,
     )
 
@@ -59,15 +77,16 @@ Set the radii and indices independently. Inspect both cores in the full cross-se
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-36
+.. GENERATED FROM PYTHON SOURCE LINES 40-41
 
-Inspect the sampled index on the solved domain.
+Compare the number of triangles spanning the smaller and larger cores.
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-38
+.. GENERATED FROM PYTHON SOURCE LINES 41-44
 
 .. code-block:: Python
 
-    solver.build_grid().plot(show_grid=False)
+    modes = solver.solve()
+    modes.plot_geometry(show_grid=True)
 
 
 
@@ -78,20 +97,13 @@ Inspect the sampled index on the solved domain.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 500x500 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-43
+.. GENERATED FROM PYTHON SOURCE LINES 45-48
 
 .. code-block:: Python
 
-    modes = solver.solve()
     print("Weak mode matches", len(modes.weak_mode_matches))
     modes.plot_field(slice_list=[0, -1])
 
@@ -110,16 +122,15 @@ Inspect the sampled index on the solved domain.
 
     Weak mode matches 0
 
-    <Figure size 600x600 with 4 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 44-46
+.. GENERATED FROM PYTHON SOURCE LINES 49-51
 
 The modes share the same boundary conditions. Inspect the coupling
 as their separation and physical radii decrease together.
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-48
+.. GENERATED FROM PYTHON SOURCE LINES 51-53
 
 .. code-block:: Python
 
@@ -134,20 +145,14 @@ as their separation and physical radii decrease together.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 640x480 with 1 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 49-50
+.. GENERATED FROM PYTHON SOURCE LINES 54-55
 
 Compare the coupling to the propagation-constant gap.
 
-.. GENERATED FROM PYTHON SOURCE LINES 50-51
+.. GENERATED FROM PYTHON SOURCE LINES 55-56
 
 .. code-block:: Python
 
@@ -161,19 +166,13 @@ Compare the coupling to the propagation-constant gap.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 640x480 with 1 Axes>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.327 seconds)
+   **Total running time of the script:** (0 minutes 2.229 seconds)
 
 
 .. _sphx_glr_download_gallery_couplers_plot_unequal_cores.py:

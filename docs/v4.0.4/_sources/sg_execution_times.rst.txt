@@ -1,0 +1,118 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**00:55.368** total execution time for 28 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_gallery_fibers_plot_step_index.py` (``../examples/fibers/plot_step_index.py``)
+     - 00:06.509
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_seven_fibers.py` (``../examples/couplers/plot_seven_fibers.py``)
+     - 00:05.332
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_fourfold_symmetry.py` (``../examples/couplers/plot_fourfold_symmetry.py``)
+     - 00:04.424
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_detuned_core.py` (``../examples/couplers/plot_detuned_core.py``)
+     - 00:04.166
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_capillary.py` (``../examples/couplers/plot_capillary.py``)
+     - 00:03.593
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_linear_array.py` (``../examples/couplers/plot_linear_array.py``)
+     - 00:03.223
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_custom_core.py` (``../examples/couplers/plot_custom_core.py``)
+     - 00:02.952
+     - 0.0
+   * - :ref:`sphx_glr_gallery_propagation_plot_local_mode_theory.py` (``../examples/propagation/plot_local_mode_theory.py``)
+     - 00:02.825
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_fitted_ring.py` (``../examples/couplers/plot_fitted_ring.py``)
+     - 00:02.288
+     - 0.0
+   * - :ref:`sphx_glr_gallery_couplers_plot_unequal_cores.py` (``../examples/couplers/plot_unequal_cores.py``)
+     - 00:02.229
+     - 0.0
+   * - :ref:`sphx_glr_gallery_workflow_plot_bundle_grids.py` (``../examples/workflow/plot_bundle_grids.py``)
+     - 00:02.106
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_beta_SMF28.py` (``../examples/validation/plot_beta_SMF28.py``)
+     - 00:02.078
+     - 0.0
+   * - :ref:`sphx_glr_gallery_propagation_plot_propagation.py` (``../examples/propagation/plot_propagation.py``)
+     - 00:02.068
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_validation.py` (``../examples/validation/plot_validation.py``)
+     - 00:01.942
+     - 0.0
+   * - :ref:`sphx_glr_gallery_propagation_plot_mode_animation.py` (``../examples/propagation/plot_mode_animation.py``)
+     - 00:01.922
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_beta_DCF.py` (``../examples/validation/plot_beta_DCF.py``)
+     - 00:01.836
+     - 0.0
+   * - :ref:`sphx_glr_gallery_fibers_plot_graded_index.py` (``../examples/fibers/plot_graded_index.py``)
+     - 00:01.345
+     - 0.0
+   * - :ref:`sphx_glr_gallery_workflow_plot_two_core_taper.py` (``../examples/workflow/plot_two_core_taper.py``)
+     - 00:01.303
+     - 0.0
+   * - :ref:`sphx_glr_gallery_numerics_plot_reduced_basis.py` (``../examples/numerics/plot_reduced_basis.py``)
+     - 00:01.157
+     - 0.0
+   * - :ref:`sphx_glr_gallery_numerics_plot_convergence.py` (``../examples/numerics/plot_convergence.py``)
+     - 00:01.128
+     - 0.0
+   * - :ref:`sphx_glr_gallery_workflow_plot_rasterization.py` (``../examples/workflow/plot_rasterization.py``)
+     - 00:00.268
+     - 0.0
+   * - :ref:`sphx_glr_gallery_alpha_profile_plot_alpha_profile_0.py` (``../examples/alpha_profile/plot_alpha_profile_0.py``)
+     - 00:00.138
+     - 0.0
+   * - :ref:`sphx_glr_gallery_alpha_profile_plot_alpha_profile_1.py` (``../examples/alpha_profile/plot_alpha_profile_1.py``)
+     - 00:00.134
+     - 0.0
+   * - :ref:`sphx_glr_gallery_validation_plot_taper_radius_reference.py` (``../examples/validation/plot_taper_radius_reference.py``)
+     - 00:00.133
+     - 0.0
+   * - :ref:`sphx_glr_gallery_alpha_profile_plot_heating_length.py` (``../examples/alpha_profile/plot_heating_length.py``)
+     - 00:00.079
+     - 0.0
+   * - :ref:`sphx_glr_gallery_alpha_profile_plot_taper_angles.py` (``../examples/alpha_profile/plot_taper_angles.py``)
+     - 00:00.069
+     - 0.0
+   * - :ref:`sphx_glr_gallery_alpha_profile_plot_profile_sampling.py` (``../examples/alpha_profile/plot_profile_sampling.py``)
+     - 00:00.061
+     - 0.0
+   * - :ref:`sphx_glr_gallery_alpha_profile_plot_waist_section.py` (``../examples/alpha_profile/plot_waist_section.py``)
+     - 00:00.059
+     - 0.0

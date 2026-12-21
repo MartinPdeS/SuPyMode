@@ -75,12 +75,6 @@ Check the sampled quadrant before reconstructing the full fields.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 500x500 with 2 Axes>
 
 
 
@@ -128,7 +122,7 @@ Overlay the reference on the built-in effective-index plot.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.078 seconds)
+   **Total running time of the script:** (0 minutes 1.836 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_plot_beta_DCF.py:

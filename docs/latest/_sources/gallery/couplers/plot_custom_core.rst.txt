@@ -23,14 +23,15 @@ Combine a custom core with two catalog fibers
 
 Place a layered core beside two double-clad fibers. Inspect the full domain because the three profiles differ.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-37
+.. GENERATED FROM PYTHON SOURCE LINES 9-32
 
 .. code-block:: Python
 
+    from importlib.util import find_spec
     from PyOptik import material
     from SuPyMode import Boundaries, CrossSection, ModeSolver, StructureType, TransverseStructure, ureg
     from SuPyMode.cross_section import GenericFiber
-    from SuPyMode.grid import FiniteDifference
+    from SuPyMode.grid import FiniteDifference, FiniteElement
 
     wavelength = 1550 * ureg.nanometer
     cladding = TransverseStructure()
@@ -49,9 +50,26 @@ Place a layered core beside two double-clad fibers. Inspect the full domain beca
     for core, name in enumerate(profiles, start=1):
         section.add_fiber(name=name, core=core, clad_refractive_index=cladding.refractive_index)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 33-35
+
+Refine near sampled index changes. Without OptiFEM the example uses
+a Cartesian finite-difference grid at the same sampling resolution.
+
+.. GENERATED FROM PYTHON SOURCE LINES 35-42
+
+.. code-block:: Python
+
+    grid = FiniteElement(resolution=61, refinement_levels=2) if find_spec("OptiFEM") else FiniteDifference(resolution=61)
     solver = ModeSolver(
         cross_section=section, wavelength=wavelength, boundaries=[Boundaries()],
-        grid=FiniteDifference(resolution=61), n_modes=2, n_extra_candidates=5,
+        grid=grid, n_modes=2, n_extra_candidates=5,
         inverse_taper_ratio_end=0.97, n_slices=5, adaptive_max_slices=25, auto_label=False,
     )
 
@@ -62,15 +80,16 @@ Place a layered core beside two double-clad fibers. Inspect the full domain beca
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-39
+.. GENERATED FROM PYTHON SOURCE LINES 43-44
 
-Inspect the sampled index on the solved domain.
+Look for extra triangles around the concentric layers of the custom fiber.
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-41
+.. GENERATED FROM PYTHON SOURCE LINES 44-47
 
 .. code-block:: Python
 
-    solver.build_grid().plot(show_grid=False)
+    modes = solver.solve()
+    modes.plot_geometry(show_grid=True)
 
 
 
@@ -81,20 +100,13 @@ Inspect the sampled index on the solved domain.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 500x500 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 42-45
+.. GENERATED FROM PYTHON SOURCE LINES 48-50
 
 .. code-block:: Python
 
-    modes = solver.solve()
     print("Weak mode matches", len(modes.weak_mode_matches))
     modes.plot_field(slice_list=[0, -1])
 
@@ -112,14 +124,13 @@ Inspect the sampled index on the solved domain.
 
     Weak mode matches 0
 
-    <Figure size 600x600 with 4 Axes>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.114 seconds)
+   **Total running time of the script:** (0 minutes 2.952 seconds)
 
 
 .. _sphx_glr_download_gallery_couplers_plot_custom_core.py:

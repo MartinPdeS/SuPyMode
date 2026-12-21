@@ -37,13 +37,14 @@ Propagate a unit launch in a three-mode basis and follow the fraction of power i
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-36
+.. GENERATED FROM PYTHON SOURCE LINES 11-31
 
 .. code-block:: Python
 
+    from importlib.util import find_spec
     import matplotlib.pyplot as plt
     from SuPyMode import Boundaries, CrossSection, ModeSolver, StructureType, Taper, TransverseStructure, ureg
-    from SuPyMode.grid import FiniteDifference
+    from SuPyMode.grid import FiniteDifference, FiniteElement
 
     wavelength = 1550 * ureg.nanometer
     cladding = TransverseStructure()
@@ -60,9 +61,26 @@ Propagate a unit launch in a three-mode basis and follow the fraction of power i
     for core, name in enumerate(profiles):
         section.add_fiber(name=name, core=core, clad_refractive_index=cladding.refractive_index)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 32-34
+
+Refine near sampled index changes. Without OptiFEM the example uses
+a Cartesian finite-difference grid at the same sampling resolution.
+
+.. GENERATED FROM PYTHON SOURCE LINES 34-41
+
+.. code-block:: Python
+
+    grid = FiniteElement(resolution=61, refinement_levels=2) if find_spec("OptiFEM") else FiniteDifference(resolution=61)
     solver = ModeSolver(
         cross_section=section, wavelength=wavelength, boundaries=[Boundaries()],
-        grid=FiniteDifference(resolution=61), n_modes=3, n_extra_candidates=6,
+        grid=grid, n_modes=3, n_extra_candidates=6,
         inverse_taper_ratio_end=0.97, n_slices=5, adaptive_max_slices=25, auto_label=False,
     )
 
@@ -73,15 +91,16 @@ Propagate a unit launch in a three-mode basis and follow the fraction of power i
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 37-38
+.. GENERATED FROM PYTHON SOURCE LINES 42-43
 
-Inspect the sampled index on the solved domain.
+Inspect the transverse mesh before following the power along the taper.
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-40
+.. GENERATED FROM PYTHON SOURCE LINES 43-46
 
 .. code-block:: Python
 
-    solver.build_grid().plot(show_grid=False)
+    modes = solver.solve()
+    modes.plot_geometry(show_grid=True)
 
 
 
@@ -92,20 +111,13 @@ Inspect the sampled index on the solved domain.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 500x500 with 2 Axes>
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-46
+.. GENERATED FROM PYTHON SOURCE LINES 47-51
 
 .. code-block:: Python
 
-    modes = solver.solve()
     profile = Taper(initial_radius=62.5 * ureg.micrometer, symmetric=False, add_end_of_taper_section=False)
     profile.add_taper_segment(alpha=0, initial_heating_length=100 * ureg.micrometer, stretching_length=5 * ureg.micrometer)
     profile.initialize()
@@ -117,7 +129,7 @@ Inspect the sampled index on the solved domain.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 47-51
+.. GENERATED FROM PYTHON SOURCE LINES 52-56
 
 .. code-block:: Python
 
@@ -138,7 +150,7 @@ Inspect the sampled index on the solved domain.
 
  .. code-block:: none
 
-    Largest power drift 1.396660564978447e-12
+    Largest power drift 4.440892098500626e-16
 
 
 
@@ -146,7 +158,7 @@ Inspect the sampled index on the solved domain.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.237 seconds)
+   **Total running time of the script:** (0 minutes 2.068 seconds)
 
 
 .. _sphx_glr_download_gallery_propagation_plot_propagation.py:

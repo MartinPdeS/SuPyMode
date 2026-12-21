@@ -65,12 +65,6 @@ The final slice is 97% of the starting transverse size.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 500x500 with 2 Axes>
 
 
 
@@ -89,12 +83,6 @@ The final slice is 97% of the starting transverse size.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 600x600 with 4 Axes>
 
 
 
@@ -112,19 +100,13 @@ The final slice is 97% of the starting transverse size.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 640x480 with 1 Axes>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.378 seconds)
+   **Total running time of the script:** (0 minutes 1.303 seconds)
 
 
 .. _sphx_glr_download_gallery_workflow_plot_two_core_taper.py:

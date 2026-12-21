@@ -83,12 +83,6 @@ Inspect the radial variation inside an 8 µm core and compare the even modes of 
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 500x500 with 2 Axes>
 
 
 
@@ -135,19 +129,13 @@ scale above includes air and can hide the small variation in the core.
    :class: sphx-glr-single-img
 
 
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-
-    <Figure size 1200x600 with 8 Axes>
 
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.527 seconds)
+   **Total running time of the script:** (0 minutes 1.345 seconds)
 
 
 .. _sphx_glr_download_gallery_fibers_plot_graded_index.py:

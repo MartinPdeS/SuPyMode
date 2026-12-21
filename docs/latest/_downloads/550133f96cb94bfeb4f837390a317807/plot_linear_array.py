@@ -35,8 +35,8 @@ solver = ModeSolver(
 )
 
 # %%
-# Inspect the sampled index on the solved domain.
-solver.build_grid().plot(show_grid=False)
+# The bottom symmetry boundary cuts the Cartesian grid in half.
+solver.build_grid().plot(show_grid=True)
 
 # %%
 modes = solver.solve()
