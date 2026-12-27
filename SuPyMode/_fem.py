@@ -4,14 +4,11 @@ import numpy
 from SuPyMode._solver import _EigenmodeSolver
 from SuPyMode._fem_mode import ElementBasis, ElementMode
 from SuPyMode._reduction import Projection
+from SuPyMode.storage import SliceStore
 from SuPyMode.modes import WeakModeMatch
-
-try:
-    import OptiFEM
-    from scipy.sparse.linalg import LinearOperator, eigsh, splu
-    from scipy.ndimage import map_coordinates
-except ImportError as error:
-    raise ImportError("Install SuPyMode[fem] to use FiniteElement.") from error
+import OptiFEM
+from SuPyMode._operators import free_nodes, mirror_modes, restrict
+from SuPyMode._numerics import bilinear
 
 
 class GradientJumps:
@@ -82,6 +79,10 @@ class FiniteElementSolver(_EigenmodeSolver):
         """Assemble interior operators on a zero-field rectangular domain."""
         self.count = n_candidates
         self.set_boundaries(**{face: getattr(boundaries, face).value.lower() for face in ("left", "right", "top", "bottom")})
+        for axis, pair in zip((self.model_parameters.x_vector, self.model_parameters.y_vector), boundaries.pairs[:2]):
+            for edge, face in zip((axis[0], axis[-1]), pair):
+                if face.name != "ZERO" and abs(edge) > numpy.ptp(axis) * 1e-10:
+                    raise ValueError("A mirror edge must lie on the symmetry axis.")
         self.accelerated = accelerated
         self.projection = None
         self.full_solves = 0
@@ -98,9 +99,8 @@ class FiniteElementSolver(_EigenmodeSolver):
         for step in range(grid.field_refinement_steps + 1):
             space = grid.function_space(linear=linear)
             self.space = space
-            interior = numpy.ones(len(space.points), dtype=bool)
-            interior[space.boundary_facets.ravel()] = False
-            self.interior = numpy.flatnonzero(interior)
+            self.interior = free_nodes(space=space, boundaries=boundaries)
+            self.mirror = any(face.name == "SYMMETRIC" for pair in boundaries.pairs[:2] for face in pair)
             if n_candidates >= len(self.interior):
                 raise ValueError("Increase FEM resolution or request fewer mode candidates.")
 
@@ -109,16 +109,16 @@ class FiniteElementSolver(_EigenmodeSolver):
                 permittivity = element_index**2
             else:
                 coordinates = space.points / spacing
-                nodal = map_coordinates(self.mesh**2, coordinates.T[::-1], order=1, mode="nearest")
+                nodal = bilinear(data=self.mesh**2, coordinates=coordinates)
                 # Cell averages of a linear or quadratic interpolant use vertices or edge midpoints.
                 nodes = space.cells[:, :3] if grid.element_order == 1 else space.cells[:, 3:]
                 permittivity = nodal[nodes].mean(axis=1)
             self.maximum = permittivity.max()
             self.mass, self.weighted, self.stiffness = [
-                operator.to_scipy()[interior][:, interior]
+                restrict(matrix=operator, nodes=self.interior)
                 for operator in (space.mass(), space.mass(coefficient=permittivity), space.stiffness())
             ]
-            self.start = numpy.random.default_rng(42).standard_normal(len(self.interior))
+            self.indices = numpy.sqrt(permittivity)
             if step == grid.field_refinement_steps:
                 break
 
@@ -167,17 +167,19 @@ class FiniteElementSolver(_EigenmodeSolver):
             if reduced is not None:
                 return reduced
         self.full_solves += 1
-        operator = self.stiffness - squared * self.weighted
-        shift = -squared * self.maximum
-        inverse = None
-        if self.accelerated:
-            # The shifted system is positive definite with zero outer trace.
-            factor = splu((operator - shift * self.mass).tocsc(), permc_spec="MMD_AT_PLUS_A",
-                          diag_pivot_thresh=0.0, options={"SymmetricMode": True})
-            inverse = LinearOperator(operator.shape, matvec=factor.solve, dtype=float)
-        values, fields = eigsh(operator, M=self.mass, k=self.count, sigma=shift, OPinv=inverse,
-                               v0=self.start, tol=1e-11)
-        if numpy.any(values >= 0):
+        if self.mirror:
+            values, fields = mirror_modes(
+                operator=self.stiffness - squared * self.weighted, mass=self.mass,
+                shift=-squared * self.maximum, count=self.count,
+            )
+        else:
+            effective, nodal = OptiFEM.solve_modes(
+                space=self.space, wavelength=self.model_parameters.wavelength / ratio,
+                refractive_index=self.indices, count=self.count, workers=2 if self.accelerated else 1,
+            )
+            fields = nodal[self.interior]
+            values = -squared * effective**2
+        if not numpy.isfinite(values).all() or numpy.any(values >= 0):
             raise ValueError("FEM candidate has nonpositive beta squared. Reduce the candidate count or enlarge the domain.")
         if self.projection is not None:
             self.projection.enrich(fields=fields)
@@ -191,11 +193,17 @@ class FiniteElementSolver(_EigenmodeSolver):
                   for azimuthal, radial in ((0, 1), (1, 1), (2, 1), (0, 2), (3, 1), (1, 2), (4, 1),
                                             (2, 2), (0, 3), (5, 1), (3, 2), (1, 3), (6, 1))
                   for suffix in (("_a", "_b") if azimuthal else ("",))]
+        store = fields if isinstance(fields, SliceStore) else None
+        if store is not None:
+            mapped = store.finalize(sector=self.solver_number, shape=(len(parameters.itr_list),len(eigenvalues),len(self.space.points)))
         for rank, index in enumerate(numpy.argsort(eigenvalues[:, -1], kind="stable")):
-            full = numpy.zeros((len(self.space.points), len(parameters.itr_list)))
-            full[self.interior] = fields[index] / parameters.itr_list
+            if store is None:
+                full = numpy.zeros((len(self.space.points), len(parameters.itr_list)))
+                full[self.interior] = fields[index] / parameters.itr_list
+            else:
+                full = None if mapped is None else mapped[:, index, :].T
             number = self.mode_number + rank
-            mode = ElementMode(basis=self.basis, fields=full, eigenvalues=eigenvalues[index],
+            mode = ElementMode(basis=self.basis, store=store, tracked_index=index, fields=full, eigenvalues=eigenvalues[index],
                                model_parameters=parameters, boundaries=self.boundaries,
                                solver_number=self.solver_number, mode_number=number,
                                label=labels[rank] if auto_label and rank < len(labels) else f"mode_{number}")

@@ -28,9 +28,9 @@ Inspect a fitted mesh
 ---------------------
 
 For a full-domain ``FiberBundle``, choose ``FiniteDifference`` or
-``FiniteElement`` on the solver. The fitted grid requires the FEM extra,
-FiberFusing 3 and zero field on every
-outer edge. The quadrant symmetry settings above apply to finite differences.
+``FiniteElement`` on the solver. Python 3.12 and later install OptiFEM by default.
+Fitted bundles use zero outer traces. On a reduced CrossSection the symmetry
+settings above work with scalar FEM too. On Python 3.11 use finite differences.
 
 Run the `two-core grid comparison <docs/examples/workflow/plot_bundle_grids.py>`__
 from the SuPyMode checkout.
@@ -44,6 +44,14 @@ Compare ``solver.build_grid()`` with ``modes.grid`` to see the effect of
 field refinement. ``modes.plot_geometry(show_grid=True)`` overlays the
 final grid on the material distribution. FEM coupling uses material edges. Field plots
 sample the nodal solution on the display grid.
+
+Design a coupler
+----------------
+
+Run ``python development/design_coupler.py`` on Python 3.12 or later to fit
+a monotone taper, verify its port powers and sweep five wavelengths. See the
+`device design guide <docs/source/guide.rst#design-a-scalar-device>`__ for
+profile assumptions, validation and storage options.
 
 Building from source
 --------------------

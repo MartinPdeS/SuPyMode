@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 import numpy
-from PyFinitDiff import Boundaries, Grid
+from SuPyMode.grid.stencil import Boundaries, laplacian
 from SuPyMode.eigensolver import EIGENSOLVER  # type: ignore
 from SuPyMode.model_parameters import ModelParameters  # type: ignore
 from SuPyMode.modes import ModeSet, WeakModeMatch
@@ -98,14 +98,12 @@ class _EigenmodeSolver(EIGENSOLVER):
         numpy.ndarray
             Shape (nnz, 3) in native column, row, inverse square metre order.
         """
-        grid = Grid(
+        return laplacian(
             shape=(self.model_parameters.nx, self.model_parameters.ny),
             spacing=(self.model_parameters.dx, self.model_parameters.dy),
             accuracy=self.accuracy,
             boundaries=boundaries,
         )
-        entries = grid.laplacian().to_triplet()
-        return numpy.column_stack((entries.columns, entries.rows, entries.values))
 
     @unit_validator
     def initialize_modes(

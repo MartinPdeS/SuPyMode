@@ -8,6 +8,7 @@ from SuPyMode._longitudinal import BundleTaper
 import matplotlib.pyplot as plt
 from matplotlib.axes import Axes
 from SuPyMode.supermode import SUPERMODE
+from SuPyMode.ports import Port
 from SuPyMode.taper import Taper
 from SuPyMode.units import Finite, Length, Vector, unit_validator
 
@@ -40,6 +41,13 @@ class ModalTransfer:
         return numpy.abs(self.amplitudes) ** 2
 
 
+    @property
+    def unitarity_error(self) -> float:
+        """Return the spectral norm of the retained transfer's unitarity defect."""
+        gram = self.amplitudes.conj().T @ self.amplitudes
+        return float(numpy.linalg.norm(gram - numpy.eye(len(gram)), ord=2))
+
+
 class Propagation:
     @unit_validator
     def __init__(
@@ -49,6 +57,7 @@ class Propagation:
         taper: Taper | BundleTaper,
         amplitudes: numpy.ndarray,
         z_to_itr: object,
+        launch_power: float | None = None,
     ):
         """
         Parameters
@@ -70,6 +79,7 @@ class Propagation:
         self.distance = distance.to("meter")
         self.taper = taper
         self.amplitudes = amplitudes
+        self.launch_power = self.total_power[0] if launch_power is None else launch_power
 
     @unit_validator
     def z_to_itr(self, distance: Length[Finite]) -> numpy.ndarray:
@@ -97,19 +107,23 @@ class Propagation:
         """Summed modal power at each distance, shape (n_distances,), in launch-power units."""
         return self.modal_power.sum(axis=0)
 
-    def power_for(self, mode: SUPERMODE) -> numpy.ndarray:
+    def power_for(self, mode: SUPERMODE | Port) -> numpy.ndarray:
         """Return one mode's power at every sampled distance.
 
         Parameters
         ----------
-        mode : SUPERMODE
-            Mode object used in this propagation.
+        mode : SUPERMODE or Port
+            Mode or physical collection profile used in this propagation.
 
         Returns
         -------
         numpy.ndarray
             Squared amplitude magnitudes of shape (n_distances,).
         """
+        if isinstance(mode, Port):
+            ratios = self.z_to_itr(self.distance)
+            return numpy.array([abs(numpy.vdot(mode.project(modes=self.mode_set, ratio=ratio), column))**2
+                                for ratio, column in zip(ratios, self.amplitudes.T, strict=True)])
         for index, member in enumerate(self.supermodes):
             if member is mode:
                 return numpy.abs(self.amplitudes[index]) ** 2
@@ -239,7 +253,7 @@ class Propagation:
             transverse domain. The lower strip shows the taper scale.
         """
         import plotly.graph_objects as go
-        from scipy.interpolate import interp1d
+        from SuPyMode._numerics import interp1d
         from SuPyMode._movie import write_movie
 
         if type(frames) is not int or frames < 2:

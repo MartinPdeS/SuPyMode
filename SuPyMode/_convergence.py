@@ -3,7 +3,7 @@ from dataclasses import dataclass, replace
 from itertools import combinations
 import logging
 import numpy as np
-from scipy.interpolate import interp1d
+from SuPyMode._numerics import interp1d
 from SuPyMode.grid import FiniteElement
 
 

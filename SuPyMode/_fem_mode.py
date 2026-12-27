@@ -2,8 +2,7 @@
 from dataclasses import dataclass
 from functools import cached_property
 import numpy as np
-from scipy.interpolate import interp1d
-from scipy.sparse import coo_matrix
+from SuPyMode._numerics import interp1d
 from SuPyMode import representation
 
 
@@ -22,7 +21,7 @@ class ElementBasis:
     @cached_property
     def mass(self):
         """Return the consistent nodal mass matrix in square metres."""
-        return self.space.mass().to_scipy()
+        return self.space.mass()
 
     @cached_property
     def dilation(self):
@@ -32,6 +31,7 @@ class ElementBasis:
         the second by the outward normal dotted with position and edge
         length. The outer Dirichlet trace vanishes.
         """
+        from OptiFEM import SparseMatrix
         cells = self.space.cells
         vertices = cells[:, :3]
         endpoints = np.stack((vertices, np.roll(vertices, -1, axis=1)), axis=2).reshape(-1, 2)
@@ -56,7 +56,7 @@ class ElementBasis:
             local = np.array([[2, 1], [1, 2]]) / 6
         rows, columns = np.broadcast_arrays(nodes[:, :, None], nodes[:, None, :])
         data = weights[:, None, None] * local
-        return coo_matrix((data.ravel(), (rows.ravel(), columns.ravel())), shape=(len(points),) * 2).tocsr()
+        return SparseMatrix.from_coo(size=len(points), rows=rows.ravel(), columns=columns.ravel(), values=data.ravel())
 
 
 @dataclass(eq=False, kw_only=True)
@@ -71,9 +71,11 @@ class ElementMode:
     solver_number: int
     eigenvalues: np.ndarray
     label: str
+    store: object = None
+    tracked_index: int = 0
 
     def __post_init__(self):
-        if self.fields.shape != (len(self.basis.space.points), len(self.itr_list)) or not np.isfinite(self.fields).all():
+        if self.store is None and (self.fields.shape != (len(self.basis.space.points), len(self.itr_list)) or not np.isfinite(self.fields).all()):
             raise ValueError("Invalid nodal fields.")
         if self.eigenvalues.shape != self.itr_list.shape or not np.all(np.isfinite(self.eigenvalues) & (self.eigenvalues < 0)):
             raise ValueError("Expected one negative eigenvalue per slice.")
@@ -135,7 +137,10 @@ class ElementMode:
         gap = left - right
         if np.any(np.abs(gap) <= 64 * np.finfo(float).eps * np.maximum(left, right)):
             raise ValueError("Individual coupling is undefined within a degenerate eigenspace.")
-        overlap = np.sum(self.fields * (self.basis.dilation @ other.fields), axis=0) * self.itr_list**2
+        if self.store is None:
+            overlap = np.sum(self.fields * (self.basis.dilation @ other.fields), axis=0) * self.itr_list**2
+        else:
+            overlap = self.store.overlaps[self.solver_number][:, self.tracked_index, other.tracked_index]
         return -0.5j * self.model_parameters.wavenumber**2 * overlap / (gap * np.sqrt(left * right))
 
     def get_beating_length_with_mode(self, other):
@@ -155,8 +160,21 @@ class ElementMode:
             raise RuntimeError("Field interpolation failed on the output grid.")
         return data
 
+    def nodal_field(self, *, step):
+        """Read a retained native field, including a sparse checkpoint if available."""
+        if self.fields is not None:
+            return self.fields[:,step]
+        if not -len(self.itr_list) <= step < len(self.itr_list):
+            raise IndexError(step)
+        key = (self.solver_number, step % len(self.itr_list))
+        if key not in self.store.checkpoints:
+            raise ValueError("No field was retained at this step.")
+        return self.store.checkpoints[key][:,self.tracked_index]
+
     def get_fields(self):
         """Sample on demand, returning (slices, y, x) in inverse metres."""
+        if self.fields is None:
+            raise ValueError("Full fields were not retained.")
         return np.stack([self.sample(values=column) for column in self.fields.T])
 
     def get_field_interpolation(self, itr):

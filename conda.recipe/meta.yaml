@@ -38,11 +38,10 @@ requirements:
     - matplotlib-base >=3.8
     - plotly >=6.1.1
     - martinpdes::fiberfusing >=3,<4
-    - martinpdes::pyfinitdiff >=3,<4
     - numpy >=2.0,<3  # [py<314]
     - numpy >=2.3.3,<3  # [py>=314]
-    - pyvista
-    - scipy >=1.14
+    - martinpdes::optifem >=0.35,<0.36  # [py>=312]
+    - shapely >=2
     - pydantic
     - tabulate
     - pathvalidate
@@ -50,8 +49,8 @@ requirements:
 about:
   home: https://github.com/MartinPdeS/SuPyMode
   license: MIT
-  summary: "A package for light propagation in fiber optics component."
-  description: SuPyMode is a library that uses Finite-difference and coupled mode theory to simulate light propagation in fiber optics tapered components.
+  summary: "Simulate light propagation and design tapered fiber-optic devices in Python."
+  description: SuPyMode is a library that uses scalar finite elements, finite differences and coupled-mode theory to simulate light propagation in fiber optics tapered components.
   dev_url: https://github.com/MartinPdeS/SuPyMode
   doc_url: https://martinpdes.github.io/SuPyMode/
   license_file: LICENSE

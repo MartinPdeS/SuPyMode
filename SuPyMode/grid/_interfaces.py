@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import numpy
 import shapely
 from FiberFusing.coordinate_system import CoordinateSystem
-from scipy.spatial import Delaunay, cKDTree
+
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -92,16 +92,20 @@ def fit_interfaces(*, bundle, wavelength, grid):
         points = numpy.vstack((points, candidates[clearance > 1e-8]))
     axis = numpy.arange(1, coarse) / coarse
     interior = numpy.stack(numpy.meshgrid(axis, axis), axis=-1).reshape(-1, 2)
-    distance, _ = cKDTree(points).query(interior)
+    tree = shapely.STRtree(shapely.points(points))
+    distance = shapely.distance(shapely.points(interior), tree.geometries[tree.nearest(shapely.points(interior))])
     points = numpy.vstack((points, interior[distance > 0.6 / coarse]))
 
     # Split any constraint missing from the Delaunay graph. Never silently
     # assign a single material to a triangle crossing an unresolved interface.
     for _ in range(24):
-        triangulation = Delaunay(points)
-        offsets, neighbors = triangulation.vertex_neighbor_vertices
-        starts = numpy.repeat(numpy.arange(len(points)), numpy.diff(offsets))
-        present = numpy.isin(edges[:, 0] * len(points) + edges[:, 1], starts * len(points) + neighbors)
+        triangles = shapely.delaunay_triangles(shapely.multipoints(points))
+        corners = shapely.get_coordinates(triangles).reshape(-1, 4, 2)[:, :3]
+        lookup = {tuple(point): index for index, point in enumerate(points)}
+        cells = numpy.array([lookup[tuple(point)] for point in corners.reshape(-1, 2)]).reshape(-1, 3)
+        neighbors = numpy.roll(cells, 1, axis=1)
+        keys = numpy.minimum(cells, neighbors) * len(points) + numpy.maximum(cells, neighbors)
+        present = numpy.isin(edges.min(axis=1) * len(points) + edges.max(axis=1), keys)
         if present.all():
             break
         first, last = edges[~present].T
@@ -112,7 +116,6 @@ def fit_interfaces(*, bundle, wavelength, grid):
     else:
         raise ValueError("Unable to resolve touching material boundaries. Check the bundle geometry.")
 
-    cells = triangulation.simplices
     centres = points[cells].mean(axis=1)
     indices = numpy.full(len(cells), regions[0].index, dtype=float)
     for polygon, region in zip(polygons, regions[1:], strict=True):

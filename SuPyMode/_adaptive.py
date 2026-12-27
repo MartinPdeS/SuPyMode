@@ -161,6 +161,7 @@ def solve_adaptive(
     max_slices,
     auto_label,
     adaptive=True,
+    store=None,
 ) -> ModeSet:
     """Probe each candidate slice once and finalize the accepted common grid.
 
@@ -196,7 +197,15 @@ def solve_adaptive(
         _Sample(s.ratio, s.fields[:, :n_modes].copy(), s.eigenvalues[:n_modes].copy(), s.mass)
         for s in first
     ]
-    accepted = [[_Match(sample, numpy.ones(n_modes)) for sample in first]]
+    accepted = []
+    def accept(matches):
+        """Keep tracking metadata after writing the current fields."""
+        if store is not None:
+            for sector, match in enumerate(matches):
+                store.append(solver=solvers[sector], sample=match.sample, sector=sector, step=len(accepted))
+            matches = [_Match(_Sample(m.sample.ratio, None, m.sample.eigenvalues), m.overlaps) for m in matches]
+        accepted.append(matches)
+    accept([_Match(sample, numpy.ones(n_modes)) for sample in first])
     unresolved = []
     # Cap bisection depth independently of the overall budget so a single
     # crossing cannot consume every available probe.
@@ -209,13 +218,13 @@ def solve_adaptive(
             for a, b in zip(left, raw_right, strict=True)
         ]
         if not adaptive:
-            accepted.append(right)
+            accept(right)
             return [match.sample for match in right]
         start, end = left[0].ratio, right[0].sample.ratio
         midpoint = (start + end) / 2
         if evaluated >= probe_limit or midpoint in (start, end):
             unresolved.append([float(start), float(end)])
-            accepted.append(right)
+            accept(right)
             return [match.sample for match in right]
 
         endpoint_guesses = (
@@ -256,10 +265,10 @@ def solve_adaptive(
                     depth=depth + 1,
                 )
             unresolved.append([float(start), float(end)])
-            accepted.append(middle)
+            accept(middle)
             right = via_middle
 
-        accepted.append(right)
+        accept(right)
         return [match.sample for match in right]
 
     previous = first
@@ -278,7 +287,7 @@ def solve_adaptive(
     mode_set = ModeSet(model_parameters=parameters)
     for sector, native in enumerate(solvers):
         tracked = [matches[sector] for matches in accepted]
-        fields = [
+        fields = store if store is not None else [
             numpy.column_stack([match.sample.fields[:, mode] for match in tracked])
             for mode in range(n_modes)
         ]

@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 import numpy
-from scipy.ndimage import distance_transform_edt, map_coordinates, maximum_filter, minimum_filter
+from SuPyMode._numerics import bilinear, interface_distance
 from FiberFusing import FiberBundle
 from SuPyMode.units import Quantity, ureg, validate_quantity
 from .base import Grid
@@ -118,10 +118,10 @@ class FiniteElement(Grid):
             raise ValueError("Too many refinement_levels for this FEM resolution.")
         if refinement_levels:
             # Detect interfaces before coarsening so small sampled cores survive.
-            contrast = maximum_filter(mesh, size=3) - minimum_filter(mesh, size=3)
+            contrast = numpy.ptp(numpy.lib.stride_tricks.sliding_window_view(numpy.pad(mesh, 1, mode="edge"), (3, 3)), axis=(-2, -1))
             interface = contrast > 32 * numpy.finfo(float).eps * mesh.max()
             if interface.any():
-                distance = distance_transform_edt(~interface, sampling=spacing[::-1])
+                distance = interface_distance(interface=interface, spacing=spacing)
                 factor = 2**refinement_levels
                 shape = tuple((count + factor - 1) // factor for count in shape)
             else:
@@ -134,7 +134,7 @@ class FiniteElement(Grid):
             radius = 1.5 * numpy.max(size / shape) / 2**level
             for _ in range(2):
                 centres = space.points[space.cells].mean(axis=1) / spacing
-                distances = map_coordinates(distance, centres.T[::-1], order=1, mode="nearest")
+                distances = bilinear(data=distance, coordinates=centres)
                 space = space.refine(marked=distances <= radius)
 
         return space

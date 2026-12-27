@@ -9,20 +9,28 @@ SuPyMode
    :alt: SuPyMode logo
    :width: 100%
 
-A package for light propagation in fiber optics.
+Simulate light propagation and design tapered fiber-optic devices in Python.
 
 |mps-pypi| |mps-downloads| |mps-pypi-release|
 
 |mps-conda| |mps-conda-downloads| |mps-conda-release|
 
-Compute guided supermodes along a tapered optical component and study how a changing
-cross-section couples them. Preview Cartesian finite differences or fit
-triangular finite elements to a FiberFusing bundle before solving.
+How much light launched into one fiber reaches its neighbor? SuPyMode solves
+the guided supermodes of a tapered device, tracks their coupling and predicts
+the complex field at each output. Reuse the same modes to compare taper
+profiles or fit a device to target port powers.
 
-See the `usage guide <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/USAGE.rst>`__ for further examples and implementation details.
-Open the `project notebook in Colab <https://colab.research.google.com/github/MartinPdeS/SuPyMode/blob/master/notebook.ipynb>`__.
+`Device design guide <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/source/guide.rst#design-a-scalar-device>`__ ·
+`Runnable examples <https://github.com/MartinPdeS/SuPyMode/tree/HEAD/docs/examples>`__ ·
+`Paper <https://opg.optica.org/optcon/abstract.cfm?uri=optcon-3-2-242>`__
 
 |mps-docs| |mps-python|
+
+.. figure:: https://raw.githubusercontent.com/MartinPdeS/SuPyMode/HEAD/docs/images/port-transfer.png
+
+   Light beating between two fused SMF28 cores. The upper panel shows the
+   simulated intensity through the center of the fiber. The curves show
+   power collected by each Gaussian port as a fraction of the incident power.
 
 Installation
 ------------
@@ -41,43 +49,39 @@ Requires Python ``>=3.11``.
 
    conda install -c martinpdes supymode
 
-Solve a two-core fiber taper
-----------------------------
+Launch light into one core
+--------------------------
 
-Solve two fused SMF28 fibers at 1550 nm. Start at 15% of catalog size
-and taper to 97% of that starting size.
+Use Python 3.12 or later for this example. Start with two SMF28 fibers
+scaled to 15% of catalog size. Reduce their transverse dimensions by
+another 3% along a 4 mm taper and sample the field at 201 positions.
 
 .. code-block:: python
 
+   import numpy as np
    from FiberFusing import Fiber, FiberBundle
-   from SuPyMode import Boundaries, ModeSolver, ureg
-   from SuPyMode.grid import FiniteDifference
+   from SuPyMode import Boundaries, ModeSolver, Port, ureg
+   from SuPyMode.grid import FiniteElement
 
    bundle = FiberBundle.linear(
        fiber=Fiber.from_catalog(name="SMF28"), count=2, fusion_degree=0.4,
        scale=0.15, pitch_scale=0.15, core_scale=0.15,
    )
-   modes = ModeSolver(
-       cross_section=bundle, wavelength=1550 * ureg.nanometer,
-       grid=FiniteDifference(resolution=81), boundaries=[Boundaries()],
+   solver = ModeSolver(
+       cross_section=bundle, wavelength=1550 * ureg.nm,
+       grid=FiniteElement(resolution=61), boundaries=[Boundaries()],
        n_modes=2, inverse_taper_ratio_end=0.97, auto_label=False,
-   ).solve()
+   )
+   modes = solver.solve()
+   taper = bundle.taper(length=4e-3, waist_ratio=0.97)
+   ports = [Port.from_core(core=i, waist=4 * ureg.um) for i in range(2)]
+   result = modes.propagate(
+       taper=taper, launch=ports[0], method="magnus4",
+       t_eval=np.linspace(0, 4, 201) * ureg.mm,
+   )
+   print([round(float(result.power_for(port)[-1]), 3) for port in ports])
 
-   # %%
-   modes.plot_geometry(show_grid=True)
-
-   # %%
-   modes.plot_field(slice_list=[0, -1])
-
-   # %%
-   modes.plot_index()
-
-.. figure:: https://raw.githubusercontent.com/MartinPdeS/SuPyMode/HEAD/docs/images/two_core_taper.png
-
-   Each column shows one supermode. The rows show its signed field at
-   the input and output. Red and blue indicate opposite signs.
-
-`View the example source <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/examples/workflow/plot_two_core_taper.py>`__.
+`View the example source <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/development/quickstart.py>`__.
 
 Documentation
 -------------
@@ -85,12 +89,68 @@ Documentation
 Use the `SuPyMode documentation <https://martinpdes.github.io/SuPyMode/>`__ to work through
 examples and look up the inputs and return values of individual functions.
 
-Explore the solver
-------------------
+Read the result
+---------------
 
-For fitted triangles, install ``SuPyMode[fem]`` on Python 3.12 or later.
-See the `grid comparison <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/examples/workflow/plot_bundle_grids.py>`__
-and `3D propagation example <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/examples/propagation/plot_mode_animation.py>`__.
+Expect about **9.7% at port 0** and **42.0% at port 1**. The two retained
+supermodes capture about 70% of the incident Gaussian launch. Each output
+port measures an overlap with its own profile, so summing the readings
+does not measure total guided power. Check conservation within the
+retained basis separately.
+
+.. code-block:: python
+
+   print(result.total_power[[0, -1]])
+   print(modes.validate(propagation=result))
+
+`Reproduce the figure <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/development/plot_quickstart.py>`__
+or `inspect the underlying mode fields <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/examples/workflow/plot_two_core_taper.py>`__.
+
+Design a coupler across a wavelength band
+-----------------------------------------
+
+Continue from the quickstart. Solve at five wavelengths, then fit one
+taper profile to the same pair of power targets across the band.
+
+.. code-block:: python
+
+   from SuPyMode import WavelengthSweep
+
+   spectrum = WavelengthSweep(
+       solver=solver, wavelengths=np.linspace(1540, 1560, 5) * ureg.nm,
+   ).solve()
+   design = spectrum.optimize_taper(
+       input_port=ports[0], output_ports=ports,
+       target_power=[0.30, 0.20], maximum_length=4 * ureg.mm,
+   )
+   print(design.status, design.power)
+   design.plot_profile()
+
+Inspect the termination status and independently propagated powers at
+every wavelength. Refine the mesh, retained modes and longitudinal
+sampling before interpreting small differences between designs.
+
+Choose your next calculation
+----------------------------
+
+* **Compare discretizations.** `Preview fitted triangles and Cartesian grids <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/examples/workflow/plot_bundle_grids.py>`__ on the same bundle.
+* **Measure crosstalk.** Call ``modes.port_transfer(taper=taper, inputs=ports, outputs=ports)`` for the complex matrix in output-by-input order.
+* **Study dispersion.** Plot ``spectrum.plot_group_index()`` or ``spectrum.plot_dispersion()`` and check tracking with ``spectrum.overlaps``.
+* **Reduce memory use.** Use ``solver.solve(storage="observables")`` for modal propagation without saved fields. Keep full fields for spatial ports.
+* **Export results.** Install ``SuPyMode[data]`` and use ``spectrum.to_xarray().to_zarr("spectrum.zarr")``.
+
+Moving to SuPyMode 5
+--------------------
+
+On Python 3.12 and later, omitting ``grid`` selects scalar OptiFEM.
+Python 3.11 retains finite differences. Set the grid explicitly for
+reproducibility. Import ``Boundaries`` and ``BoundaryValue`` from ``SuPyMode``.
+The built-in propagators are ``RK45``, ``midpoint``, ``magnus4`` and
+``adaptive_magnus``. SciPy-specific integration callbacks are unsupported.
+
+The scalar model assumes uniform transverse scaling and excludes
+polarization and radiation loss. Core ports use Gaussian templates.
+Use ``Port.from_field`` for a measured or independently solved input.
 
 Citation
 --------

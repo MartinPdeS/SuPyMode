@@ -204,7 +204,7 @@ class Field:
         from SuPyMode._fem_mode import ElementMode
 
         if isinstance(self.supermode, ElementMode) and "data" not in self.__dict__:
-            fields = numpy.stack([self.supermode.sample(values=self.supermode.fields[:, index]) for index in slice_list])
+            fields = numpy.stack([self.supermode.sample(values=self.supermode.nodal_field(step=index)) for index in slice_list])
         else:
             fields = numpy.take(self.data, slice_list, axis=0)
         if add_symmetries:

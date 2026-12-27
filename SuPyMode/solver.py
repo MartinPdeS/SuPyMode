@@ -2,13 +2,15 @@
 
 from dataclasses import fields, dataclass, field, replace
 from typing import Literal, Sequence
+import sys
 import numpy
-from SuPyMode._longitudinal import BundleTaper
+from SuPyMode._longitudinal import BundleProfile, BundleTaper
 from FiberFusing import FiberBundle
-from PyFinitDiff import Boundaries, BoundaryValue
+from SuPyMode.grid.stencil import Boundaries, BoundaryValue
 from SuPyMode._adaptive import solve_adaptive
 from SuPyMode._reduction import ReducedBasis
 from SuPyMode._convergence import Convergence
+from SuPyMode.validation import reliable
 from SuPyMode._solver import _EigenmodeSolver
 from SuPyMode.cross_section import CrossSection
 from SuPyMode.grid import FiniteDifference, FiniteElement, Mesh
@@ -29,11 +31,12 @@ class ConvergencePoint:
     """
 
     parameter: str
-    value: int
+    value: int | float
     output_power: float
     total_power: float
     change: float
     weakest_match: float | None
+    reliable: bool = True
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -49,12 +52,17 @@ class ConvergenceReport:
     baseline_power: float
     points: tuple[ConvergencePoint, ...]
     power_tolerance: float
+    baseline_reliable: bool = True
 
     @property
     def within_tolerance(self) -> bool:
         """Whether the last observed change of each sweep meets the tolerance."""
         final_changes = {point.parameter: point.change for point in self.points}
-        return all(change <= self.power_tolerance for change in final_changes.values())
+        return (
+            self.baseline_reliable
+            and all(point.reliable and point.weakest_match is None for point in self.points)
+            and all(change <= self.power_tolerance for change in final_changes.values())
+        )
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -69,12 +77,12 @@ class ModeSolver:
         Positive vacuum wavelength as a length quantity.
     boundaries : sequence of Boundaries
         Boundary conditions for each independent symmetry solve.
-    grid : FiniteDifference or FiniteElement
-        Transverse discretization. FEM requires zero exterior boundaries.
+    grid : FiniteDifference or FiniteElement, optional
+        Defaults to scalar FEM on Python 3.12+ and finite differences on Python 3.11.
     auto_convergence : Convergence, optional
         Refine the transverse grid until successive observables stabilize.
     accelerated : bool, optional
-        Use symmetric sparse factorization ordering for FEM.
+        Use two OptiFEM assembly workers on full-domain solves.
     reduction : ReducedBasis, optional
         Reuse FEM snapshots with a full-space residual check.
     n_modes : int, optional
@@ -109,7 +117,7 @@ class ModeSolver:
     cross_section: CrossSection | FiberBundle
     wavelength: Quantity
     boundaries: Sequence[Boundaries]
-    grid: FiniteDifference | FiniteElement
+    grid: FiniteDifference | FiniteElement = field(default_factory=lambda: (FiniteElement if sys.version_info >= (3, 12) else FiniteDifference)(resolution=81))
     auto_convergence: Convergence | None = None
     accelerated: bool = True
     reduction: ReducedBasis | None = None
@@ -168,8 +176,15 @@ class ModeSolver:
             raise TypeError("grid must be a FiniteDifference or FiniteElement configuration.")
         if isinstance(self.cross_section, CrossSection) and self.grid.padding.m_as("meter"):
             raise ValueError("Grid padding is only supported for FiberBundle.")
-        if isinstance(self.grid, FiniteElement) and any(face != BoundaryValue.ZERO for boundary in boundaries for pair in boundary.pairs[:2] for face in pair):
-            raise ValueError("FEM requires zero boundaries on all four faces.")
+        if isinstance(self.grid, FiniteElement):
+            for boundary in boundaries:
+                for axis, pair in zip(("x_bounds", "y_bounds"), boundary.pairs[:2]):
+                    bounds = getattr(self.cross_section, axis, None)
+                    for side, face in enumerate(pair):
+                        if face == BoundaryValue.ZERO:
+                            continue
+                        if isinstance(self.cross_section, FiberBundle) or (isinstance(bounds, Quantity) and bounds.m_as("meter")[side] != 0):
+                            raise ValueError("Use zero boundaries except at a mirror through the origin on a reduced CrossSection.")
         object.__setattr__(self, "boundaries", boundaries)
         if self.slice_algorithm not in ("adaptive", "linear"):
             raise ValueError("slice_algorithm must be 'linear' or 'adaptive'.")
@@ -205,8 +220,28 @@ class ModeSolver:
         space = self.grid.function_space(linear=linear) if linear is not None else None
         return Mesh.from_geometry(geometry=geometry, space=space, element_index=getattr(geometry, "element_index", None))
 
-    def solve(self) -> ModeSet:
-        """Solve on a fresh mesh and return tracked modes and the final grid."""
+    def solve(self, *, storage="full", storage_path=None, checkpoint_stride=10, on_slice=None) -> ModeSet:
+        """Solve for tracked modes on a fresh transverse mesh.
+
+        Parameters
+        ----------
+        storage : str, optional
+            Full fields by default. FEM also supports observables, checkpoints,
+            disk and streaming with fixed transverse settings.
+        storage_path : path-like, optional
+            New directory for raw disk-backed fields.
+        checkpoint_stride : int, optional
+            Keep every nth accepted field and both endpoints.
+        on_slice : callable, optional
+            Streaming callback receiving sector, step, ratio, fields (nodes,
+            tracked modes) in inverse metres and beta in inverse metres.
+        """
+        store = None
+        if storage != "full":
+            from SuPyMode.storage import SliceStore
+            if not isinstance(self.grid, FiniteElement) or self.auto_convergence is not None:
+                raise ValueError("Incremental storage requires FEM with a fixed transverse refinement configuration.")
+            store = SliceStore(policy=storage, directory=storage_path, stride=checkpoint_stride, callback=on_slice)
         if self.auto_convergence is not None:
             return self.auto_convergence.run(solver=self)
         section = self.cross_section
@@ -261,7 +296,7 @@ class ModeSolver:
                 solvers.append(native)
             max_slices = self.adaptive_max_slices if self.adaptive_max_slices is not None else max(257, 2 * self.n_slices - 1)
             result = solve_adaptive(
-                solvers=solvers,
+                solvers=solvers, store=store,
                 adaptive=self.slice_algorithm == "adaptive",
                 wavelength=self.wavelength,
                 seed_grid=grid,
@@ -322,6 +357,8 @@ class ModeSolver:
                 result.solve_settings["eigensolver_calls"] += pilot_calls
         result.grid = Mesh.from_geometry(geometry=geometry, space=native.space if linear is not None else None,
                                          element_index=native.element_index if linear is not None else None)
+        if store is not None:
+            result.solve_settings["storage"] = storage
         result._bundle = section if isinstance(section, FiberBundle) else None
         return result
 
@@ -332,6 +369,7 @@ class ModeSolver:
         launch_label: str,
         output_label: str,
         resolutions: Sequence[int] = (),
+        paddings: Sequence[Quantity] = (),
         slice_counts: Sequence[int] = (),
         mode_counts: Sequence[int] = (),
         power_tolerance: float = 1e-3,
@@ -345,6 +383,8 @@ class ModeSolver:
         launch_label, output_label : str
             Unique labels present in every solve. Assign meaningful physical
             labels before comparing results across discretizations.
+        paddings : sequence of Quantity, optional
+            Increasing FiberBundle margins. Reported values are metres.
         resolutions, slice_counts, mode_counts : sequence of int, optional
             Increasing settings above the configured baseline.
         power_tolerance : float, optional
@@ -357,6 +397,7 @@ class ModeSolver:
         """
         sweeps = {
             "resolution": tuple(resolutions),
+            "padding": tuple(paddings),
             "n_slices": tuple(slice_counts),
             "n_modes": tuple(mode_counts),
         }
@@ -371,11 +412,21 @@ class ModeSolver:
             raise ValueError("Disable random perturbations for a fixed-geometry convergence study.")
         validate_annotation(power_tolerance, annotation=NoUnit[Scalar, Finite, Positive], name="power_tolerance")
         for parameter, values in sweeps.items():
+            if parameter == "padding":
+                previous = self.grid.padding
+                for padding in values:
+                    validate_quantity(padding, unit="meter", name="padding", registry=ureg, shape=(), positive=True)
+                    if padding <= previous or not isinstance(section, FiberBundle):
+                        raise ValueError("Use increasing paddings with FiberBundle.")
+                    previous = padding
+                continue
             ordered = (self.grid.resolution if parameter == "resolution" else getattr(self, parameter), *values)
             if any(type(value) is not int for value in values) or any(lower >= upper for lower, upper in zip(ordered, ordered[1:])):
                 raise ValueError(f"Refinements for {parameter} must increase from the baseline.")
 
-        if isinstance(taper, BundleTaper):
+        if isinstance(taper, BundleProfile):
+            length = taper.distance[-1]
+        elif isinstance(taper, BundleTaper):
             length = taper.length
         else:
             taper.initialize()
@@ -389,18 +440,22 @@ class ModeSolver:
             result = modes.propagate(taper=taper, launch=launch, t_eval=endpoint)
             return float(result.power_for(output)[-1]), float(result.total_power[-1])
 
-        baseline, _ = measure(self.solve())
+        starting = self.solve()
+        baseline, total = measure(starting)
+        baseline_reliable = reliable(modes=starting) and abs(total - 1) <= 1e-5
+        del starting
         points = []
         for parameter, values in sweeps.items():
             previous = baseline
             for value in values:
-                changes = {"grid": replace(self.grid, resolution=value)} if parameter == "resolution" else {parameter: value}
+                changes = {"grid": replace(self.grid, **{parameter: value})} if parameter in ("resolution", "padding") else {parameter: value}
                 modes = replace(self, **changes).solve()
                 power, total = measure(modes)
                 points.append(
                     ConvergencePoint(
                         parameter=parameter,
-                        value=value,
+                        value=value.m_as("meter") if parameter == "padding" else value,
+                        reliable=reliable(modes=modes) and abs(total - 1) <= 1e-5,
                         output_power=power,
                         total_power=total,
                         change=abs(power - previous),
@@ -412,6 +467,7 @@ class ModeSolver:
             launch_label=launch_label,
             output_label=output_label,
             baseline_power=baseline,
+            baseline_reliable=baseline_reliable,
             points=tuple(points),
             power_tolerance=power_tolerance,
         )

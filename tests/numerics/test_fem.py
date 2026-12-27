@@ -9,7 +9,6 @@ from SuPyMode import ModeSet, Boundaries, BoundaryValue, CrossSection, ModeSolve
 from SuPyMode.cross_section import GenericFiber
 
 fem = pytest.importorskip("OptiFEM")
-pytest.importorskip("scipy")
 
 
 @pytest.fixture

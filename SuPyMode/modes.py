@@ -7,10 +7,11 @@ from itertools import combinations, product
 from pathlib import Path
 from typing import List, Optional
 import numpy
-from scipy.integrate import solve_ivp
-from scipy.interpolate import interp1d
+from SuPyMode._numerics import interp1d
 from SuPyMode._longitudinal import BundleProfile, BundleTaper
 from SuPyMode.grid import Mesh
+from SuPyMode.ports import Port, PortTransfer
+from SuPyMode.integrators import exponential_solve, solve_ivp
 from SuPyMode.model_parameters import ModelParameters
 from SuPyMode.propagation import ModalTransfer, ModeChannel, Propagation
 from SuPyMode.supermode import SUPERMODE
@@ -508,7 +509,7 @@ class ModeSet(ModeSetPlots):
         *,
         taper: Taper | BundleTaper,
         initial_amplitude: NoUnit[Vector, Finite] | None = None,
-        launch: SUPERMODE | None = None,
+        launch: SUPERMODE | Port | None = None,
         max_step: Length[Scalar, Finite, Positive] | None = None,
         first_step: Length[Scalar, Finite, Positive] | None = None,
         t_eval: Length[Vector, Finite] | None = None,
@@ -527,7 +528,7 @@ class ModeSet(ModeSetPlots):
         initial_amplitude : array_like of complex, optional
             One dimensionless amplitude per mode in the current mode order.
             Supply exactly one of `initial_amplitude` and `launch`.
-        launch : SUPERMODE, optional
+        launch : SUPERMODE or Port, optional
             A mode from this solve to launch with unit amplitude. All other
             modes start at zero amplitude.
         max_step : Quantity, optional
@@ -539,13 +540,13 @@ class ModeSet(ModeSetPlots):
         add_coupling : bool, optional
             Whether to add coupling to the transmission matrix (default is True).
         method : str, optional
-            Integration method to be used by the solver (default is 'RK45').
+            Use RK45, midpoint, magnus4 or adaptive_magnus.
         rotating_frame : bool, optional
             Remove a constant common propagation constant during integration and
             restore its phase in the output. Events and custom Jacobians use
             laboratory-frame integration so callbacks receive physical amplitudes.
         **kwargs : dict
-            Additional solve_ivp options. Callbacks receive numerical distances in metres.
+            Relative and absolute integration tolerances (rtol, atol).
 
         Returns
         -------
@@ -560,7 +561,10 @@ class ModeSet(ModeSetPlots):
         """
         if (initial_amplitude is None) == (launch is None):
             raise ValueError("Supply exactly one of launch and initial_amplitude.")
-        if launch is not None:
+        if isinstance(launch, Port):
+            profile = self._resolve_profile(taper=taper)
+            initial_amplitude = launch.project(modes=self, ratio=profile.itr_list[0])
+        elif launch is not None:
             for index, mode in enumerate(self.supermodes):
                 if mode is launch:
                     initial_amplitude = numpy.zeros(len(self.supermodes), dtype=complex)
@@ -599,11 +603,6 @@ class ModeSet(ModeSetPlots):
 
         distance = numpy.asarray(taper.distance)
         taper_ratio = numpy.asarray(taper.itr_list)
-        rotating_frame = (
-            rotating_frame
-            and kwargs.get("events") is None
-            and kwargs.get("jac") is None
-        )
         reference_beta = 0.0
         if rotating_frame:
             indices = numpy.arange(len(initial_amplitude))
@@ -636,7 +635,7 @@ class ModeSet(ModeSetPlots):
         kwargs.setdefault("rtol", 1e-8)
         kwargs.setdefault("atol", 1e-10)
 
-        def model(z, y):
+        def generator(z):
             itr = z_to_itr(z)
             if isinstance(taper, BundleProfile):
                 itr = numpy.clip(itr, *itr_bounds)
@@ -648,17 +647,29 @@ class ModeSet(ModeSetPlots):
                     segment = min(numpy.searchsorted(distance, z, side="right") - 1, len(slope) - 1)
                     contraction = slope[segment]
                 matrix = matrix + itr_to_coupling(itr) * (contraction / itr)
-            return 1j * matrix @ y
+            return 1j * matrix
 
-        sol = solve_ivp(
-            fun=model,
-            y0=initial_amplitude,
-            t_span=[distance[0], distance[-1]],
-            method=method,
-            vectorized=True,
-            max_step=max_step_meters,
-            **kwargs,
-        )
+        simultaneous = kwargs.pop("_all_launches", False)
+        initial = numpy.eye(len(self), dtype=complex) if simultaneous else initial_amplitude
+
+        def model(z, y):
+            operator = generator(z)
+            if simultaneous:
+                return (operator @ y.reshape(len(self), len(self))).ravel()
+            return operator @ y
+
+        if method in ("midpoint", "magnus4", "adaptive_magnus"):
+            if first_step is not None:
+                raise ValueError("first_step applies only to RK45.")
+            sol = exponential_solve(
+                generator=generator, initial=initial, knots=numpy.union1d(distance, sub_distance),
+                method=method, max_step=max_step_meters, **kwargs,
+            )
+        else:
+            sol = solve_ivp(
+                fun=model, y0=initial.ravel(), knots=distance if add_coupling else (), t_span=[distance[0], distance[-1]],
+                method=method, vectorized=not simultaneous, max_step=max_step_meters, **kwargs,
+            )
 
         if not sol.success:
             raise RuntimeError(f"Propagation failed: {sol.message}")
@@ -666,6 +677,8 @@ class ModeSet(ModeSetPlots):
         if not len(sol.t):
             raise RuntimeError("Propagation returned no requested output distances.")
         amplitudes = sol.y * numpy.exp(1j * reference_beta * (sol.t - distance[0]))
+        if simultaneous:
+            return amplitudes[:, -1].reshape(len(self), len(self))
         launch_power = numpy.vdot(initial_amplitude, initial_amplitude).real
         power = numpy.sum(numpy.abs(amplitudes) ** 2, axis=0)
         if not numpy.allclose(power, launch_power, rtol=1e-5, atol=0):
@@ -674,7 +687,7 @@ class ModeSet(ModeSetPlots):
             )
 
         return Propagation(
-            mode_set=self,
+            launch_power=float(launch_power),            mode_set=self,
             amplitudes=amplitudes,
             distance=sol.t * ureg.meter,
             taper=source_taper,
@@ -832,6 +845,8 @@ class ModeSet(ModeSetPlots):
         """Save the solved fields and settings in a versioned NumPy archive."""
         from SuPyMode._mode_archive import save_modes
 
+        if self.solve_settings.get("storage") in ("streaming","checkpoints","observables"):
+            raise ValueError("Archive export requires full fields. Use to_xarray for observables.")
         return save_modes(mode_set=self, filename=filename)
 
     @classmethod
@@ -844,12 +859,31 @@ class ModeSet(ModeSetPlots):
         except (AttributeError, KeyError, TypeError, OverflowError) as error:
             raise ValueError("Malformed SuPyMode mode archive.") from error
 
+    def to_xarray(self, *, include_fields=False):
+        """Return labelled modal observables and optional Cartesian fields."""
+        from SuPyMode.storage import dataset
+        return dataset(modes=self, include_fields=include_fields)
+
+    def validate(self, **options):
+        """Check eigenpair residuals, orthogonality, tracking and optional propagation power."""
+        from SuPyMode.validation import assess
+        return assess(modes=self, **options)
+
+    def port_transfer(self, *, taper, inputs, outputs, **options):
+        """Project the modal transfer onto ordered spatial input and output ports."""
+        profile = self._resolve_profile(taper=taper)
+        inputs, outputs = tuple(inputs), tuple(outputs)
+        launch = numpy.column_stack([port.project(modes=self, ratio=profile.itr_list[0]) for port in inputs])
+        collect = numpy.column_stack([port.project(modes=self, ratio=profile.itr_list[-1]) for port in outputs])
+        matrix = self.transfer_matrix(taper=profile, **options).amplitudes
+        return PortTransfer(amplitudes=collect.conj().T @ matrix @ launch, inputs=inputs, outputs=outputs)
+
     def transfer_matrix(
         self, *, taper: Taper | BundleTaper, add_coupling: bool = True,
         max_step: Length[Scalar, Finite, Positive] | None = None,
         method: str = "RK45", rtol: float = 1e-8, atol: float = 1e-10,
     ) -> ModalTransfer:
-        """Propagate each unit modal launch and collect its output amplitudes.
+        """Integrate all modal launches together and return the final amplitudes.
 
         Parameters
         ----------
@@ -878,14 +912,11 @@ class ModeSet(ModeSetPlots):
             ModeChannel(label=mode.label, mode_number=mode.mode_number, solver_number=mode.solver_number)
             for mode in self.supermodes
         )
-        columns = [
-            self.propagate(
-                taper=taper, launch=mode, t_eval=endpoint,
-                add_coupling=add_coupling, max_step=max_step, method=method, rtol=rtol, atol=atol,
-            ).amplitudes[:, -1]
-            for mode in self.supermodes
-        ]
-        return ModalTransfer(amplitudes=numpy.column_stack(columns), output_modes=basis, input_modes=basis)
+        amplitudes = self.propagate(
+            taper=taper, launch=self[0], t_eval=endpoint, _all_launches=True,
+            add_coupling=add_coupling, max_step=max_step, method=method, rtol=rtol, atol=atol,
+        )
+        return ModalTransfer(amplitudes=amplitudes, output_modes=basis, input_modes=basis)
 
     @parse_filename
     def export_data(

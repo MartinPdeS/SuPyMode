@@ -2,7 +2,7 @@
 
 import numpy
 from FiberFusing import taper as longitudinal
-from scipy.optimize import brentq
+
 
 
 BundleTaper = longitudinal.Taper | longitudinal.TaperSequence
@@ -40,5 +40,12 @@ class BundleProfile:
             # A join rounded one ulp past a modal node must not impose a near-zero integration step.
             tolerance = 32 * numpy.finfo(float).eps * max(abs(left), abs(right))
             for value in grid[(grid > min(left, right) + tolerance) & (grid < max(left, right) - tolerance)]:
-                positions.append(brentq(lambda z: self.ratio(z) - value, start, end, xtol=1e-16))
+                low, high = start, end
+                for _ in range(52):
+                    middle = (low + high) / 2
+                    if (self.ratio(middle) < value) == (left < right):
+                        low = middle
+                    else:
+                        high = middle
+                positions.append((low + high) / 2)
         return numpy.unique(positions)

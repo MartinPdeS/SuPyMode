@@ -1,7 +1,7 @@
 """Residual-checked Rayleigh–Ritz projection for the scalar taper."""
 from dataclasses import dataclass
 import numpy as np
-from scipy.linalg import eigh
+
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -48,6 +48,7 @@ class Projection:
         """Add full-order eigenvectors with two mass orthogonalization passes."""
         if self.vectors.shape[1] + self.count > self.settings.maximum_basis_size:
             self.vectors = self.vectors[:, :0]
+        previous_size = self.vectors.shape[1]
         for column in fields.T:
             vector = column.copy()
             for _ in range(2):
@@ -55,9 +56,12 @@ class Projection:
             norm = np.sqrt(vector @ (self.mass @ vector))
             if norm > 1e-10:
                 self.vectors = np.column_stack((self.vectors, vector / norm))
-        self.stiffness_images = self.stiffness @ self.vectors
-        self.weighted_images = self.weighted @ self.vectors
-        self.mass_images = self.mass @ self.vectors
+        # Only apply full sparse operators to newly accepted directions.
+        for name in ("stiffness", "weighted", "mass"):
+            images = getattr(self, name) @ self.vectors[:, previous_size:]
+            if previous_size:
+                images = np.column_stack((getattr(self, name + "_images"), images))
+            setattr(self, name + "_images", images)
         self.k = self.vectors.T @ self.stiffness_images
         self.w = self.vectors.T @ self.weighted_images
         self.steps = 0
@@ -67,7 +71,8 @@ class Projection:
         self.steps += 1
         if self.vectors.shape[1] < self.count or self.steps >= self.settings.check_interval:
             return None
-        values, coefficients = eigh(self.k - squared * self.w, subset_by_index=(0, self.count - 1))
+        values, coefficients = np.linalg.eigh(self.k - squared * self.w)
+        values, coefficients = values[:self.count], coefficients[:, :self.count]
         left = self.stiffness_images @ coefficients - squared * (self.weighted_images @ coefficients)
         right = (self.mass_images @ coefficients) * values
         residual = np.max(np.linalg.norm(left - right, axis=0) /

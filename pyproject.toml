@@ -6,6 +6,7 @@ build-backend = "scikit_build_core.build"
 build-dir = ".skbuild/{wheel_tag}"
 logging.level = "INFO"
 install.strip = false
+wheel.exclude = ["SuPyMode/user_data/*.pdf", "SuPyMode/user_data/test_data/**"]
 sdist.include = ["cpp/**", "extern/eigen/**", "extern/spectra/**"]
 sdist.exclude = [
     "tests",
@@ -17,7 +18,7 @@ sdist.exclude = [
 [project]
 name = "SuPyMode"
 version = "4.0.4"
-description = "A package for light propagation in fiber optics."
+description = "Simulate light propagation and design tapered fiber-optic devices in Python."
 license = {file = "LICENSE"}
 readme = "README.rst"
 requires-python = ">=3.11"
@@ -39,12 +40,10 @@ dependencies = [
     "numpy>=2.0.0",
     "TypedUnit>=0.6.0,<0.7",
     "matplotlib>=3.8",
-    "plotly>=6.1.1",
     "pydantic",
-    "PyFinitDiff>=3,<4",
     "FiberFusing>=3,<4",
-    "pyvista",
-    "scipy>=1.14",
+    "OptiFEM>=0.35,<0.36; python_version >= '3.12'",
+    "shapely>=2.0",
     "pathvalidate",
 ]
 keywords = [
@@ -59,15 +58,19 @@ Issues = "https://github.com/MartinPdeS/SuPyMode/issues"
 Documentation = "https://martinpdes.github.io/SuPyMode/"
 
 [project.optional-dependencies]
-animation = ["playwright>=1.45", "pillow>=10"]
-fem = ["OptiFEM>=0.12.0"]
+visualization = ["plotly>=6.1.1"]
+data = ["xarray", "zarr"]
+all = ["SuPyMode[fem,animation,data]"]
+animation = ["plotly>=6.1.1", "playwright>=1.45", "pillow>=10"]
+fem = ["OptiFEM>=0.35,<0.36"]
 release = ["martinpdes-maintenance"]
-testing = ["martinpdes-maintenance[testing]", "PyFiberModes>=1.2,<2"]
+testing = ["xarray", "zarr", "plotly>=6.1.1", "martinpdes-maintenance[testing]", "PyFiberModes>=1.2,<2"]
 documentation = [
+    "plotly>=6.1.1",
     "MartinPdeS-docs>=0.11.4",
     "ipython",
     "PyFiberModes>=1.2,<2",
-    "OptiFEM>=0.12.0; python_version >= '3.12'",
+    "OptiFEM>=0.35,<0.36; python_version >= '3.12'",
     "PyOptik",
 ]
 dev = ["martinpdes-maintenance[quality]"]

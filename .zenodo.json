@@ -1,6 +1,6 @@
 {
   "title": "SuPyMode: design and optimization of fiber-optic tapered components",
-  "description": "SuPyMode is an open-source Python package for the design and optimization of fiber-optic tapered components using finite-difference and coupled-mode theory.",
+  "description": "SuPyMode is an open-source Python package for the design and optimization of fiber-optic tapered components using scalar finite elements, finite differences and coupled-mode theory.",
   "creators": [
     {
       "name": "Poinsinet de Sivry-Houle, Martin"
@@ -27,6 +27,8 @@
     "fiber optics",
     "coupled-mode theory",
     "tapered components",
-    "finite-difference methods"
+    "finite-difference methods",
+    "finite elements",
+    "inverse design"
   ]
 }

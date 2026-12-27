@@ -63,7 +63,9 @@ def interpret_slice_number_and_itr(
 def parse_filename(save_function: Callable) -> Callable:
     @wraps(save_function)
     def wrapper(superset, filename: str, directory: str = "auto", **kwargs):
-        directory = user_data_directory if directory == "auto" else directory
+        if directory == "auto":
+            directory = user_data_directory
+            directory.mkdir(parents=True, exist_ok=True)
 
         filename = Path(filename)
 
