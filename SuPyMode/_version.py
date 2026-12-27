@@ -1,5 +1,5 @@
 """Release version maintained by martinpdes-maintenance."""
 
-__version__ = version = "4.0.4"
+__version__ = version = "5.0.0"
 __version_tuple__ = version_tuple = tuple(int(part) for part in version.split("."))
 __commit_id__ = commit_id = None

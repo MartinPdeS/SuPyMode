@@ -17,7 +17,7 @@ sdist.exclude = [
 
 [project]
 name = "SuPyMode"
-version = "4.0.4"
+version = "5.0.0"
 description = "Simulate light propagation and design tapered fiber-optic devices in Python."
 license = {file = "LICENSE"}
 readme = "README.rst"
