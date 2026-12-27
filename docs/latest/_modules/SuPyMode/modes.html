@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SuPyMode.modes &#8212; SuPyMode 4.0.4 documentation</title>
+    <title>SuPyMode.modes &#8212; SuPyMode 5.0.0 documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=dff3960f"></script>
+    <script src="../../_static/documentation_options.js?v=05a7714e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="4.0.4" />
+  <meta name="docsearch:version" content="5.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -548,10 +548,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_ivp</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.interpolate</span><span class="w"> </span><span class="kn">import</span> <span class="n">interp1d</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">interp1d</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._longitudinal</span><span class="w"> </span><span class="kn">import</span> <span class="n">BundleProfile</span><span class="p">,</span> <span class="n">BundleTaper</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mesh</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.ports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Port</span><span class="p">,</span> <span class="n">PortTransfer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.integrators</span><span class="w"> </span><span class="kn">import</span> <span class="n">exponential_solve</span><span class="p">,</span> <span class="n">solve_ivp</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.model_parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelParameters</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.propagation</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModalTransfer</span><span class="p">,</span> <span class="n">ModeChannel</span><span class="p">,</span> <span class="n">Propagation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.supermode</span><span class="w"> </span><span class="kn">import</span> <span class="n">SUPERMODE</span>
@@ -1089,7 +1090,7 @@
         <span class="o">*</span><span class="p">,</span>
         <span class="n">taper</span><span class="p">:</span> <span class="n">Taper</span> <span class="o">|</span> <span class="n">BundleTaper</span><span class="p">,</span>
         <span class="n">initial_amplitude</span><span class="p">:</span> <span class="n">NoUnit</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="n">Finite</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">launch</span><span class="p">:</span> <span class="n">SUPERMODE</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">launch</span><span class="p">:</span> <span class="n">SUPERMODE</span> <span class="o">|</span> <span class="n">Port</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">max_step</span><span class="p">:</span> <span class="n">Length</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">first_step</span><span class="p">:</span> <span class="n">Length</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">t_eval</span><span class="p">:</span> <span class="n">Length</span><span class="p">[</span><span class="n">Vector</span><span class="p">,</span> <span class="n">Finite</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -1108,7 +1109,7 @@
 <span class="sd">        initial_amplitude : array_like of complex, optional</span>
 <span class="sd">            One dimensionless amplitude per mode in the current mode order.</span>
 <span class="sd">            Supply exactly one of `initial_amplitude` and `launch`.</span>
-<span class="sd">        launch : SUPERMODE, optional</span>
+<span class="sd">        launch : SUPERMODE or Port, optional</span>
 <span class="sd">            A mode from this solve to launch with unit amplitude. All other</span>
 <span class="sd">            modes start at zero amplitude.</span>
 <span class="sd">        max_step : Quantity, optional</span>
@@ -1120,13 +1121,13 @@
 <span class="sd">        add_coupling : bool, optional</span>
 <span class="sd">            Whether to add coupling to the transmission matrix (default is True).</span>
 <span class="sd">        method : str, optional</span>
-<span class="sd">            Integration method to be used by the solver (default is 'RK45').</span>
+<span class="sd">            Use RK45, midpoint, magnus4 or adaptive_magnus.</span>
 <span class="sd">        rotating_frame : bool, optional</span>
 <span class="sd">            Remove a constant common propagation constant during integration and</span>
 <span class="sd">            restore its phase in the output. Events and custom Jacobians use</span>
 <span class="sd">            laboratory-frame integration so callbacks receive physical amplitudes.</span>
 <span class="sd">        **kwargs : dict</span>
-<span class="sd">            Additional solve_ivp options. Callbacks receive numerical distances in metres.</span>
+<span class="sd">            Relative and absolute integration tolerances (rtol, atol).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -1141,7 +1142,10 @@
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">initial_amplitude</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">launch</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Supply exactly one of launch and initial_amplitude."</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">launch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">launch</span><span class="p">,</span> <span class="n">Port</span><span class="p">):</span>
+            <span class="n">profile</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_profile</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">)</span>
+            <span class="n">initial_amplitude</span> <span class="o">=</span> <span class="n">launch</span><span class="o">.</span><span class="n">project</span><span class="p">(</span><span class="n">modes</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">ratio</span><span class="o">=</span><span class="n">profile</span><span class="o">.</span><span class="n">itr_list</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">elif</span> <span class="n">launch</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">mode</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">supermodes</span><span class="p">):</span>
                 <span class="k">if</span> <span class="n">mode</span> <span class="ow">is</span> <span class="n">launch</span><span class="p">:</span>
                     <span class="n">initial_amplitude</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">supermodes</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
@@ -1180,11 +1184,6 @@
 
         <span class="n">distance</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">taper</span><span class="o">.</span><span class="n">distance</span><span class="p">)</span>
         <span class="n">taper_ratio</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">taper</span><span class="o">.</span><span class="n">itr_list</span><span class="p">)</span>
-        <span class="n">rotating_frame</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">rotating_frame</span>
-            <span class="ow">and</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"events"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
-            <span class="ow">and</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"jac"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
-        <span class="p">)</span>
         <span class="n">reference_beta</span> <span class="o">=</span> <span class="mf">0.0</span>
         <span class="k">if</span> <span class="n">rotating_frame</span><span class="p">:</span>
             <span class="n">indices</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">initial_amplitude</span><span class="p">))</span>
@@ -1217,7 +1216,7 @@
         <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"rtol"</span><span class="p">,</span> <span class="mf">1e-8</span><span class="p">)</span>
         <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"atol"</span><span class="p">,</span> <span class="mf">1e-10</span><span class="p">)</span>
 
-        <span class="k">def</span><span class="w"> </span><span class="nf">model</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">generator</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
             <span class="n">itr</span> <span class="o">=</span> <span class="n">z_to_itr</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">taper</span><span class="p">,</span> <span class="n">BundleProfile</span><span class="p">):</span>
                 <span class="n">itr</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">itr</span><span class="p">,</span> <span class="o">*</span><span class="n">itr_bounds</span><span class="p">)</span>
@@ -1229,17 +1228,29 @@
                     <span class="n">segment</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">slope</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
                     <span class="n">contraction</span> <span class="o">=</span> <span class="n">slope</span><span class="p">[</span><span class="n">segment</span><span class="p">]</span>
                 <span class="n">matrix</span> <span class="o">=</span> <span class="n">matrix</span> <span class="o">+</span> <span class="n">itr_to_coupling</span><span class="p">(</span><span class="n">itr</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">contraction</span> <span class="o">/</span> <span class="n">itr</span><span class="p">)</span>
-            <span class="k">return</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">matrix</span> <span class="o">@</span> <span class="n">y</span>
+            <span class="k">return</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">matrix</span>
 
-        <span class="n">sol</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span>
-            <span class="n">fun</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
-            <span class="n">y0</span><span class="o">=</span><span class="n">initial_amplitude</span><span class="p">,</span>
-            <span class="n">t_span</span><span class="o">=</span><span class="p">[</span><span class="n">distance</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">distance</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span>
-            <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
-            <span class="n">vectorized</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="n">max_step</span><span class="o">=</span><span class="n">max_step_meters</span><span class="p">,</span>
-            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
-        <span class="p">)</span>
+        <span class="n">simultaneous</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"_all_launches"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="n">initial</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span> <span class="k">if</span> <span class="n">simultaneous</span> <span class="k">else</span> <span class="n">initial_amplitude</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">model</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+            <span class="n">operator</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">simultaneous</span><span class="p">:</span>
+                <span class="k">return</span> <span class="p">(</span><span class="n">operator</span> <span class="o">@</span> <span class="n">y</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">operator</span> <span class="o">@</span> <span class="n">y</span>
+
+        <span class="k">if</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"midpoint"</span><span class="p">,</span> <span class="s2">"magnus4"</span><span class="p">,</span> <span class="s2">"adaptive_magnus"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">first_step</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"first_step applies only to RK45."</span><span class="p">)</span>
+            <span class="n">sol</span> <span class="o">=</span> <span class="n">exponential_solve</span><span class="p">(</span>
+                <span class="n">generator</span><span class="o">=</span><span class="n">generator</span><span class="p">,</span> <span class="n">initial</span><span class="o">=</span><span class="n">initial</span><span class="p">,</span> <span class="n">knots</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">union1d</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">sub_distance</span><span class="p">),</span>
+                <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">max_step</span><span class="o">=</span><span class="n">max_step_meters</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">sol</span> <span class="o">=</span> <span class="n">solve_ivp</span><span class="p">(</span>
+                <span class="n">fun</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">y0</span><span class="o">=</span><span class="n">initial</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">knots</span><span class="o">=</span><span class="n">distance</span> <span class="k">if</span> <span class="n">add_coupling</span> <span class="k">else</span> <span class="p">(),</span> <span class="n">t_span</span><span class="o">=</span><span class="p">[</span><span class="n">distance</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">distance</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span>
+                <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">vectorized</span><span class="o">=</span><span class="ow">not</span> <span class="n">simultaneous</span><span class="p">,</span> <span class="n">max_step</span><span class="o">=</span><span class="n">max_step_meters</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+            <span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">sol</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Propagation failed: </span><span class="si">{</span><span class="n">sol</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -1247,6 +1258,8 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">len</span><span class="p">(</span><span class="n">sol</span><span class="o">.</span><span class="n">t</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Propagation returned no requested output distances."</span><span class="p">)</span>
         <span class="n">amplitudes</span> <span class="o">=</span> <span class="n">sol</span><span class="o">.</span><span class="n">y</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">reference_beta</span> <span class="o">*</span> <span class="p">(</span><span class="n">sol</span><span class="o">.</span><span class="n">t</span> <span class="o">-</span> <span class="n">distance</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+        <span class="k">if</span> <span class="n">simultaneous</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">amplitudes</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
         <span class="n">launch_power</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">initial_amplitude</span><span class="p">,</span> <span class="n">initial_amplitude</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>
         <span class="n">power</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">amplitudes</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">numpy</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">power</span><span class="p">,</span> <span class="n">launch_power</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
@@ -1255,7 +1268,7 @@
             <span class="p">)</span>
 
         <span class="k">return</span> <span class="n">Propagation</span><span class="p">(</span>
-            <span class="n">mode_set</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span>
+            <span class="n">launch_power</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">launch_power</span><span class="p">),</span>            <span class="n">mode_set</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span>
             <span class="n">amplitudes</span><span class="o">=</span><span class="n">amplitudes</span><span class="p">,</span>
             <span class="n">distance</span><span class="o">=</span><span class="n">sol</span><span class="o">.</span><span class="n">t</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
             <span class="n">taper</span><span class="o">=</span><span class="n">source_taper</span><span class="p">,</span>
@@ -1434,6 +1447,8 @@
 <span class="w">        </span><span class="sd">"""Save the solved fields and settings in a versioned NumPy archive."""</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode._mode_archive</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_modes</span>
 
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">solve_settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"storage"</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"streaming"</span><span class="p">,</span><span class="s2">"checkpoints"</span><span class="p">,</span><span class="s2">"observables"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Archive export requires full fields. Use to_xarray for observables."</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">save_modes</span><span class="p">(</span><span class="n">mode_set</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="n">filename</span><span class="p">)</span></div>
 
 
@@ -1450,6 +1465,34 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Malformed SuPyMode mode archive."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span></div>
 
 
+<div class="viewcode-block" id="ModeSet.to_xarray">
+<a class="viewcode-back" href="../../code.html#SuPyMode.ModeSet.to_xarray">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_xarray</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">include_fields</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return labelled modal observables and optional Cartesian fields."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.storage</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataset</span>
+        <span class="k">return</span> <span class="n">dataset</span><span class="p">(</span><span class="n">modes</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">include_fields</span><span class="o">=</span><span class="n">include_fields</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ModeSet.validate">
+<a class="viewcode-back" href="../../code.html#SuPyMode.ModeSet.validate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Check eigenpair residuals, orthogonality, tracking and optional propagation power."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode.validation</span><span class="w"> </span><span class="kn">import</span> <span class="n">assess</span>
+        <span class="k">return</span> <span class="n">assess</span><span class="p">(</span><span class="n">modes</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ModeSet.port_transfer">
+<a class="viewcode-back" href="../../code.html#SuPyMode.ModeSet.port_transfer">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">port_transfer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">taper</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Project the modal transfer onto ordered spatial input and output ports."""</span>
+        <span class="n">profile</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_profile</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">)</span>
+        <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">inputs</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">outputs</span><span class="p">)</span>
+        <span class="n">launch</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">port</span><span class="o">.</span><span class="n">project</span><span class="p">(</span><span class="n">modes</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">ratio</span><span class="o">=</span><span class="n">profile</span><span class="o">.</span><span class="n">itr_list</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">port</span> <span class="ow">in</span> <span class="n">inputs</span><span class="p">])</span>
+        <span class="n">collect</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">port</span><span class="o">.</span><span class="n">project</span><span class="p">(</span><span class="n">modes</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">ratio</span><span class="o">=</span><span class="n">profile</span><span class="o">.</span><span class="n">itr_list</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">port</span> <span class="ow">in</span> <span class="n">outputs</span><span class="p">])</span>
+        <span class="n">matrix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">transfer_matrix</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">profile</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span><span class="o">.</span><span class="n">amplitudes</span>
+        <span class="k">return</span> <span class="n">PortTransfer</span><span class="p">(</span><span class="n">amplitudes</span><span class="o">=</span><span class="n">collect</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">matrix</span> <span class="o">@</span> <span class="n">launch</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="n">outputs</span><span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="ModeSet.transfer_matrix">
 <a class="viewcode-back" href="../../code.html#SuPyMode.ModeSet.transfer_matrix">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">transfer_matrix</span><span class="p">(</span>
@@ -1457,7 +1500,7 @@
         <span class="n">max_step</span><span class="p">:</span> <span class="n">Length</span><span class="p">[</span><span class="n">Scalar</span><span class="p">,</span> <span class="n">Finite</span><span class="p">,</span> <span class="n">Positive</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"RK45"</span><span class="p">,</span> <span class="n">rtol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-8</span><span class="p">,</span> <span class="n">atol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-10</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ModalTransfer</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Propagate each unit modal launch and collect its output amplitudes.</span>
+<span class="w">        </span><span class="sd">"""Integrate all modal launches together and return the final amplitudes.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1486,14 +1529,11 @@
             <span class="n">ModeChannel</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="n">mode</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">mode_number</span><span class="o">=</span><span class="n">mode</span><span class="o">.</span><span class="n">mode_number</span><span class="p">,</span> <span class="n">solver_number</span><span class="o">=</span><span class="n">mode</span><span class="o">.</span><span class="n">solver_number</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">supermodes</span>
         <span class="p">)</span>
-        <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span>
-                <span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span> <span class="n">launch</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="n">t_eval</span><span class="o">=</span><span class="n">endpoint</span><span class="p">,</span>
-                <span class="n">add_coupling</span><span class="o">=</span><span class="n">add_coupling</span><span class="p">,</span> <span class="n">max_step</span><span class="o">=</span><span class="n">max_step</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="n">rtol</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">atol</span><span class="p">,</span>
-            <span class="p">)</span><span class="o">.</span><span class="n">amplitudes</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-            <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">supermodes</span>
-        <span class="p">]</span>
-        <span class="k">return</span> <span class="n">ModalTransfer</span><span class="p">(</span><span class="n">amplitudes</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">column_stack</span><span class="p">(</span><span class="n">columns</span><span class="p">),</span> <span class="n">output_modes</span><span class="o">=</span><span class="n">basis</span><span class="p">,</span> <span class="n">input_modes</span><span class="o">=</span><span class="n">basis</span><span class="p">)</span></div>
+        <span class="n">amplitudes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">propagate</span><span class="p">(</span>
+            <span class="n">taper</span><span class="o">=</span><span class="n">taper</span><span class="p">,</span> <span class="n">launch</span><span class="o">=</span><span class="bp">self</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">t_eval</span><span class="o">=</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">_all_launches</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">add_coupling</span><span class="o">=</span><span class="n">add_coupling</span><span class="p">,</span> <span class="n">max_step</span><span class="o">=</span><span class="n">max_step</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="n">rtol</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">atol</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">ModalTransfer</span><span class="p">(</span><span class="n">amplitudes</span><span class="o">=</span><span class="n">amplitudes</span><span class="p">,</span> <span class="n">output_modes</span><span class="o">=</span><span class="n">basis</span><span class="p">,</span> <span class="n">input_modes</span><span class="o">=</span><span class="n">basis</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ModeSet.export_data">

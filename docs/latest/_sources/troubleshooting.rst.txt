@@ -20,9 +20,6 @@ Plots on a server
 Use ``MPLBACKEND=Agg`` for Matplotlib on a headless machine. Save figures to files
 when no interactive display is available.
 
-Three-dimensional PyVista rendering additionally needs a working off-screen
-rendering backend. A failure to render does not by itself establish a problem
-with the calculated modes.
 
 Convergence and mode labels
 ---------------------------

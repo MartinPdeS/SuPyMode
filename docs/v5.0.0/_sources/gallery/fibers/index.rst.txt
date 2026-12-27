@@ -1,0 +1,66 @@
+:orphan:
+
+Single fibers
+=============
+
+Use symmetry to isolate mode families. Compare a step-index fiber with a graded core.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Inspect the radial variation inside an 8 µm core and compare the even modes of the fiber.">
+
+.. only:: html
+
+  .. image:: /gallery/fibers/images/thumb/sphx_glr_plot_graded_index_thumb.png
+    :alt:
+
+  :doc:`/gallery/fibers/plot_graded_index`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Resolve a graded-index core</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Use the lower-left quadrant to compare even and odd reflection conditions at the horizontal axis.">
+
+.. only:: html
+
+  .. image:: /gallery/fibers/images/thumb/sphx_glr_plot_step_index_thumb.png
+    :alt:
+
+  :doc:`/gallery/fibers/plot_step_index`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Step-index modes of SMF28</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/fibers/plot_graded_index
+   /gallery/fibers/plot_step_index
+

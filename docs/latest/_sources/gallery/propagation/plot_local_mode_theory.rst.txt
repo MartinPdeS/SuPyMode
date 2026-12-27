@@ -168,7 +168,7 @@ Launch LP01. Compare the output power in LP02 for the two lengths.
 
  .. code-block:: none
 
-    81 µm taper, LP02 output 34.428%
+    81 µm taper, LP02 output 34.429%
     648 µm taper, LP02 output 3.179%
 
 
@@ -177,7 +177,7 @@ Launch LP01. Compare the output power in LP02 for the two lengths.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.825 seconds)
+   **Total running time of the script:** (0 minutes 1.971 seconds)
 
 
 .. _sphx_glr_download_gallery_propagation_plot_local_mode_theory.py:

@@ -124,7 +124,7 @@ Inspect the seven core locations and the narrow gaps between neighbors.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 5.332 seconds)
+   **Total running time of the script:** (0 minutes 5.074 seconds)
 
 
 .. _sphx_glr_download_gallery_couplers_plot_seven_fibers.py:

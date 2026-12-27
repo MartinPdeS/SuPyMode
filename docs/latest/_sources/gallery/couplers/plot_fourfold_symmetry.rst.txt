@@ -133,7 +133,7 @@ Compare propagation constants in the two reflection sectors.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 4.424 seconds)
+   **Total running time of the script:** (0 minutes 4.475 seconds)
 
 
 .. _sphx_glr_download_gallery_couplers_plot_fourfold_symmetry.py:

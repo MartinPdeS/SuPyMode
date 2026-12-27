@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Choose a workflow &#8212; SuPyMode 4.0.4 documentation</title>
+    <title>Choose a workflow &#8212; SuPyMode 5.0.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=dff3960f"></script>
+    <script src="_static/documentation_options.js?v=05a7714e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="4.0.4" />
+  <meta name="docsearch:version" content="5.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -778,8 +778,7 @@ the material indices.</p>
 </section>
 <section id="compare-scalar-finite-elements">
 <h2>Compare scalar finite elements<a class="headerlink" href="#compare-scalar-finite-elements" title="Link to this heading">#</a></h2>
-<p>On Python 3.12 or later, install the optional dependencies with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[fem]&quot;</span></code>
-from the checkout. Check that the active FiberFusing package exposes
+<p>OptiFEM is installed by default on Python 3.12 and later. Check that the active FiberFusing package exposes
 <code class="docutils literal notranslate"><span class="pre">FiberBundle.material_regions</span></code>. When working with sibling checkouts,
 you can run the gallery example directly from the SuPyMode repository:</p>
 <div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">PYTHONPATH</span><span class="o">=../</span><span class="n">FiberFusing</span> <span class="n">python</span> <span class="n">docs</span><span class="o">/</span><span class="n">examples</span><span class="o">/</span><span class="n">workflow</span><span class="o">/</span><span class="n">plot_bundle_grids</span><span class="o">.</span><span class="n">py</span>
@@ -818,14 +817,21 @@ without an eigensolve. Each solve samples the geometry afresh, so previews
 can differ when random perturbations are enabled. Inspect <code class="docutils literal notranslate"><span class="pre">modes.grid</span></code>
 for the actual final mesh. Node counts include the boundary. Element counts
 refer to rectangular cells for finite differences and triangles for FEM.</p>
-<p><code class="docutils literal notranslate"><span class="pre">FiniteDifference</span></code> uses a Cartesian stencil. The experimental
-<code class="docutils literal notranslate"><span class="pre">FiniteElement</span></code> configuration supports linear and adaptive taper sampling with zero
-field on all four edges. Use the full cross section without reflection
-boundaries. Increase the domain until the field tails and mode splitting
-are insensitive to its extent.</p>
-<p>OptiFEM assembles stiffness, mass and index-squared weighted mass matrices
-once on a fixed triangular mesh. SciPy solves the generalized eigenproblem
-at each scaled wavenumber. Tracking uses mass-weighted overlaps. Choose
+<p><code class="docutils literal notranslate"><span class="pre">FiniteDifference</span></code> uses a NumPy Cartesian stencil. Omitting <code class="docutils literal notranslate"><span class="pre">grid</span></code> selects
+<code class="docutils literal notranslate"><span class="pre">FiniteElement(resolution=81)</span></code> on Python 3.12 and later and
+<code class="docutils literal notranslate"><span class="pre">FiniteDifference(resolution=81)</span></code> on Python 3.11. Supply the grid explicitly
+to reproduce results across environments.</p>
+<p>OptiFEM solves the scalar eigenproblem on the reference triangles at the
+vacuum wavelength divided by the taper ratio. Material indices are evaluated
+at the original physical wavelength. Use zero exterior traces for fitted
+bundles. A reduced <code class="docutils literal notranslate"><span class="pre">CrossSection</span></code> can put a mirror on x or y equal to zero.
+For example, use <code class="docutils literal notranslate"><span class="pre">x_bounds=DomainAlignment.LEFT</span></code> with
+<code class="docutils literal notranslate"><span class="pre">Boundaries(right=BoundaryValue.SYMMETRIC)</span></code> for the even sector. An even
+mirror leaves the trace unconstrained (zero normal derivative). An odd
+mirror sets the trace to zero. The mixed problem uses OptiFEM sparse
+factorization and block shift-invert iteration. Compare each sector against
+a full-domain reference before using the reduction on a new geometry.</p>
+<p>Tracking uses mass-weighted overlaps. Choose
 <code class="docutils literal notranslate"><span class="pre">element_order=1</span></code> for linear triangles or <code class="docutils literal notranslate"><span class="pre">2</span></code> for quadratic triangles.
 For bundles, FiberFusing 3 exposes the material boundaries through <code class="docutils literal notranslate"><span class="pre">material_regions</span></code>.
 The fitted mesh follows polygonal approximations of the cladding, holes,
@@ -878,8 +884,8 @@ or unresolved adaptive interval prevents acceptance. At the limit the solver
 warns and returns the finest result with <code class="docutils literal notranslate"><span class="pre">converged=False</span></code>. Check mode
 ordering across meshes, especially near crossings. Test padding, taper
 sampling and propagation separately. Refinement can multiply memory use.</p>
-<p>FEM uses symmetric ordering for the sparse shift-invert factorization.
-Use <code class="docutils literal notranslate"><span class="pre">accelerated=False</span></code> for a baseline. Optional <code class="docutils literal notranslate"><span class="pre">ReducedBasis()</span></code> projects
+<p>Full-domain FEM uses two assembly workers by default.
+Use <code class="docutils literal notranslate"><span class="pre">accelerated=False</span></code> for one worker. Optional <code class="docutils literal notranslate"><span class="pre">ReducedBasis()</span></code> projects
 onto previous full solutions. Each candidate must pass a full residual check.
 Rejected steps and periodic refreshes use the full solver. A small residual
 cannot establish that every branch was found. Compare against a full sweep
@@ -1153,6 +1159,118 @@ the sweep, especially near degeneracies. The tolerance describes measured
 changes between the tested settings. It supplies no bound on the remaining
 discretization error.</p>
 </section>
+<section id="design-a-scalar-device">
+<h2>Design a scalar device<a class="headerlink" href="#design-a-scalar-device" title="Link to this heading">#</a></h2>
+<p>On Python 3.12 or later run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">development/design_coupler.py</span></code> from the
+checkout for a complete example. Use a full-domain fitted bundle for the
+spatial projections below. The sampled profiles use the physical coordinates
+at each ratio. A supplied waist is a fixed 1/e amplitude radius. Without a
+waist the core template scales with the physical core radius.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">SuPyMode</span><span class="w"> </span><span class="kn">import</span> <span class="n">Port</span><span class="p">,</span> <span class="n">TaperOptimizer</span><span class="p">,</span> <span class="n">WavelengthSweep</span><span class="p">,</span> <span class="n">ureg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">ports</span> <span class="o">=</span> <span class="p">[</span><span class="n">Port</span><span class="o">.</span><span class="n">from_core</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">waist</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">um</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ports</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">efficiency</span><span class="p">(</span><span class="n">modes</span><span class="o">=</span><span class="n">modes</span><span class="p">,</span> <span class="n">ratio</span><span class="o">=</span><span class="mf">1.0</span><span class="p">))</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">TaperOptimizer</span><span class="p">(</span>
+    <span class="n">modes</span><span class="o">=</span><span class="n">modes</span><span class="p">,</span> <span class="n">input_port</span><span class="o">=</span><span class="n">ports</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">output_ports</span><span class="o">=</span><span class="n">ports</span><span class="p">,</span>
+    <span class="n">target_power</span><span class="o">=</span><span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="n">maximum_length</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mm</span><span class="p">,</span>
+    <span class="n">segments</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">subdivisions</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">design</span> <span class="o">=</span> <span class="n">optimizer</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">iterations</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">design</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">design</span><span class="o">.</span><span class="n">power</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">propagation</span><span class="o">=</span><span class="n">design</span><span class="o">.</span><span class="n">propagation</span><span class="p">))</span>
+<span class="n">transfer</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">port_transfer</span><span class="p">(</span>
+    <span class="n">taper</span><span class="o">=</span><span class="n">design</span><span class="o">.</span><span class="n">taper</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="n">ports</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="n">ports</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"adaptive_magnus"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">transfer</span><span class="o">.</span><span class="n">crosstalk_db</span><span class="p">(</span><span class="n">desired_outputs</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+<span class="n">transfer</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Port.from_core</span></code> and <code class="docutils literal notranslate"><span class="pre">Port.from_fiber</span></code> use Gaussian approximations to LP01
+and an x-oriented first-order Gaussian for LP11. For measured profiles use
+<code class="docutils literal notranslate"><span class="pre">Port.from_field(field=complex_array,</span> <span class="pre">grid=mesh)</span></code> with shape (y, x).
+The field is normalized on the numerical domain, then projected using the
+FEM mass matrix or Cartesian samples. The projection preserves any shortfall
+in retained power. Check the launch efficiency before selecting targets.
+The powers collected by overlapping profiles need not sum to unity. A core
+port needs the original live FiberBundle for its positions.</p>
+<p>The optimizer holds the cross-section, taper ratios and material properties
+fixed and fits positive segment lengths subject to a total length limit.
+Specify both <code class="docutils literal notranslate"><span class="pre">initial_radius</span></code> and <code class="docutils literal notranslate"><span class="pre">minimum_radius</span></code> to select the final
+radius. The default uses the last solved ratio. A positive <code class="docutils literal notranslate"><span class="pre">length_penalty</span></code>
+adds a cost proportional to length. The objective uses exponential midpoint
+steps and a discrete adjoint gradient. OptiFEM performs the bounded local
+search. Check the termination status and compare the final objective with
+the independently integrated <code class="docutils literal notranslate"><span class="pre">design.power</span></code>. Repeat with more subdivisions,
+modes, slices and transverse resolution before interpreting a design.</p>
+<p>Propagation accepts <code class="docutils literal notranslate"><span class="pre">RK45</span></code>, <code class="docutils literal notranslate"><span class="pre">midpoint</span></code>, <code class="docutils literal notranslate"><span class="pre">magnus4</span></code> and <code class="docutils literal notranslate"><span class="pre">adaptive_magnus</span></code>.
+The fixed exponential methods use <code class="docutils literal notranslate"><span class="pre">max_step</span></code> for accuracy. Adaptive Magnus
+uses step doubling. Exponential methods require a Hermitian modal operator.
+All launch columns of a transfer matrix share an integration. The NumPy RK45
+implementation supports <code class="docutils literal notranslate"><span class="pre">first_step</span></code>, <code class="docutils literal notranslate"><span class="pre">max_step</span></code>, <code class="docutils literal notranslate"><span class="pre">t_eval</span></code>, <code class="docutils literal notranslate"><span class="pre">rtol</span></code> and
+<code class="docutils literal notranslate"><span class="pre">atol</span></code>. Other SciPy methods and callbacks are unavailable. FiberFusing still
+installs SciPy indirectly.</p>
+<section id="spectral-results">
+<h3>Spectral results<a class="headerlink" href="#spectral-results" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sweep</span> <span class="o">=</span> <span class="n">WavelengthSweep</span><span class="p">(</span>
+    <span class="n">solver</span><span class="o">=</span><span class="n">solver</span><span class="p">,</span> <span class="n">wavelengths</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">1540</span><span class="p">,</span> <span class="mi">1560</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">solve</span><span class="p">()</span>
+<span class="n">power</span> <span class="o">=</span> <span class="n">sweep</span><span class="o">.</span><span class="n">transmission</span><span class="p">(</span><span class="n">taper</span><span class="o">=</span><span class="n">design</span><span class="o">.</span><span class="n">taper</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="n">ports</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="n">ports</span><span class="p">)</span>
+<span class="n">sweep</span><span class="o">.</span><span class="n">plot_group_index</span><span class="p">()</span>
+<span class="n">sweep</span><span class="o">.</span><span class="n">plot_dispersion</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sweep</span><span class="o">.</span><span class="n">coupling_length</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sweep</span><span class="o">.</span><span class="n">differential_group_delay</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">second</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Fit one device across the sampled band with a shared set of axial lengths.
+The objective averages squared port errors over wavelength. You can also
+supply a target array of shape (wavelengths, outputs).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">broadband</span> <span class="o">=</span> <span class="n">sweep</span><span class="o">.</span><span class="n">optimize_taper</span><span class="p">(</span>
+    <span class="n">input_port</span><span class="o">=</span><span class="n">ports</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">output_ports</span><span class="o">=</span><span class="n">ports</span><span class="p">,</span> <span class="n">target_power</span><span class="o">=</span><span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span>
+    <span class="n">maximum_length</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">mm</span><span class="p">,</span> <span class="n">segments</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">subdivisions</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">broadband</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">broadband</span><span class="o">.</span><span class="n">power</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The returned power array includes an independent propagation at each
+wavelength. The propagation plot uses the central sampled wavelength.
+Differential delay is local in seconds per metre. Half the beat length
+corresponds to full transfer only for an ideal symmetric two-mode coupler.</p>
+<p>Each wavelength recomputes its material distribution. Launch-plane overlaps
+match adjacent wavelengths within each symmetry sector. Inspect
+<code class="docutils literal notranslate"><span class="pre">sweep.overlaps</span></code> before interpreting derivatives near crossings. Indices
+use the union of the retained ratio grids. OptiFEM computes group index and
+dispersion (s/m²) from at least three increasing wavelengths. Check endpoint
+accuracy by reducing the wavelength spacing. A sweep retains all solutions.</p>
+</section>
+<section id="validation-and-storage">
+<h3>Validation and storage<a class="headerlink" href="#validation-and-storage" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">modes.validate()</span></code> measures eigenpair residuals, orthogonality and the
+weakest adjacent overlap. Supplying <code class="docutils literal notranslate"><span class="pre">propagation</span></code> adds power drift at
+the sampled distances. A missing mesh study is reported as <code class="docutils literal notranslate"><span class="pre">None</span></code>.
+Use <code class="docutils literal notranslate"><span class="pre">solver.convergence(...,</span> <span class="pre">paddings=[1</span> <span class="pre">*</span> <span class="pre">ureg.um,</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">ureg.um])</span></code> to
+test a bundle’s outer margin. Failed mesh convergence, weak mode matches,
+unresolved intervals and excessive power drift prevent a passing power report.</p>
+<p>For scalar FEM with automatic transverse convergence disabled, choose a
+storage policy in <code class="docutils literal notranslate"><span class="pre">solver.solve</span></code>. All policies retain propagation constants
+and interface overlap integrals for subsequent propagation.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">storage=&quot;observables&quot;</span></code> discards accepted fields after integration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">storage=&quot;checkpoints&quot;,</span> <span class="pre">checkpoint_stride=10</span></code> keeps every tenth slice
+and the endpoints. Read <code class="docutils literal notranslate"><span class="pre">modes[0].nodal_field(step=0)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">storage=&quot;disk&quot;,</span> <span class="pre">storage_path=&quot;run-01&quot;</span></code> creates a new directory of raw
+double-precision memory maps, one per sector, ordered by slice, tracked
+mode and node. These are working files. Use <code class="docutils literal notranslate"><span class="pre">modes.save</span></code> for an archive.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">storage=&quot;streaming&quot;,</span> <span class="pre">on_slice=callback</span></code> calls the callback with keyword
+arguments <code class="docutils literal notranslate"><span class="pre">sector</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code>, <code class="docutils literal notranslate"><span class="pre">ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">fields</span></code> and <code class="docutils literal notranslate"><span class="pre">beta</span></code>. Fields
+have shape (nodes, tracked modes) before the final beta ordering.</p></li>
+</ul>
+<p>Spatial projections, field archives and residual checks require full or
+disk-backed fields. Install <code class="docutils literal notranslate"><span class="pre">SuPyMode[data]</span></code> to use <code class="docutils literal notranslate"><span class="pre">modes.to_xarray()</span></code> or
+<code class="docutils literal notranslate"><span class="pre">sweep.to_xarray()</span></code> and save a dataset with <code class="docutils literal notranslate"><span class="pre">.to_zarr(&quot;result.zarr&quot;)</span></code>.
+Adding <code class="docutils literal notranslate"><span class="pre">include_fields=True</span></code> materializes the Cartesian fields in memory.</p>
+</section>
+</section>
 </section>
 
 
@@ -1193,6 +1311,11 @@ discretization error.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-modal-propagation">Checking modal propagation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#animate-the-propagated-intensity">Animate the propagated intensity</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reuse-or-compare-solved-modes">Reuse or compare solved modes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#design-a-scalar-device">Design a scalar device</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spectral-results">Spectral results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-and-storage">Validation and storage</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

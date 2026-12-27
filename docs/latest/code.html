@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API reference &#8212; SuPyMode 4.0.4 documentation</title>
+    <title>API reference &#8212; SuPyMode 5.0.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=dff3960f"></script>
+    <script src="_static/documentation_options.js?v=05a7714e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/SuPyMode/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '4.0.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '5.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="4.0.4" />
+  <meta name="docsearch:version" content="5.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -1247,7 +1247,7 @@ triangles store the three corners before their edge midpoints.</p></td>
 <h2>Mode calculation<a class="headerlink" href="#mode-calculation" title="Link to this heading">#</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="SuPyMode.ModeSolver">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ModeSolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cross_section</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_convergence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accelerated</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reduction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_modes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_extra_candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'adaptive'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_beta_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_min_overlap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_max_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extrapolation_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ModeSolver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cross_section</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_convergence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accelerated</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reduction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_modes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_extra_candidates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_algorithm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'adaptive'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_beta_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_min_overlap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.99</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adaptive_max_slices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inverse_taper_ratio_end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extrapolation_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Configure a transverse mode solve at a single vacuum wavelength.</p>
 <dl class="field-list">
@@ -1268,14 +1268,14 @@ triangles store the three corners before their edge midpoints.</p></td>
 <tr class="row-even"><td><p><strong>boundaries</strong> (<em>sequence</em><em> of </em><em>Boundaries</em>)</p></td>
 <td><p>Boundary conditions for each independent symmetry solve.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>grid</strong> (<a class="reference internal" href="#SuPyMode.grid.FiniteDifference" title="SuPyMode.grid.FiniteDifference"><em>FiniteDifference</em></a><em> or </em><a class="reference internal" href="#SuPyMode.grid.FiniteElement" title="SuPyMode.grid.FiniteElement"><em>FiniteElement</em></a>)</p></td>
-<td><p>Transverse discretization. FEM requires zero exterior boundaries.</p></td>
+<tr class="row-odd"><td><p><strong>grid</strong> (<a class="reference internal" href="#SuPyMode.grid.FiniteDifference" title="SuPyMode.grid.FiniteDifference"><em>FiniteDifference</em></a><em> or </em><a class="reference internal" href="#SuPyMode.grid.FiniteElement" title="SuPyMode.grid.FiniteElement"><em>FiniteElement</em></a><em>, </em><em>optional</em>)</p></td>
+<td><p>Defaults to scalar FEM on Python 3.12+ and finite differences on Python 3.11.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>auto_convergence</strong> (<a class="reference internal" href="#SuPyMode.Convergence" title="SuPyMode.Convergence"><em>Convergence</em></a><em>, </em><em>optional</em>)</p></td>
 <td><p>Refine the transverse grid until successive observables stabilize.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>accelerated</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Use symmetric sparse factorization ordering for FEM.</p></td>
+<td><p>Use two OptiFEM assembly workers on full-domain solves.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>reduction</strong> (<a class="reference internal" href="#SuPyMode.ReducedBasis" title="SuPyMode.ReducedBasis"><em>ReducedBasis</em></a><em>, </em><em>optional</em>)</p></td>
 <td><p>Reuse FEM snapshots with a full-space residual check.</p></td>
@@ -1438,18 +1438,44 @@ geometry again, so random perturbations can produce a new grid.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="SuPyMode.ModeSolver.solve">
-<span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver.solve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver.solve" title="Link to this definition">#</a></dt>
-<dd><p>Solve on a fresh mesh and return tracked modes and the final grid.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="#SuPyMode.ModeSet" title="SuPyMode.modes.ModeSet"><em>ModeSet</em></a></p>
+<span class="sig-name descname"><span class="pre">solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'full'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checkpoint_stride</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_slice</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver.solve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver.solve" title="Link to this definition">#</a></dt>
+<dd><p>Solve for tracked modes on a fresh transverse mesh.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>storage</strong> (<em>str</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Full fields by default. FEM also supports observables, checkpoints,
+disk and streaming with fixed transverse settings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>storage_path</strong> (<em>path-like</em><em>, </em><em>optional</em>)</p></td>
+<td><p>New directory for raw disk-backed fields.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>checkpoint_stride</strong> (<em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Keep every nth accepted field and both endpoints.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>on_slice</strong> (<em>callable</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Streaming callback receiving sector, step, ratio, fields (nodes,
+tracked modes) in inverse metres and beta in inverse metres.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#SuPyMode.ModeSet" title="SuPyMode.modes.ModeSet"><em>ModeSet</em></a></p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="SuPyMode.ModeSolver.convergence">
-<span class="sig-name descname"><span class="pre">convergence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">taper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">launch_label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolutions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_counts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode_counts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver.convergence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver.convergence" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">convergence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">taper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">launch_label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resolutions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">paddings</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slice_counts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode_counts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power_tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/solver.html#ModeSolver.convergence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSolver.convergence" title="Link to this definition">#</a></dt>
 <dd><p>Measure output power while refining one numerical setting at a time.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1471,16 +1497,19 @@ labels before comparing results across discretizations.</p></td>
 <td><p>Unique labels present in every solve. Assign meaningful physical
 labels before comparing results across discretizations.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>resolutions</strong> (<em>sequence</em><em> of </em><em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-odd"><td><p><strong>paddings</strong> (<em>sequence</em><em> of </em><em>Quantity</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Increasing FiberBundle margins. Reported values are metres.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>resolutions</strong> (<em>sequence</em><em> of </em><em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Increasing settings above the configured baseline.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>slice_counts</strong> (<em>sequence</em><em> of </em><em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-odd"><td><p><strong>slice_counts</strong> (<em>sequence</em><em> of </em><em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Increasing settings above the configured baseline.</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>mode_counts</strong> (<em>sequence</em><em> of </em><em>int</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>mode_counts</strong> (<em>sequence</em><em> of </em><em>int</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Increasing settings above the configured baseline.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>power_tolerance</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-odd"><td><p><strong>power_tolerance</strong> (<em>float</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Absolute tolerance in fractions of the unit launch power.</p></td>
 </tr>
 </tbody>
@@ -1965,7 +1994,7 @@ use the first slices of the solver grid.</p></td>
 <td><p>One dimensionless amplitude per mode in the current mode order.
 Supply exactly one of <cite>initial_amplitude</cite> and <cite>launch</cite>.</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>launch</strong> (<em>SUPERMODE</em><em>, </em><em>optional</em>)</p></td>
+<tr class="row-even"><td><p><strong>launch</strong> (<em>SUPERMODE</em><em> or </em><em>Port</em><em>, </em><em>optional</em>)</p></td>
 <td><p>A mode from this solve to launch with unit amplitude. All other
 modes start at zero amplitude.</p></td>
 </tr>
@@ -1982,7 +2011,7 @@ modes start at zero amplitude.</p></td>
 <td><p>Whether to add coupling to the transmission matrix (default is True).</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>method</strong> (<em>str</em><em>, </em><em>optional</em>)</p></td>
-<td><p>Integration method to be used by the solver (default is ‘RK45’).</p></td>
+<td><p>Use RK45, midpoint, magnus4 or adaptive_magnus.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>rotating_frame</strong> (<em>bool</em><em>, </em><em>optional</em>)</p></td>
 <td><p>Remove a constant common propagation constant during integration and
@@ -1990,7 +2019,7 @@ restore its phase in the output. Events and custom Jacobians use
 laboratory-frame integration so callbacks receive physical amplitudes.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>**kwargs</strong> (<em>dict</em>)</p></td>
-<td><p>Additional solve_ivp options. Callbacks receive numerical distances in metres.</p></td>
+<td><p>Relative and absolute integration tolerances (rtol, atol).</p></td>
 </tr>
 </tbody>
 </table>
@@ -2158,9 +2187,27 @@ mode is absent from this solved mode set.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.ModeSet.to_xarray">
+<span class="sig-name descname"><span class="pre">to_xarray</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_fields</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/modes.html#ModeSet.to_xarray"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSet.to_xarray" title="Link to this definition">#</a></dt>
+<dd><p>Return labelled modal observables and optional Cartesian fields.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.ModeSet.validate">
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/modes.html#ModeSet.validate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSet.validate" title="Link to this definition">#</a></dt>
+<dd><p>Check eigenpair residuals, orthogonality, tracking and optional propagation power.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SuPyMode.ModeSet.port_transfer">
+<span class="sig-name descname"><span class="pre">port_transfer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">taper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/modes.html#ModeSet.port_transfer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSet.port_transfer" title="Link to this definition">#</a></dt>
+<dd><p>Project the modal transfer onto ordered spatial input and output ports.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="SuPyMode.ModeSet.transfer_matrix">
 <span class="sig-name descname"><span class="pre">transfer_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">taper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_coupling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'RK45'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rtol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/modes.html#ModeSet.transfer_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.ModeSet.transfer_matrix" title="Link to this definition">#</a></dt>
-<dd><p>Propagate each unit modal launch and collect its output amplitudes.</p>
+<dd><p>Integrate all modal launches together and return the final amplitudes.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
@@ -2672,7 +2719,7 @@ then computes:
 
 <dl class="py class">
 <dt class="sig sig-object py" id="SuPyMode.Propagation">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Propagation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode_set</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitudes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_to_itr</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/propagation.html#Propagation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.Propagation" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Propagation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode_set</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">taper</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitudes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_to_itr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">launch_power</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/SuPyMode/propagation.html#Propagation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#SuPyMode.Propagation" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -2682,6 +2729,7 @@ then computes:
 <li><p><strong>taper</strong> (<a class="reference internal" href="#SuPyMode.Taper" title="SuPyMode.taper.Taper"><em>Taper</em></a><em> | </em><em>Taper</em><em> | </em><em>TaperSequence</em>)</p></li>
 <li><p><strong>amplitudes</strong> (<em>ndarray</em>)</p></li>
 <li><p><strong>z_to_itr</strong> (<em>object</em>)</p></li>
+<li><p><strong>launch_power</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
 </ul>
 </dd>
 </dl>
@@ -2720,7 +2768,7 @@ then computes:
 <dd><p>Return one mode’s power at every sampled distance.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>mode</strong> (<em>SUPERMODE</em>) – Mode object used in this propagation.</p>
+<dd class="field-odd"><p><strong>mode</strong> (<em>SUPERMODE</em><em> or </em><em>Port</em>) – Mode or physical collection profile used in this propagation.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Squared amplitude magnitudes of shape (n_distances,).</p>
@@ -2863,6 +2911,12 @@ by that vector to obtain the output amplitudes in the row order.</p>
 <dt class="sig sig-object py" id="SuPyMode.ModalTransfer.power">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">power</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#SuPyMode.ModalTransfer.power" title="Link to this definition">#</a></dt>
 <dd><p>Output modal power for a unit launch into each input mode.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="SuPyMode.ModalTransfer.unitarity_error">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">unitarity_error</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#SuPyMode.ModalTransfer.unitarity_error" title="Link to this definition">#</a></dt>
+<dd><p>Return the spectral norm of the retained transfer’s unitarity defect.</p>
 </dd></dl>
 
 </dd></dl>
@@ -3025,6 +3079,9 @@ by that vector to obtain the output amplitudes in the row order.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.interpret_combination"><code class="docutils literal notranslate"><span class="pre">ModeSet.interpret_combination()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.save"><code class="docutils literal notranslate"><span class="pre">ModeSet.save()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.load"><code class="docutils literal notranslate"><span class="pre">ModeSet.load()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.to_xarray"><code class="docutils literal notranslate"><span class="pre">ModeSet.to_xarray()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.validate"><code class="docutils literal notranslate"><span class="pre">ModeSet.validate()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.port_transfer"><code class="docutils literal notranslate"><span class="pre">ModeSet.port_transfer()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.transfer_matrix"><code class="docutils literal notranslate"><span class="pre">ModeSet.transfer_matrix()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModeSet.export_data"><code class="docutils literal notranslate"><span class="pre">ModeSet.export_data()</span></code></a></li>
 </ul>
@@ -3071,6 +3128,7 @@ by that vector to obtain the output amplitudes in the row order.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModalTransfer.output_modes"><code class="docutils literal notranslate"><span class="pre">ModalTransfer.output_modes</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModalTransfer.input_modes"><code class="docutils literal notranslate"><span class="pre">ModalTransfer.input_modes</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModalTransfer.power"><code class="docutils literal notranslate"><span class="pre">ModalTransfer.power</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#SuPyMode.ModalTransfer.unitarity_error"><code class="docutils literal notranslate"><span class="pre">ModalTransfer.unitarity_error</span></code></a></li>
 </ul>
 </li>
 </ul>

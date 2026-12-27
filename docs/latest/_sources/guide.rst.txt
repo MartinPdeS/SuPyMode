@@ -121,8 +121,7 @@ the material indices.
 Compare scalar finite elements
 ------------------------------
 
-On Python 3.12 or later, install the optional dependencies with ``python -m pip install -e ".[fem]"``
-from the checkout. Check that the active FiberFusing package exposes
+OptiFEM is installed by default on Python 3.12 and later. Check that the active FiberFusing package exposes
 ``FiberBundle.material_regions``. When working with sibling checkouts,
 you can run the gallery example directly from the SuPyMode repository::
 
@@ -163,15 +162,23 @@ can differ when random perturbations are enabled. Inspect ``modes.grid``
 for the actual final mesh. Node counts include the boundary. Element counts
 refer to rectangular cells for finite differences and triangles for FEM.
 
-``FiniteDifference`` uses a Cartesian stencil. The experimental
-``FiniteElement`` configuration supports linear and adaptive taper sampling with zero
-field on all four edges. Use the full cross section without reflection
-boundaries. Increase the domain until the field tails and mode splitting
-are insensitive to its extent.
+``FiniteDifference`` uses a NumPy Cartesian stencil. Omitting ``grid`` selects
+``FiniteElement(resolution=81)`` on Python 3.12 and later and
+``FiniteDifference(resolution=81)`` on Python 3.11. Supply the grid explicitly
+to reproduce results across environments.
 
-OptiFEM assembles stiffness, mass and index-squared weighted mass matrices
-once on a fixed triangular mesh. SciPy solves the generalized eigenproblem
-at each scaled wavenumber. Tracking uses mass-weighted overlaps. Choose
+OptiFEM solves the scalar eigenproblem on the reference triangles at the
+vacuum wavelength divided by the taper ratio. Material indices are evaluated
+at the original physical wavelength. Use zero exterior traces for fitted
+bundles. A reduced ``CrossSection`` can put a mirror on x or y equal to zero.
+For example, use ``x_bounds=DomainAlignment.LEFT`` with
+``Boundaries(right=BoundaryValue.SYMMETRIC)`` for the even sector. An even
+mirror leaves the trace unconstrained (zero normal derivative). An odd
+mirror sets the trace to zero. The mixed problem uses OptiFEM sparse
+factorization and block shift-invert iteration. Compare each sector against
+a full-domain reference before using the reduction on a new geometry.
+
+Tracking uses mass-weighted overlaps. Choose
 ``element_order=1`` for linear triangles or ``2`` for quadratic triangles.
 For bundles, FiberFusing 3 exposes the material boundaries through ``material_regions``.
 The fitted mesh follows polygonal approximations of the cladding, holes,
@@ -230,8 +237,8 @@ warns and returns the finest result with ``converged=False``. Check mode
 ordering across meshes, especially near crossings. Test padding, taper
 sampling and propagation separately. Refinement can multiply memory use.
 
-FEM uses symmetric ordering for the sparse shift-invert factorization.
-Use ``accelerated=False`` for a baseline. Optional ``ReducedBasis()`` projects
+Full-domain FEM uses two assembly workers by default.
+Use ``accelerated=False`` for one worker. Optional ``ReducedBasis()`` projects
 onto previous full solutions. Each candidate must pass a full residual check.
 Rejected steps and periodic refreshes use the full solver. A small residual
 cannot establish that every branch was found. Compare against a full sweep
@@ -537,3 +544,127 @@ near zero crosstalk. Check the mode labels and reported weak overlaps across
 the sweep, especially near degeneracies. The tolerance describes measured
 changes between the tested settings. It supplies no bound on the remaining
 discretization error.
+
+Design a scalar device
+----------------------
+
+On Python 3.12 or later run ``python development/design_coupler.py`` from the
+checkout for a complete example. Use a full-domain fitted bundle for the
+spatial projections below. The sampled profiles use the physical coordinates
+at each ratio. A supplied waist is a fixed 1/e amplitude radius. Without a
+waist the core template scales with the physical core radius.
+
+.. code-block:: python
+
+    from SuPyMode import Port, TaperOptimizer, WavelengthSweep, ureg
+    import numpy as np
+
+    ports = [Port.from_core(core=i, waist=4 * ureg.um) for i in range(2)]
+    print(ports[0].efficiency(modes=modes, ratio=1.0))
+    optimizer = TaperOptimizer(
+        modes=modes, input_port=ports[0], output_ports=ports,
+        target_power=[0.3, 0.2], maximum_length=4 * ureg.mm,
+        segments=3, subdivisions=16,
+    )
+    design = optimizer.optimize(iterations=30)
+    print(design.status, design.power)
+    print(modes.validate(propagation=design.propagation))
+    transfer = modes.port_transfer(
+        taper=design.taper, inputs=ports, outputs=ports, method="adaptive_magnus",
+    )
+    print(transfer.crosstalk_db(desired_outputs=[0, 1]))
+    transfer.plot().show()
+
+``Port.from_core`` and ``Port.from_fiber`` use Gaussian approximations to LP01
+and an x-oriented first-order Gaussian for LP11. For measured profiles use
+``Port.from_field(field=complex_array, grid=mesh)`` with shape (y, x).
+The field is normalized on the numerical domain, then projected using the
+FEM mass matrix or Cartesian samples. The projection preserves any shortfall
+in retained power. Check the launch efficiency before selecting targets.
+The powers collected by overlapping profiles need not sum to unity. A core
+port needs the original live FiberBundle for its positions.
+
+The optimizer holds the cross-section, taper ratios and material properties
+fixed and fits positive segment lengths subject to a total length limit.
+Specify both ``initial_radius`` and ``minimum_radius`` to select the final
+radius. The default uses the last solved ratio. A positive ``length_penalty``
+adds a cost proportional to length. The objective uses exponential midpoint
+steps and a discrete adjoint gradient. OptiFEM performs the bounded local
+search. Check the termination status and compare the final objective with
+the independently integrated ``design.power``. Repeat with more subdivisions,
+modes, slices and transverse resolution before interpreting a design.
+
+Propagation accepts ``RK45``, ``midpoint``, ``magnus4`` and ``adaptive_magnus``.
+The fixed exponential methods use ``max_step`` for accuracy. Adaptive Magnus
+uses step doubling. Exponential methods require a Hermitian modal operator.
+All launch columns of a transfer matrix share an integration. The NumPy RK45
+implementation supports ``first_step``, ``max_step``, ``t_eval``, ``rtol`` and
+``atol``. Other SciPy methods and callbacks are unavailable. FiberFusing still
+installs SciPy indirectly.
+
+Spectral results
+~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    sweep = WavelengthSweep(
+        solver=solver, wavelengths=np.linspace(1540, 1560, 5) * ureg.nm,
+    ).solve()
+    power = sweep.transmission(taper=design.taper, inputs=ports, outputs=ports)
+    sweep.plot_group_index()
+    sweep.plot_dispersion()
+    print(sweep.coupling_length(first=0, second=1))
+    print(sweep.differential_group_delay(first=0, second=1))
+
+Fit one device across the sampled band with a shared set of axial lengths.
+The objective averages squared port errors over wavelength. You can also
+supply a target array of shape (wavelengths, outputs).
+
+.. code-block:: python
+
+    broadband = sweep.optimize_taper(
+        input_port=ports[0], output_ports=ports, target_power=[0.3, 0.2],
+        maximum_length=4 * ureg.mm, segments=3, subdivisions=16,
+    )
+    print(broadband.status, broadband.power)
+
+The returned power array includes an independent propagation at each
+wavelength. The propagation plot uses the central sampled wavelength.
+Differential delay is local in seconds per metre. Half the beat length
+corresponds to full transfer only for an ideal symmetric two-mode coupler.
+
+Each wavelength recomputes its material distribution. Launch-plane overlaps
+match adjacent wavelengths within each symmetry sector. Inspect
+``sweep.overlaps`` before interpreting derivatives near crossings. Indices
+use the union of the retained ratio grids. OptiFEM computes group index and
+dispersion (s/m²) from at least three increasing wavelengths. Check endpoint
+accuracy by reducing the wavelength spacing. A sweep retains all solutions.
+
+Validation and storage
+~~~~~~~~~~~~~~~~~~~~~~
+
+``modes.validate()`` measures eigenpair residuals, orthogonality and the
+weakest adjacent overlap. Supplying ``propagation`` adds power drift at
+the sampled distances. A missing mesh study is reported as ``None``.
+Use ``solver.convergence(..., paddings=[1 * ureg.um, 2 * ureg.um])`` to
+test a bundle's outer margin. Failed mesh convergence, weak mode matches,
+unresolved intervals and excessive power drift prevent a passing power report.
+
+For scalar FEM with automatic transverse convergence disabled, choose a
+storage policy in ``solver.solve``. All policies retain propagation constants
+and interface overlap integrals for subsequent propagation.
+
+* ``storage="observables"`` discards accepted fields after integration.
+* ``storage="checkpoints", checkpoint_stride=10`` keeps every tenth slice
+  and the endpoints. Read ``modes[0].nodal_field(step=0)``.
+* ``storage="disk", storage_path="run-01"`` creates a new directory of raw
+  double-precision memory maps, one per sector, ordered by slice, tracked
+  mode and node. These are working files. Use ``modes.save`` for an archive.
+* ``storage="streaming", on_slice=callback`` calls the callback with keyword
+  arguments ``sector``, ``step``, ``ratio``, ``fields`` and ``beta``. Fields
+  have shape (nodes, tracked modes) before the final beta ordering.
+
+Spatial projections, field archives and residual checks require full or
+disk-backed fields. Install ``SuPyMode[data]`` to use ``modes.to_xarray()`` or
+``sweep.to_xarray()`` and save a dataset with ``.to_zarr("result.zarr")``.
+Adding ``include_fields=True`` materializes the Cartesian fields in memory.

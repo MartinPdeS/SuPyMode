@@ -1,0 +1,84 @@
+:orphan:
+
+Power and propagation
+=====================
+
+Launch modes into a taper, follow power exchange and animate the coherent field in three dimensions.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Stretch two tapers by different lengths while keeping the final radius fixed. Both devices can reuse the same four local modes.">
+
+.. only:: html
+
+  .. image:: /gallery/propagation/images/thumb/sphx_glr_plot_local_mode_theory_thumb.png
+    :alt:
+
+  :doc:`/gallery/propagation/plot_local_mode_theory`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Local modes and power transfer in a taper</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Launch equal amplitudes in the even and odd supermodes. Their relative phase changes with distance, moving intensity between the cores.">
+
+.. only:: html
+
+  .. image:: /gallery/propagation/images/thumb/sphx_glr_plot_mode_animation_thumb.png
+    :alt:
+
+  :doc:`/gallery/propagation/plot_mode_animation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Animate transfer between two cores</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Propagate a unit launch in a three-mode basis and follow the fraction of power in each mode.">
+
+.. only:: html
+
+  .. image:: /gallery/propagation/images/thumb/sphx_glr_plot_propagation_thumb.png
+    :alt:
+
+  :doc:`/gallery/propagation/plot_propagation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Launch one mode into a three-fiber capillary</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/propagation/plot_local_mode_theory
+   /gallery/propagation/plot_mode_animation
+   /gallery/propagation/plot_propagation
+
