@@ -103,8 +103,32 @@ retained basis separately.
    print(result.total_power[[0, -1]])
    print(modes.validate(propagation=result))
 
-`Reproduce the figure <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/development/plot_quickstart.py>`__
-or `inspect the underlying mode fields <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/docs/examples/workflow/plot_two_core_taper.py>`__.
+Why does the light switch cores?
+--------------------------------
+
+The even supermode has the same sign in both cores. The odd supermode
+changes sign between them. At the input, the two weighted fields
+reinforce each other on the left and partly cancel on the right.
+Their phase difference changes along the taper, shifting the bright
+spot from one core to the other.
+
+.. figure:: https://raw.githubusercontent.com/MartinPdeS/SuPyMode/HEAD/docs/images/port-parity.png
+   :alt: Weighted even and odd supermode fields add to a launch concentrated in the left core.
+
+   Orange and cyan indicate opposite signs. All three panels use the same scale.
+
+Project the input onto the two modes and estimate the distance for
+their relative phase to change by π at the entrance.
+
+.. code-block:: python
+
+   weights = ports[0].project(modes=modes, ratio=1.0)
+   beta = np.array([mode.beta.data[0] for mode in modes])
+   print(abs(weights)**2)
+   print(np.pi / abs(beta[0] - beta[1]) * 1e3, "mm")
+
+The local estimate is about **1.26 mm**. The beat length varies as
+the taper narrows, so use propagation for the complete device.
 
 Design a coupler across a wavelength band
 -----------------------------------------
@@ -126,9 +150,53 @@ taper profile to the same pair of power targets across the band.
    print(design.status, design.power)
    design.plot_profile()
 
-Inspect the termination status and independently propagated powers at
+.. figure:: https://raw.githubusercontent.com/MartinPdeS/SuPyMode/HEAD/docs/images/port-spectrum.png
+   :alt: At five wavelengths the fitted output powers approach the 30 and 20 percent targets.
+
+   Dashed curves show the original 4 mm taper. Colored curves show the
+   fitted taper, about 0.535 mm long. Dotted lines mark the targets.
+
+At 1550 nm the fitted design collects about **30.9% and 20.9%**.
+Check ``design.status`` and the independently propagated powers at
 every wavelength. Refine the mesh, retained modes and longitudinal
 sampling before interpreting small differences between designs.
+
+Map all 49 paths through a seven-core bundle
+--------------------------------------------
+
+Arrange six fibers around a central fiber. Compute one transfer matrix
+for the entire bundle, then read down any column to follow one launch.
+
+.. figure:: https://raw.githubusercontent.com/MartinPdeS/SuPyMode/HEAD/docs/images/seven-port-routing.png
+   :alt: Seven numbered core positions and a power matrix highlighting input 1 and output 6.
+
+   For input 1 the strongest response is across the bundle at port 6.
+   It collects about 27% of the incident power in this seven-mode calculation.
+
+.. code-block:: python
+
+   from dataclasses import replace
+
+   fiber = Fiber.from_catalog(name="SMF28")
+   hexagon = FiberBundle.hexagonal(
+       center=fiber, surrounding=fiber, rings=1, fusion_degree=0.4,
+       scale=0.15, pitch_scale=0.15, core_scale=0.15,
+   )
+   seven = replace(
+       solver, cross_section=hexagon, n_modes=7,
+       n_slices=7, slice_algorithm="linear",
+   ).solve()
+   channels = [Port.from_core(core=i, waist=4 * ureg.um) for i in range(7)]
+   transfer = seven.port_transfer(
+       taper=hexagon.taper(length=4e-3, waist_ratio=0.97),
+       inputs=channels, outputs=channels, method="adaptive_magnus",
+   )
+   print(transfer.power[:, 1].round(3))
+   print(transfer.power[:, 1].argmax())
+
+Run the `quickstart figure script <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/development/plot_quickstart.py>`__
+and the `three device experiments <https://github.com/MartinPdeS/SuPyMode/blob/HEAD/development/plot_device_examples.py>`__
+to regenerate the plots.
 
 Choose your next calculation
 ----------------------------
