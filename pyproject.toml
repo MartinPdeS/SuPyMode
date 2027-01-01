@@ -38,7 +38,7 @@ classifiers = [
 ]
 dependencies = [
     "numpy>=2.0.0",
-    "TypedUnit>=0.6.0,<0.7",
+    "TypedUnit>=0.6.0,<1.1",
     "matplotlib>=3.8",
     "pydantic",
     "FiberFusing>=3,<4",
